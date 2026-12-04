@@ -1,0 +1,203 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Marlowe Library palette
+  Light: cool library-paper surfaces, ink text, oxblood cloth-binding primary.
+  Dark:  ink-navy surfaces with a brass primary, like gilt lettering on a spine.
+*/
+/* Sidebar width is one variable, so the sidebar, the page and the sticky save bar always agree. */
+:root { --sidebar-w: 16rem; }
+html[data-sidebar="collapsed"] { --sidebar-w: 4.5rem; }
+
+@layer base {
+  :root {
+    --background: 220 20% 97%;
+    --foreground: 232 30% 14%;
+    --card: 0 0% 100%;
+    --card-foreground: 232 30% 14%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 232 30% 14%;
+    --primary: 350 62% 29%;
+    --primary-foreground: 40 40% 97%;
+    --secondary: 222 18% 92%;
+    --secondary-foreground: 232 30% 18%;
+    --muted: 222 16% 93%;
+    --muted-foreground: 225 10% 38%;
+    --accent: 222 22% 92%;
+    --accent-foreground: 232 30% 14%;
+    --destructive: 0 72% 42%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 222 16% 87%;
+    --input: 222 16% 82%;
+    --ring: 350 62% 29%;
+    --brass: 38 62% 44%;
+    --radius: 0.625rem;
+
+    /* Validated 2-series chart pair (scripts/validate_palette.js: light on white, dark on the card surface) */
+    --viz-a: 351 62% 42%;
+    --viz-b: 208 62% 43%;
+    --viz-c: 164 42% 32%;
+    --viz-d: 32 78% 44%;
+    --viz-e: 266 36% 50%;
+    --chart-1: 350 62% 34%;
+    --chart-2: 38 62% 48%;
+    --chart-3: 200 45% 38%;
+    --chart-4: 160 35% 36%;
+    --chart-5: 262 30% 46%;
+  }
+
+  .dark {
+    --background: 232 24% 9%;
+    --foreground: 40 20% 92%;
+    --card: 232 22% 12%;
+    --card-foreground: 40 20% 92%;
+    --popover: 232 22% 12%;
+    --popover-foreground: 40 20% 92%;
+    --primary: 38 70% 58%;
+    --primary-foreground: 232 30% 10%;
+    --secondary: 232 18% 18%;
+    --secondary-foreground: 40 20% 92%;
+    --muted: 232 16% 16%;
+    --muted-foreground: 225 10% 66%;
+    --accent: 232 18% 19%;
+    --accent-foreground: 40 20% 94%;
+    --destructive: 0 62% 58%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 232 16% 21%;
+    --input: 232 16% 26%;
+    --ring: 38 70% 58%;
+    --brass: 38 70% 58%;
+
+    --viz-a: 38 60% 49%;
+    --viz-b: 208 62% 58%;
+    --viz-c: 164 40% 52%;
+    --viz-d: 36 76% 56%;
+    --viz-e: 266 44% 68%;
+    --chart-1: 38 70% 58%;
+    --chart-2: 350 55% 56%;
+    --chart-3: 200 55% 58%;
+    --chart-4: 160 40% 52%;
+    --chart-5: 262 45% 68%;
+  }
+
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  /* Slim, quiet scrollbars instead of the chunky OS default with arrow buttons */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted-foreground) / 0.35) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.3);
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.55);
+    background-clip: content-box;
+  }
+  *::-webkit-scrollbar-button {
+    display: none;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    font-feature-settings: "kern", "liga", "calt";
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+  ::selection {
+    background: hsl(var(--primary) / 0.22);
+  }
+}
+
+@layer utilities {
+  /* Keeps the fixed bottom nav clear of the iOS home indicator */
+  .pb-safe {
+    padding-bottom: calc(var(--pb-base, 0px) + env(safe-area-inset-bottom));
+  }
+  .ruled {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 27px,
+      hsl(215 40% 60% / 0.16) 27px,
+      hsl(215 40% 60% / 0.16) 28px
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Keep toasts clear of the fixed bottom tab bar on phones */
+@media (max-width: 767px) {
+  [data-sonner-toaster][data-y-position="bottom"] {
+    bottom: calc(5rem + env(safe-area-inset-bottom)) !important;
+  }
+}
+
+/* "Print card" on the enrolment screen prints just the card */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #print-card,
+  #print-card * {
+    visibility: visible !important;
+  }
+  #print-card {
+    position: fixed;
+    left: 0;
+    top: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* Printing: only the receipt or the label sheet is printed, not the app around it */
+@media print {
+  body * { visibility: hidden !important; }
+  .print-area, .print-area * { visibility: visible !important; }
+  .print-area { position: absolute !important; left: 0; top: 0; width: 100%; box-shadow: none !important; border: 0 !important; }
+  @page { margin: 10mm; }
+}
+
+/* No focus ring after a mouse or touch click on buttons, links and the like; text fields and keyboard use keep theirs. */
+html[data-input="pointer"] :is(button, a, [role="button"], [role="tab"], [role="checkbox"], [role="switch"], [role="radio"], [role="menuitem"], [role="option"], summary):focus-visible {
+  outline: none;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-ring-offset-shadow: 0 0 #0000;
+  box-shadow: none;
+}
