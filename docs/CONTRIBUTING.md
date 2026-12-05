@@ -1,6 +1,6 @@
 # Contributing
 
-> **Licence:** this project is proprietary until it is submitted and graded. Copyright © 2026 Birendra Nath Nandi and Team. All rights reserved. Do not reuse or redistribute the code before then. After grading it will be released under the MIT License. See [LICENSE](../LICENSE) and [LICENSING](LICENSING.md).
+> **Licence:** this project is source-available until it is submitted and graded. Copyright © 2026 Birendra Nath Nandi and Team. All rights reserved. You may view, study and fork it with credit to the authors; any other reuse requires prior written permission. After grading it will be released under the MIT License. See [LICENSE](../LICENSE) and [LICENSING](LICENSING.md).
 
 This is a final-year project, but it is structured like a small production application. These conventions keep changes predictable and the demo stable.
 

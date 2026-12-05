@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "author": "Birendra Nath Nandi and Team",
-  "license": "UNLICENSED",
+  "license": "SEE LICENSE IN LICENSE",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -73,5 +73,14 @@
     "tailwindcss": "^3.4.15",
     "tsx": "^4.19.2",
     "typescript": "^5.6.3"
-  }
+  },
+  "description": "A full-stack library management system for Mallabhum Institute of Technology (MIT), Bishnupur.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Birendra-Nath-Nandi/library-management-system.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Birendra-Nath-Nandi/library-management-system/issues"
+  },
+  "homepage": "https://birendra-nath-nandi.github.io/library-management-system/"
 }

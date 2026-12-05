@@ -52,8 +52,8 @@ Start with the root [README](../README.md) for the overview and quick start. Thi
 | [PHASE_HISTORY](PHASE_HISTORY.md) | How the project evolved phase by phase |
 | [DEMO_DATA](DEMO_DATA.md) | Which demo records are real and which are generated |
 | [CONTRIBUTING](CONTRIBUTING.md) | Branch, commit and review conventions |
-| [LICENSE](../LICENSE) | Proprietary terms until submission and grading; MIT afterwards |
-| [LICENSING](LICENSING.md) | Current proprietary status and the transition to MIT after grading |
+| [LICENSE](../LICENSE) | Source-available terms: view and fork with credit; reuse needs permission; MIT after grading |
+| [LICENSING](LICENSING.md) | What is allowed now, attribution and permission rules, and the transition to MIT after grading |
 
 ---
 
@@ -69,8 +69,8 @@ Start with the root [README](../README.md) for the overview and quick start. Thi
 
 ## Licence
 
-This documentation and the code it describes are proprietary until the project is submitted and graded.
+This documentation and the code it describes are source-available until the project is submitted and graded.
 
-**Copyright © 2026 Birendra Nath Nandi and Team. All rights reserved.** No use, copying, modification, distribution, hosting or deployment is permitted before that point. See the root [LICENSE](../LICENSE) for the full terms.
+**Copyright © 2026 Birendra Nath Nandi and Team. All rights reserved.** You may view, study and fork the project with credit to the authors. Any other use or reuse requires prior written permission. See the root [LICENSE](../LICENSE) for the full terms.
 
 After submission and grading, the project will be released under the **MIT License**. See [LICENSING](LICENSING.md) for the transition steps.

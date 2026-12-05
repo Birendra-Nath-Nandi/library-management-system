@@ -1,49 +1,91 @@
-# Proprietary License — All Rights Reserved
+# Source-Available License — Attribution and Permission Required
 
 **Copyright © 2026 Birendra Nath Nandi and Team. All rights reserved.**
 
-This repository and its contents (the "Project") are an unpublished academic
-project. They are made available on this hosting platform only for academic
-review by the course instructor, examiners and the project team.
+This repository and its contents (the "Project") — including the source code,
+documentation, design, database schema and demo data — are made publicly
+available so that people can view, study and learn from the work. The Project is
+a final-year academic submission and has **not yet been submitted or graded**.
 
-## 1. No licence granted before grading
+This is a source-available licence, not an open-source licence. It permits
+viewing, study and forking under the conditions below. Any other use requires
+prior written permission.
 
-No permission is granted to any person or organisation to use, copy, modify,
-merge, publish, distribute, sublicense, sell, deploy, host, or otherwise
-exploit the Project, in whole or in part, for any purpose, before the Project
-has been submitted and graded.
+## 1. Permitted without prior permission
 
-This prohibition includes, without limitation:
+You may, free of charge:
 
-- copying or extracting the source code into another project;
-- reusing the design, database schema, business rules or documentation;
-- publishing the code or a derivative work on any website or repository;
-- running the Project as a service for anyone outside the project team;
-- distributing it to other students or third parties.
+- **View and read** the repository, its source code, documentation and design.
+- **Clone or fork** the repository for your own personal, non-commercial study.
+- **Quote short excerpts** of the code or documentation, and show screenshots of
+  the running application, in academic work, reviews or articles.
+- **Evaluate the Project** as an instructor, examiner or member of the project
+  team.
 
-## 2. Review access
+## 2. Attribution is required
 
-You may view and clone the repository solely to review the Project for academic
-evaluation. Viewing or cloning does not grant any right to use the code beyond
-that review.
+Any permitted viewing, quoting, screenshot, fork or academic reference must
+clearly credit:
 
-## 3. Third-party components
+> **Birendra Nath Nandi and Team** — MIT Central Library, Mallabhum Institute of
+> Technology.
 
-Third-party dependencies remain under their own licences. Nothing in this
-licence restricts rights you already have under those licences.
+Where practical, include a link to this repository:
+<https://github.com/Birendra-Nath-Nandi/library-management-system>.
 
-## 4. Future open-source release
+You may not remove, hide or alter any copyright notice, author credit or licence
+notice in the Project or in a fork.
 
-After the Project has been submitted and graded, it will be released under the
-**MIT License** (SPDX identifier: `MIT`). At that point this file will be
-replaced with the standard MIT License text, and the copyright notice above
-will be retained.
+## 3. Prior permission is required for reuse
 
-Until that replacement is published, the proprietary terms in sections 1–3
-continue to apply.
+Except for the limited permissions in section 1, **no permission is granted** to
+use, reuse, copy, modify, adapt, merge, publish, distribute, sublicense, sell,
+host, deploy or create derivative works from the Project, in whole or in part,
+without the prior written permission of the copyright holder.
 
-## 5. Contact
+This includes, without limitation:
 
-For permission requests or questions about this licence, contact the author,
-Birendra Nath Nandi, through the repository or Mallabhum Institute of
-Technology.
+- copying or extracting the source code, design, database schema, business
+  rules or documentation into another project, product or assignment;
+- modifying the Project or publishing a modified version;
+- distributing the Project or a derivative work to any third party;
+- hosting or deploying the Project as a service, publicly or privately, for
+  anyone outside the project team;
+- using the Project or a derivative work commercially;
+- presenting the Project, in whole or in part, as your own work.
+
+A fork is permitted only for personal study under section 1. A fork does not
+grant permission to deploy, distribute or otherwise reuse the Project.
+
+## 4. How to request permission
+
+Send a written request describing what you want to use and how, through the
+repository's issue tracker or to the author, Birendra Nath Nandi, at Mallabhum
+Institute of Technology. Permission is granted only if it is given explicitly in
+writing. Silence is not permission.
+
+## 5. Third-party components
+
+Third-party dependencies and assets remain under their own licences. Nothing in
+this licence restricts rights you already have under those licences.
+
+## 6. No warranty
+
+The Project is provided **"as is"**, without warranty of any kind, express or
+implied, including but not limited to the warranties of merchantability, fitness
+for a particular purpose and non-infringement. In no event shall the authors be
+liable for any claim, damages or other liability arising from, out of or in
+connection with the Project or its use.
+
+## 7. Future open-source release
+
+After the Project has been submitted and graded, this file will be replaced with
+the standard **MIT License** (SPDX identifier: `MIT`), and the Project will
+become open source under those terms. Until that replacement is published, the
+terms of this licence continue to apply.
+
+## 8. Contact
+
+Birendra Nath Nandi and Team
+Mallabhum Institute of Technology, Bishnupur, West Bengal, India
+Repository: <https://github.com/Birendra-Nath-Nandi/library-management-system>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://birendra-nath-nandi.github.io/library-management-system/sitemap.xml

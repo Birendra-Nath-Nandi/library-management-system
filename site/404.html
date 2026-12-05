@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <base href="/library-management-system/" />
+    <title>Page not found — MIT Central Library</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#f5f6f9" />
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="./assets/fonts/public-sans-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./assets/fonts/spectral-500.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./styles.css" />
+    <style>
+      .lost {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 6rem 1.25rem;
+        position: relative;
+        z-index: 1;
+      }
+      .lost h1 {
+        margin-top: 18px;
+        font-size: clamp(3rem, 9vw, 5.6rem);
+        line-height: 1;
+        letter-spacing: -0.035em;
+      }
+      .lost h1 em {
+        color: var(--oxblood);
+      }
+      .lost p {
+        margin-top: 20px;
+        max-width: 48ch;
+        color: var(--ink-soft);
+      }
+      .lost-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 30px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="lost">
+      <a class="brand" href="./" aria-label="MIT Library — home">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#7a1f36" />
+          <rect x="9" y="11" width="6" height="19" rx="1" fill="#f7f1e6" />
+          <rect x="17" y="7" width="6" height="23" rx="1" fill="#c9963f" />
+          <rect x="25.2" y="12" width="6" height="18" rx="1" transform="rotate(8 28 30)" fill="#f7f1e6" />
+          <rect x="7" y="31.5" width="26" height="2" rx="1" fill="#f7f1e6" opacity=".7" />
+        </svg>
+        <span class="brand-text">
+          <strong>MIT Library</strong>
+          <small>Mallabhum Institute of Technology</small>
+        </span>
+      </a>
+
+      <p class="eyebrow" style="margin-top: 34px">404 — off the shelf</p>
+      <h1>This page is <em>missing.</em></h1>
+      <p>
+        The address you followed is not part of this showcase. The library itself lives in the repository —
+        the catalog, circulation desk and reports are all documented there.
+      </p>
+      <div class="lost-actions">
+        <a class="btn btn-primary" href="./">
+          Back to the overview
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+        </a>
+        <a
+          class="btn btn-outline"
+          href="https://github.com/Birendra-Nath-Nandi/library-management-system"
+          target="_blank"
+          rel="noreferrer"
+        >
+          View on GitHub
+        </a>
+      </div>
+    </main>
+
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol>
+    </svg>
+  </body>
+</html>

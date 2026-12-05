@@ -4,7 +4,9 @@ A full-stack library management system for **Mallabhum Institute of Technology (
 
 The project is built as a final-year B.Tech submission and is also designed to run as a real college library system: the demo data is generated, but every transaction after start-up goes through the same rules and database a production deployment would use.
 
-> **Project status — proprietary until graded.** This project has not yet been submitted or graded. Copyright © 2026 Birendra Nath Nandi and Team. **All rights reserved.** No use, copying, modification, distribution, hosting or deployment is permitted before submission and grading. After grading it will be released under the **MIT License**. See [LICENSE](LICENSE) and [docs/LICENSING.md](docs/LICENSING.md).
+**Showcase:** <https://birendra-nath-nandi.github.io/library-management-system/> — a static overview of the project, its screens and architecture. The application itself runs locally or on a Node host; see [Quick start](#quick-start).
+
+> **Project status — source-available until graded.** This project has not yet been submitted or graded. Copyright © 2026 Birendra Nath Nandi and Team. **All rights reserved.** You may view, study and fork the code with credit to the authors, but any reuse requires prior written permission. After grading it will be released under the **MIT License**. See [LICENSE](LICENSE) and [docs/LICENSING.md](docs/LICENSING.md).
 
 ---
 
@@ -250,7 +252,7 @@ A file-by-file map with “where do I change X?” guidance is in [docs/DEVELOPM
 | [docs/PHASE_HISTORY.md](docs/PHASE_HISTORY.md) | How the project evolved from Phase 1 to Phase 8.7 |
 | [docs/DEMO_DATA.md](docs/DEMO_DATA.md) | Which records are real and which are generated |
 | [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) | Branch, commit, testing and review conventions |
-| [docs/LICENSING.md](docs/LICENSING.md) | Current proprietary status and the planned MIT release after grading |
+| [docs/LICENSING.md](docs/LICENSING.md) | Current source-available terms and the planned MIT release after grading |
 
 ---
 
@@ -324,7 +326,9 @@ Production steps: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Security checklist: 
 
 **Copyright © 2026 Birendra Nath Nandi and Team. All rights reserved.**
 
-This project has **not yet been submitted or graded**. Until it has been submitted and graded, **no permission is granted** to use, copy, modify, publish, distribute, sublicense, sell, host or deploy this code or any part of it. The repository is shared for academic review only. The full terms are in [LICENSE](LICENSE).
+This project has **not yet been submitted or graded**. It is public so you can view, study and learn from it. You may clone or fork it for personal, non-commercial study, and quote short excerpts or screenshots in academic work, provided you credit **Birendra Nath Nandi and Team** and keep the copyright and licence notices intact.
+
+Any other use or reuse — copying the code, design, schema or documentation into another project, modifying and publishing it, distributing it, hosting or deploying it, commercial use, or presenting it as your own work — requires **prior written permission** from the copyright holder. A fork does not grant that permission. The full terms are in [LICENSE](LICENSE).
 
 After submission and grading, the project will be released as open source under the **MIT License**. The applicable licence text will replace `LICENSE` at that time; see [docs/LICENSING.md](docs/LICENSING.md) for the transition details.
 

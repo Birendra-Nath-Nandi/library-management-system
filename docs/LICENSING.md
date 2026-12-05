@@ -1,12 +1,25 @@
 # Licensing
 
-## Current status: proprietary
+## Current status: source-available, attribution and permission required
 
 **Copyright © 2026 Birendra Nath Nandi and Team. All rights reserved.**
 
-The project has **not yet been submitted or graded**. Until it has been submitted and graded, no permission is granted to use, copy, modify, merge, publish, distribute, sublicense, sell, host or deploy the code or documentation, in whole or in part, for any purpose.
+The project has **not yet been submitted or graded**. It is public so that people can view, study and learn from it, and so that the instructor, examiners and project team can review it. It is **not open source** yet.
 
-The repository is shared only so the instructor, examiners and project team can review it for academic evaluation. Viewing or cloning it does not grant any right to use it.
+### What is allowed without asking
+
+- Viewing and reading the repository, source code, documentation and design.
+- Cloning or forking the repository for personal, non-commercial study.
+- Quoting short excerpts and showing screenshots in academic work, reviews or articles.
+- Academic evaluation by instructors and examiners.
+
+### What requires credit
+
+Every permitted viewing, quote, screenshot, fork or academic reference must credit **Birendra Nath Nandi and Team** (MIT Central Library, Mallabhum Institute of Technology), preferably with a link to the repository. Copyright and licence notices must not be removed.
+
+### What requires prior written permission
+
+Any other use or reuse — including copying code, design, schema, business rules or documentation into another project, modifying and publishing the project, distributing it, hosting or deploying it, commercial use, or presenting it as your own work — requires prior written permission from the copyright holder. A fork alone does not grant that permission. Silence is not permission.
 
 The full terms are in the root [LICENSE](../LICENSE).
 
@@ -33,10 +46,10 @@ At that point:
 1. Replace the root `LICENSE` file with the standard MIT License text.
 2. Keep the copyright line: `Copyright (c) 2026 Birendra Nath Nandi and Team`.
 3. Update the README licence section to say the project is MIT-licensed.
-4. Change `"license"` in `package.json` from `"UNLICENSED"` to `"MIT"` (the package is also `"private": true`, which prevents accidental npm publication).
+4. Change `"license"` in `package.json` from `"SEE LICENSE IN LICENSE"` to `"MIT"` (the package is also `"private": true`, which prevents accidental npm publication).
 5. Optionally add an SPDX identifier to source files.
 
-Until step 1 is complete, the proprietary terms in `LICENSE` remain in force.
+Until step 1 is complete, the source-available terms in `LICENSE` remain in force.
 
 ---
 
