@@ -48,14 +48,16 @@ This includes, without limitation:
 - copying or extracting the source code, design, database schema, business
   rules or documentation into another project, product or assignment;
 - modifying the Project or publishing a modified version;
-- distributing the Project or a derivative work to any third party;
+- distributing the Project or a derivative work to any third party, except for an
+  unchanged fork kept for personal study under section 1;
 - hosting or deploying the Project as a service, publicly or privately, for
   anyone outside the project team;
 - using the Project or a derivative work commercially;
 - presenting the Project, in whole or in part, as your own work.
 
-A fork is permitted only for personal study under section 1. A fork does not
-grant permission to deploy, distribute or otherwise reuse the Project.
+An unchanged fork kept for personal study is allowed, but it must retain this
+licence and the author credit. A fork does not grant permission to deploy,
+distribute a modified version, or otherwise reuse the Project.
 
 ## 4. How to request permission
 

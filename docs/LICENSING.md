@@ -19,7 +19,7 @@ Every permitted viewing, quote, screenshot, fork or academic reference must cred
 
 ### What requires prior written permission
 
-Any other use or reuse — including copying code, design, schema, business rules or documentation into another project, modifying and publishing the project, distributing it, hosting or deploying it, commercial use, or presenting it as your own work — requires prior written permission from the copyright holder. A fork alone does not grant that permission. Silence is not permission.
+Any other use or reuse — including copying code, design, schema, business rules or documentation into another project, modifying and publishing the project, distributing a modified version, hosting or deploying it, commercial use, or presenting it as your own work — requires prior written permission from the copyright holder. An unchanged fork kept for personal study is allowed, but it must keep this licence and attribution, and a fork alone does not grant permission for anything more. Silence is not permission.
 
 The full terms are in the root [LICENSE](../LICENSE).
 
