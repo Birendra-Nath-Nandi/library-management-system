@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Testing — MIT Central Library docs</title>
+    <meta name="description" content="The four verification suites, what they prove, how to run them and the manual QA list." />
+    <meta name="theme-color" content="#f5f6f9" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../assets/fonts/public-sans-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../assets/fonts/spectral-500.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../assets/vendor/hljs.css" />
+    <link rel="stylesheet" href="../doc.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body class="doc-page">
+    <a class="skip" href="#doc-main">Skip to content</a>
+    <header class="nav scrolled doc-nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="../index.html">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <rect width="40" height="40" rx="10" fill="#7a1f36" />
+            <rect x="9" y="11" width="6" height="19" rx="1" fill="#f7f1e6" />
+            <rect x="17" y="7" width="6" height="23" rx="1" fill="#c9963f" />
+            <rect x="25.2" y="12" width="6" height="18" rx="1" transform="rotate(8 28 30)" fill="#f7f1e6" />
+            <rect x="7" y="31.5" width="26" height="2" rx="1" fill="#f7f1e6" opacity=".7" />
+          </svg>
+          <span class="brand-text">
+            <strong>MIT Library</strong>
+            <small>Documentation</small>
+          </span>
+        </a>
+        <nav class="nav-links doc-nav-links" aria-label="Documentation">
+          <a href="./index.html">All docs</a>
+          <a href="../index.html#architecture">Architecture</a>
+          <a href="../index.html#workflows">Workflows</a>
+          <a href="../index.html#docs">Docs hub</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="btn btn-outline btn-sm nav-github" href="https://github.com/Birendra-Nath-Nandi/library-management-system" target="_blank" rel="noreferrer" aria-label="GitHub repository">
+            <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
+            <span>GitHub</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="doc-shell wrap" id="doc-main">
+      <aside class="doc-side" aria-label="All documents">
+        <a class="doc-back" href="../index.html">← Back to the showcase</a>
+        <div class="doc-nav-group">
+        <p class="doc-nav-label">Start here</p>
+        <ul><li><a href="./index.html">Documentation index</a></li><li><a href="./project-overview.html">Project overview</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Understand</p>
+        <ul><li><a href="./architecture.html">Architecture</a></li><li><a href="./workflows.html">Workflows</a></li><li><a href="./user-guide.html">User guide</a></li><li><a href="./demo-data.html">What is real</a></li><li><a href="./phase-history.html">Phase history</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Run &amp; deploy</p>
+        <ul><li><a href="./setup.html">Setup</a></li><li><a href="./configuration.html">Configuration</a></li><li><a href="./deployment.html">Deployment</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Build &amp; operate</p>
+        <ul><li><a href="./development.html">Development</a></li><li><a href="./database.html">Database</a></li><li><a href="./api.html">HTTP API</a></li><li><a href="./testing.html" aria-current="page">Testing</a></li><li><a href="./security.html">Security</a></li><li><a href="./dependencies.html">Dependencies</a></li><li><a href="./contributing.html">Contributing</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Licence</p>
+        <ul><li><a href="./licensing.html">Licensing</a></li><li><a href="./license.html">Licence text</a></li></ul>
+      </div>
+        <p class="doc-licence">Source-available until grading. Please credit <strong>Birendra Nath Nandi and Team</strong>.</p>
+      </aside>
+
+      <article class="doc-article">
+        <nav class="doc-crumbs" aria-label="Breadcrumb">
+          <a href="../index.html">Showcase</a><span aria-hidden="true">/</span>
+          <a href="./index.html">Docs</a><span aria-hidden="true">/</span>
+          <span>Build &amp; operate</span>
+        </nav>
+        <details class="doc-mobile-docs">
+          <summary>All documents</summary>
+          <div class="doc-nav-group">
+        <p class="doc-nav-label">Start here</p>
+        <ul><li><a href="./index.html">Documentation index</a></li><li><a href="./project-overview.html">Project overview</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Understand</p>
+        <ul><li><a href="./architecture.html">Architecture</a></li><li><a href="./workflows.html">Workflows</a></li><li><a href="./user-guide.html">User guide</a></li><li><a href="./demo-data.html">What is real</a></li><li><a href="./phase-history.html">Phase history</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Run &amp; deploy</p>
+        <ul><li><a href="./setup.html">Setup</a></li><li><a href="./configuration.html">Configuration</a></li><li><a href="./deployment.html">Deployment</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Build &amp; operate</p>
+        <ul><li><a href="./development.html">Development</a></li><li><a href="./database.html">Database</a></li><li><a href="./api.html">HTTP API</a></li><li><a href="./testing.html" aria-current="page">Testing</a></li><li><a href="./security.html">Security</a></li><li><a href="./dependencies.html">Dependencies</a></li><li><a href="./contributing.html">Contributing</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Licence</p>
+        <ul><li><a href="./licensing.html">Licensing</a></li><li><a href="./license.html">Licence text</a></li></ul>
+      </div>
+        </details>
+        <h1 id="testing">Testing</h1>
+<p>The project has four verification suites. They are plain TypeScript scripts run with <code>tsx</code>, not a test framework. Each prints <code>PASS</code>/<code>FAIL</code> per check and exits non-zero if anything fails, so they work in CI without extra configuration.</p>
+<p>All four suites pass on the current codebase.</p>
+<p>Related: <a href="development.html">DEVELOPMENT.md</a>, <a href="architecture.html">ARCHITECTURE.md</a>, <a href="database.html">DATABASE.md</a>.</p>
+<hr>
+<h2 id="1-commands"><a class="anchor" href="#1-commands" aria-label="Link to this section">#</a>1. Commands</h2>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-bash">npm run typecheck                     <span class="hljs-comment"># TypeScript, no emit</span>
+npm run lint                          <span class="hljs-comment"># ESLint</span>
+npm run verify                        <span class="hljs-comment"># domain/business rules (in memory)</span>
+npm run verify:server                 <span class="hljs-comment"># real Postgres, auth, scoping, races</span>
+npx tsx scripts/verify-analytics.ts   <span class="hljs-comment"># analytics cross-check</span>
+npx tsx scripts/verify-topup.ts       <span class="hljs-comment"># demo replay</span>
+npm run build                         <span class="hljs-comment"># production build</span></code></pre></div>
+<p>Recommended before every hand-off:</p>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-bash">npm run typecheck &amp;&amp; npm run lint &amp;&amp; npm run verify &amp;&amp; npm run verify:server
+npx tsx scripts/verify-analytics.ts &amp;&amp; npx tsx scripts/verify-topup.ts
+npm run build</code></pre></div>
+<hr>
+<h2 id="2-suite-1-domain-rules-npm-run-verify"><a class="anchor" href="#2-suite-1-domain-rules-npm-run-verify" aria-label="Link to this section">#</a>2. Suite 1 — domain rules (<code>npm run verify</code>)</h2>
+<p>Runs <code>scripts/verify.ts</code> entirely in memory against the generated demo library. No database, no browser, no network. Fast enough to run on every change.</p>
+<h3 id="what-it-covers"><a class="anchor" href="#what-it-covers" aria-label="Link to this section">#</a>What it covers</h3>
+<p><strong>MAKAUT numbers</strong></p>
+<ul>
+<li>Roll number parsing for CSE, ECE, ME, CE, EE.</li>
+<li>Rejection of other college codes, unknown branches and wrong lengths.</li>
+<li>Registration numbers, regular and lateral.</li>
+<li>Agreement between roll and registration year.</li>
+<li>Builder/parser round trips.</li>
+<li>Semester calculation for regular, lateral, first-year, even-term and graduated students.</li>
+<li>Date-of-birth to password conversion (multiple input formats, invalid dates).</li>
+</ul>
+<p><strong>Demo population</strong></p>
+<ul>
+<li>About 1,050 current students, under the 1,440 seat cap.</li>
+<li>Alumni and leavers exist; senior years are smaller.</li>
+<li>Every year has every branch.</li>
+<li>Every roll and registration number is valid and unique.</li>
+<li>Branch and semester agree with the number.</li>
+<li>No lateral entries in the first year.</li>
+<li>The demo student is 4th-year CSE.</li>
+</ul>
+<p><strong>Catalog</strong></p>
+<ul>
+<li>3,636 titles built from the syllabus.</li>
+<li>All five branches have papers in all eight semesters.</li>
+<li>Every course code exists.</li>
+<li>Filters: department + semester, course code, general collection, author/name search.</li>
+</ul>
+<p><strong>Rules</strong></p>
+<ul>
+<li>A student with ₹50+ unpaid fines is blocked.</li>
+<li>A title with every copy out cannot be issued.</li>
+<li>Returning a copy promotes the next person in the queue.</li>
+<li>Overdue returns charge ₹2 per day; INR formatting.</li>
+<li>Adjust, collect and double-collect behaviour; waive.</li>
+<li>Settings validation rejects negative fees.</li>
+<li>Members cannot issue, process returns, renew someone else&#39;s loan, or review an unborrowed book.</li>
+<li>Renewal stops at the limit.</li>
+<li>Reserve for pickup, duplicate reservation rejection, cancellation.</li>
+<li>Wishlist toggle.</li>
+<li>Issuing a reserved book fulfils the hold.</li>
+<li>Duplicate ISBN rejected; books may omit ISBN.</li>
+<li>Deleting a title on loan is blocked.</li>
+<li>Issuing a specific copy by barcode; marking a copy lost lowers stock.</li>
+<li>Departmental titles cannot be issued.</li>
+<li>Enrolment: derived branch/semester, birth-date password, lateral starts in semester 3, duplicate/invalid numbers refused, faculty need e-mail.</li>
+<li>Bulk import enrols valid rows and reports invalid ones.</li>
+<li>Card lookup by member code.</li>
+<li>CSV parsing with quotes, commas, aliases; student and book templates.</li>
+<li>Book import adds new titles, skips duplicates and bad rows.</li>
+</ul>
+<p><strong>Inventory</strong></p>
+<ul>
+<li><code>auditInventory</code> returns zero discrepancies after every scenario, including the initial seed.</li>
+</ul>
+<hr>
+<h2 id="3-suite-2-server-and-security-npm-run-verifyserver"><a class="anchor" href="#3-suite-2-server-and-security-npm-run-verifyserver" aria-label="Link to this section">#</a>3. Suite 2 — server and security (<code>npm run verify:server</code>)</h2>
+<p>Runs <code>scripts/verify-server.ts</code> against a real PostgreSQL (in-memory PGlite) with the real migrations, repository and action pipeline.</p>
+<h3 id="what-it-covers"><a class="anchor" href="#what-it-covers" aria-label="Link to this section">#</a>What it covers</h3>
+<p><strong>Database and seeding</strong></p>
+<ul>
+<li>All four migrations applied (<code>schema_migrations</code> count = 4).</li>
+<li>Every live user has credentials.</li>
+<li>The whole library loads; the seed is inventory-consistent.</li>
+<li>No plaintext passwords are stored (all hashes start with <code>$2</code>).</li>
+</ul>
+<p><strong>Authentication</strong></p>
+<ul>
+<li>Librarian signs in with e-mail, tolerant of case and surrounding spaces.</li>
+<li>Wrong password and unknown e-mail refused.</li>
+<li>Student signs in with roll number and birth date.</li>
+<li>Unknown roll number refused.</li>
+<li>Valid cookie accepted; tampered, garbage and missing cookies rejected.</li>
+<li>A stale <code>token_version</code> is rejected.</li>
+</ul>
+<p><strong>Scoping</strong></p>
+<ul>
+<li>Librarian receives all live users, activity and roll numbers.</li>
+<li>Member receives the catalog but no other member&#39;s e-mail, phone, roll or registration number.</li>
+<li>Member sees only their own fines and notifications.</li>
+<li>Other members&#39; loans and holds are anonymised (<code>anon-...</code>).</li>
+<li>Member receives an empty activity log.</li>
+<li>Signed-out callers receive no data.</li>
+</ul>
+<p><strong>Authorization</strong></p>
+<ul>
+<li>Member cannot issue a loan, add a book, enrol a member, change settings or reset demo data.</li>
+<li>Unknown action returns 404; bad arguments return 400.</li>
+<li>Member cannot edit other members.</li>
+<li>Extra fields are stripped, so a member cannot escalate their role or change their member code.</li>
+<li>A review cannot be forged for another user.</li>
+</ul>
+<p><strong>Persistence and circulation</strong></p>
+<ul>
+<li>Member reserves for pickup; the reservation is in the database.</li>
+<li>Librarian issues it; stock drops, the reservation is fulfilled, activity records the librarian and <code>card scanned</code>.</li>
+<li>A duplicate issue is refused and writes nothing.</li>
+<li>Inventory remains consistent.</li>
+</ul>
+<p><strong>Concurrency</strong></p>
+<ul>
+<li>Two simultaneous reservations for one copy: exactly one wins.</li>
+<li>No over-reservation after the race.</li>
+<li>Direct SQL attempts to create a second active loan of the same title and negative stock are refused by database constraints.</li>
+</ul>
+<p><strong>Enrolment and passwords</strong></p>
+<ul>
+<li>Librarian enrols a student; the temporary password is the birth date, stored hashed and flagged <code>must_change</code>.</li>
+<li>Duplicate and invalid roll numbers refused.</li>
+<li>New student signs in and must change the password.</li>
+<li>Wrong current password refused.</li>
+<li>Password change bumps the token version.</li>
+<li>Old password stops working; old sessions are signed out.</li>
+</ul>
+<p><strong>Imports</strong></p>
+<ul>
+<li>Valid rows import; invalid rows are reported.</li>
+<li>The import reply contains no passwords.</li>
+<li>Imported students can sign in with their birth date.</li>
+<li>Members cannot import.</li>
+</ul>
+<p><strong>Demo reset</strong></p>
+<ul>
+<li>Librarian reset restores the demo and the demo credentials.</li>
+</ul>
+<p><strong>ISBN lookup</strong> (with stubbed network)</p>
+<ul>
+<li>ISBN-10 and ISBN-13 checksums.</li>
+<li>Merged metadata from both sources.</li>
+<li>Missing fields are never invented.</li>
+<li>Fallback to one source.</li>
+<li>Unknown ISBN reported as not found.</li>
+<li>Retry of a flaky service.</li>
+<li>Clear offline error.</li>
+<li>Genre guessing.</li>
+</ul>
+<p><strong>Assistant restrictions</strong></p>
+<ul>
+<li>Assistant signs in with the assistant role.</li>
+<li>Cannot waive fines, change rules or run rollover.</li>
+<li>Can check visitors in and out.</li>
+<li>Same person cannot be checked in twice.</li>
+<li>Students cannot use the reading-room desk.</li>
+<li>Room shows who is inside and 150 seats.</li>
+</ul>
+<p><strong>Extras</strong></p>
+<ul>
+<li>Bad e-mail refused; opting in needs an address.</li>
+<li>Opt-in stores the preference.</li>
+<li>Students send book requests and see only their own.</li>
+<li>Students cannot answer requests; librarians can.</li>
+<li>The answer reaches the opted-in student&#39;s outbox with an unsubscribe link.</li>
+<li>Members who did not opt in get no e-mail.</li>
+<li>Unsubscribe token turns e-mail off; unknown token refused.</li>
+<li>Students cannot post notices; staff can.</li>
+<li>Rollover plan moves students up and graduates the final year.</li>
+<li>Running rollover again in the same term changes almost nothing.</li>
+</ul>
+<hr>
+<h2 id="4-suite-3-analytics-npx-tsx-scriptsverify-analyticsts"><a class="anchor" href="#4-suite-3-analytics-npx-tsx-scriptsverify-analyticsts" aria-label="Link to this section">#</a>4. Suite 3 — analytics (<code>npx tsx scripts/verify-analytics.ts</code>)</h2>
+<p>Generates the demo library and compares the report against direct counts.</p>
+<p>Checks:</p>
+<ul>
+<li>All eight sections are present.</li>
+<li>Books issued, returned and visits equal direct counts.</li>
+<li>Fines charged equal the direct sum.</li>
+<li>Trend buckets add up to the total issued.</li>
+<li>Loans by kind, subject and branch reconcile.</li>
+<li>Branch, faculty and year filters narrow correctly.</li>
+<li>Longer periods use monthly buckets.</li>
+<li>A single day works.</li>
+<li>A period with no activity does not break.</li>
+<li>No <code>NaN</code> or <code>Infinity</code> anywhere in the report.</li>
+<li>Occupancy stays within the 150 seats.</li>
+<li>CSV export contains every section and escapes commas.</li>
+</ul>
+<hr>
+<h2 id="5-suite-4-demo-top-up-npx-tsx-scriptsverify-topupts"><a class="anchor" href="#5-suite-4-demo-top-up-npx-tsx-scriptsverify-topupts" aria-label="Link to this section">#</a>5. Suite 4 — demo top-up (<code>npx tsx scripts/verify-topup.ts</code>)</h2>
+<p>Starts the demo 45 days in the past, runs the top-up, and checks the replay:</p>
+<ul>
+<li>The demo starts about 45 days behind.</li>
+<li>Top-up succeeds and restores the clock afterwards.</li>
+<li>Adds a believable number of loans, returns and visits.</li>
+<li>Loans grow by the issued count; visits grow.</li>
+<li>Nothing is dated in the future.</li>
+<li>Old rows are untouched (fines only grow).</li>
+<li>Last activity is recent.</li>
+<li>No loans fall on closed days (Sundays).</li>
+<li>Inventory stays consistent; no member holds the same title twice; every open loan has a copy on loan.</li>
+<li>Running it again adds almost nothing.</li>
+<li>A gap over four months is refused with advice to reset.</li>
+</ul>
+<hr>
+<h2 id="6-writing-a-test"><a class="anchor" href="#6-writing-a-test" aria-label="Link to this section">#</a>6. Writing a test</h2>
+<p>All suites use the same tiny harness:</p>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-ts"><span class="hljs-keyword">let</span> fails = <span class="hljs-number">0</span>;
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">t</span> = (<span class="hljs-params"><span class="hljs-attr">name</span>: <span class="hljs-built_in">string</span>, <span class="hljs-attr">condition</span>: <span class="hljs-built_in">boolean</span>, <span class="hljs-attr">detail</span>?: <span class="hljs-built_in">unknown</span></span>) =&gt; {
+  <span class="hljs-keyword">if</span> (!condition) fails++;
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(condition ? <span class="hljs-string">&quot;PASS&quot;</span> : <span class="hljs-string">&quot;FAIL&quot;</span>, name, condition ? <span class="hljs-string">&quot;&quot;</span> : <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(detail));
+};</code></pre></div>
+<p>Rules:</p>
+<ul>
+<li><p>One assertion per user-visible behaviour.</p>
+</li>
+<li><p>Pass the failing value as <code>detail</code> so a failure is diagnosable.</p>
+</li>
+<li><p>Clean up state between scenarios (build a fresh engine or reset the database).</p>
+</li>
+<li><p>Keep tests deterministic: fix clocks, seed values and network stubs.</p>
+</li>
+<li><p>For server tests, set environment variables <strong>before</strong> importing the database modules:</p>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-ts">process.<span class="hljs-property">env</span>.<span class="hljs-property">PGLITE_DIR</span> = <span class="hljs-string">&quot;memory&quot;</span>;
+process.<span class="hljs-property">env</span>.<span class="hljs-property">AUTH_SECRET</span> = <span class="hljs-string">&quot;test-secret-test-secret-123456&quot;</span>;
+<span class="hljs-keyword">delete</span> process.<span class="hljs-property">env</span>.<span class="hljs-property">DATABASE_URL</span>;</code></pre></div>
+</li>
+<li><p>Server tests call <code>runAction(session, name, args)</code>, not the HTTP route, so they do not need a running server.</p>
+</li>
+</ul>
+<hr>
+<h2 id="7-continuous-integration"><a class="anchor" href="#7-continuous-integration" aria-label="Link to this section">#</a>7. Continuous integration</h2>
+<p>Example GitHub Actions workflow:</p>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-yaml"><span class="hljs-attr">name:</span> <span class="hljs-string">ci</span>
+<span class="hljs-attr">on:</span> [<span class="hljs-string">push</span>, <span class="hljs-string">pull_request</span>]
+
+<span class="hljs-attr">jobs:</span>
+  <span class="hljs-attr">test:</span>
+    <span class="hljs-attr">runs-on:</span> <span class="hljs-string">ubuntu-latest</span>
+    <span class="hljs-attr">steps:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">uses:</span> <span class="hljs-string">actions/checkout@v4</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">uses:</span> <span class="hljs-string">actions/setup-node@v4</span>
+        <span class="hljs-attr">with:</span>
+          <span class="hljs-attr">node-version:</span> <span class="hljs-number">20</span>
+          <span class="hljs-attr">cache:</span> <span class="hljs-string">npm</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">run:</span> <span class="hljs-string">npm</span> <span class="hljs-string">ci</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">run:</span> <span class="hljs-string">npm</span> <span class="hljs-string">run</span> <span class="hljs-string">typecheck</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">run:</span> <span class="hljs-string">npm</span> <span class="hljs-string">run</span> <span class="hljs-string">lint</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">run:</span> <span class="hljs-string">npm</span> <span class="hljs-string">run</span> <span class="hljs-string">verify</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">run:</span> <span class="hljs-string">npm</span> <span class="hljs-string">run</span> <span class="hljs-string">verify:server</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">run:</span> <span class="hljs-string">npx</span> <span class="hljs-string">tsx</span> <span class="hljs-string">scripts/verify-analytics.ts</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">run:</span> <span class="hljs-string">npx</span> <span class="hljs-string">tsx</span> <span class="hljs-string">scripts/verify-topup.ts</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">run:</span> <span class="hljs-string">npm</span> <span class="hljs-string">run</span> <span class="hljs-string">build</span>
+        <span class="hljs-attr">env:</span>
+          <span class="hljs-attr">AUTH_SECRET:</span> <span class="hljs-string">ci-secret-ci-secret-123456</span></code></pre></div>
+<p>Notes:</p>
+<ul>
+<li>No external database is needed; the server suite uses in-memory PGlite.</li>
+<li>The build needs network access once for Google Fonts.</li>
+<li>If the build runs on a small runner, set <code>NODE_OPTIONS=--max-old-space-size=4096</code>.</li>
+</ul>
+<hr>
+<h2 id="8-manual-qa-checklist"><a class="anchor" href="#8-manual-qa-checklist" aria-label="Link to this section">#</a>8. Manual QA checklist</h2>
+<p>Automated tests do not cover layout, accessibility or real devices. Before a demonstration or release:</p>
+<h3 id="authentication"><a class="anchor" href="#authentication" aria-label="Link to this section">#</a>Authentication</h3>
+<ul>
+<li><input disabled="" type="checkbox"> Sign in as librarian, assistant, student and faculty.</li>
+<li><input disabled="" type="checkbox"> Wrong password shows a clear error.</li>
+<li><input disabled="" type="checkbox"> Eight wrong attempts trigger the rate-limit message.</li>
+<li><input disabled="" type="checkbox"> First-time student is forced to change the password.</li>
+<li><input disabled="" type="checkbox"> Sign out clears the session; Back does not reopen protected pages.</li>
+</ul>
+<h3 id="member-flows"><a class="anchor" href="#member-flows" aria-label="Link to this section">#</a>Member flows</h3>
+<ul>
+<li><input disabled="" type="checkbox"> Dashboard shows loans, due dates and fines.</li>
+<li><input disabled="" type="checkbox"> Catalog search and every filter work; empty results show an empty state.</li>
+<li><input disabled="" type="checkbox"> Reserve a free book, join a waitlist for a busy one, cancel both.</li>
+<li><input disabled="" type="checkbox"> Renew a loan; confirm the refusal when overdue or at the limit.</li>
+<li><input disabled="" type="checkbox"> Request a return; confirm the desk sees it.</li>
+<li><input disabled="" type="checkbox"> Digital card renders QR and barcode.</li>
+<li><input disabled="" type="checkbox"> Submit a review only for a borrowed title; toggle the wishlist.</li>
+<li><input disabled="" type="checkbox"> Update the reading goal and e-mail preference.</li>
+<li><input disabled="" type="checkbox"> Submit a book request; see it under Requests.</li>
+</ul>
+<h3 id="staff-flows"><a class="anchor" href="#staff-flows" aria-label="Link to this section">#</a>Staff flows</h3>
+<ul>
+<li><input disabled="" type="checkbox"> Enrol a student; the derived branch and semester are correct.</li>
+<li><input disabled="" type="checkbox"> Import students and books from CSV; bad rows are reported.</li>
+<li><input disabled="" type="checkbox"> Issue a reserved pickup by scanning the card.</li>
+<li><input disabled="" type="checkbox"> Issue a walk-in; blocked member sees the reason.</li>
+<li><input disabled="" type="checkbox"> Process a return; an overdue return creates the right fine.</li>
+<li><input disabled="" type="checkbox"> Collect a fine; receipt prints; waive (librarian) and adjust work; assistant is refused.</li>
+<li><input disabled="" type="checkbox"> Mark a copy lost/damaged/withdrawn; stock updates.</li>
+<li><input disabled="" type="checkbox"> Add a book by ISBN; missing fields stay empty.</li>
+<li><input disabled="" type="checkbox"> Print barcode labels.</li>
+<li><input disabled="" type="checkbox"> Check a visitor into the reading room; duplicate and full-room refusals.</li>
+<li><input disabled="" type="checkbox"> Post a notice; reply to a request; inspect the outbox.</li>
+<li><input disabled="" type="checkbox"> Run semester rollover preview and apply.</li>
+<li><input disabled="" type="checkbox"> Reset demo data and bring it up to today.</li>
+</ul>
+<h3 id="analytics"><a class="anchor" href="#analytics" aria-label="Link to this section">#</a>Analytics</h3>
+<ul>
+<li><input disabled="" type="checkbox"> Every section loads for 7, 30, 90 days and a custom range.</li>
+<li><input disabled="" type="checkbox"> Branch, year and member filters change the numbers.</li>
+<li><input disabled="" type="checkbox"> CSV and PDF exports open and contain the sections.</li>
+<li><input disabled="" type="checkbox"> A day with no activity does not break the page.</li>
+</ul>
+<h3 id="responsive-and-accessibility"><a class="anchor" href="#responsive-and-accessibility" aria-label="Link to this section">#</a>Responsive and accessibility</h3>
+<ul>
+<li><input disabled="" type="checkbox"> 375 px, 768 px and 1280 px widths, portrait and landscape.</li>
+<li><input disabled="" type="checkbox"> No horizontal scrolling outside tables.</li>
+<li><input disabled="" type="checkbox"> Light and dark themes.</li>
+<li><input disabled="" type="checkbox"> Keyboard-only: Tab order, dialogs trap focus, Esc closes, Enter submits.</li>
+<li><input disabled="" type="checkbox"> Screen reader labels on icon buttons and form controls.</li>
+<li><input disabled="" type="checkbox"> Reduced motion preference respected.</li>
+<li><input disabled="" type="checkbox"> Command palette opens with Ctrl/Cmd + K and navigates.</li>
+</ul>
+<h3 id="performance"><a class="anchor" href="#performance" aria-label="Link to this section">#</a>Performance</h3>
+<ul>
+<li><input disabled="" type="checkbox"> First load is under a few seconds on the demo.</li>
+<li><input disabled="" type="checkbox"> A mutation responds quickly; the patch updates the UI without a full reload.</li>
+<li><input disabled="" type="checkbox"> Two tabs stay reasonably in sync (polling + focus refresh).</li>
+</ul>
+<hr>
+<h2 id="9-what-is-not-tested-automatically"><a class="anchor" href="#9-what-is-not-tested-automatically" aria-label="Link to this section">#</a>9. What is not tested automatically</h2>
+<ul>
+<li>Real camera scanning on a physical device.</li>
+<li>Real SMTP delivery.</li>
+<li>Hosted Postgres providers (the suite uses PGlite, which shares the SQL).</li>
+<li>Multi-instance rate limiting (the limiter is per process).</li>
+<li>Long-running production load.</li>
+</ul>
+<p>These are documented as limits in <a href="architecture.html#14-scaling-and-limits">ARCHITECTURE.md</a> and <a href="security.html">SECURITY.md</a>.</p>
+
+        <nav class="doc-pager" aria-label="Previous and next document">
+          <a class="doc-pager-link prev" href="./api.html"><span>Previous</span><strong>← HTTP API</strong></a>
+          <a class="doc-pager-link next" href="./security.html"><span>Next</span><strong>Security →</strong></a>
+        </nav>
+        <p class="doc-source">
+          Found a mistake? The authoritative source is
+          <a href="https://github.com/Birendra-Nath-Nandi/library-management-system/blob/main/docs/TESTING.md" target="_blank" rel="noreferrer">docs/TESTING.md</a>.
+        </p>
+      </article>
+
+      <aside class="doc-toc" aria-label="On this page">
+        <p class="doc-nav-label">On this page</p>
+        <ul><li><a href="#1-commands">1. Commands</a></li><li><a href="#2-suite-1-domain-rules-npm-run-verify">2. Suite 1 — domain rules (npm run verify)</a></li><li><a href="#3-suite-2-server-and-security-npm-run-verifyserver">3. Suite 2 — server and security (npm run verify:server)</a></li><li><a href="#4-suite-3-analytics-npx-tsx-scriptsverify-analyticsts">4. Suite 3 — analytics (npx tsx scripts/verify-analytics.ts)</a></li><li><a href="#5-suite-4-demo-top-up-npx-tsx-scriptsverify-topupts">5. Suite 4 — demo top-up (npx tsx scripts/verify-topup.ts)</a></li><li><a href="#6-writing-a-test">6. Writing a test</a></li><li><a href="#7-continuous-integration">7. Continuous integration</a></li><li><a href="#8-manual-qa-checklist">8. Manual QA checklist</a></li><li><a href="#9-what-is-not-tested-automatically">9. What is not tested automatically</a></li></ul>
+      </aside>
+    </main>
+
+    <footer class="doc-footer">
+      <div class="wrap">
+        <p>© 2026 Birendra Nath Nandi and Team. Source available for study — credit the authors and ask before reuse.</p>
+        <p><a href="../index.html">Showcase</a> · <a href="./index.html">Documentation</a> · <a href="https://github.com/Birendra-Nath-Nandi/library-management-system" target="_blank" rel="noreferrer">GitHub</a></p>
+      </div>
+    </footer>
+
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-github" viewBox="0 0 24 24">
+        <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+        <path d="M9 18c-4.51 2-5-2-7-2" />
+      </symbol>
+    </svg>
+    <script src="../doc.js" defer></script>
+  </body>
+</html>

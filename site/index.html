@@ -6,7 +6,7 @@
     <title>MIT Central Library — The library, reimagined</title>
     <meta
       name="description"
-      content="A modern library management system for Mallabhum Institute of Technology: catalog, circulation, digital cards, holds, fines, reading room and analytics in one calm system."
+      content="A complete library management system for Mallabhum Institute of Technology: catalog, circulation, digital cards, holds, fines, reading room, requests and analytics — explained in depth, with architecture, workflows and every document."
     />
     <meta name="theme-color" content="#f5f6f9" />
     <script>
@@ -21,7 +21,7 @@
     <meta property="og:title" content="MIT Central Library — The library, reimagined" />
     <meta
       property="og:description"
-      content="Catalog, circulation, digital cards, holds, fines, reading room and analytics — one calm system for Mallabhum Institute of Technology."
+      content="Catalog, circulation, digital cards, holds, fines, reading room, requests and analytics — one calm system, explained from the counter to the database."
     />
     <meta property="og:url" content="https://birendra-nath-nandi.github.io/library-management-system/" />
     <meta property="og:image" content="https://birendra-nath-nandi.github.io/library-management-system/assets/og-image.png" />
@@ -114,6 +114,38 @@
         <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
       </symbol>
       <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6" /><path d="M12 19h8" /></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24">
+        <path d="m12 2 9 5-9 5-9-5 9-5Z" /><path d="m3 12 9 5 9-5" /><path d="m3 17 9 5 9-5" />
+      </symbol>
+      <symbol id="i-database" viewBox="0 0 24 24">
+        <ellipse cx="12" cy="5" rx="8" ry="3" /><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5" /><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" />
+      </symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6" /><path d="m8 6-6 6 6 6" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m20 6-11 11-5-5" /></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol>
+      <symbol id="i-graduation" viewBox="0 0 24 24">
+        <path d="M22 10 12 5 2 10l10 5 10-5Z" /><path d="M6 12v5c3 2 9 2 12 0v-5" />
+      </symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1" /></symbol>
+      <symbol id="i-key" viewBox="0 0 24 24">
+        <circle cx="7.5" cy="15.5" r="4.5" /><path d="m10.5 12.5 9-9" /><path d="m15 8 3 3" /><path d="m18 5 3 3" />
+      </symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7" /><path d="M21 3v6h-6" /></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4" /><path d="M8 3v4" /><path d="M3 11h18" />
+      </symbol>
+      <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8L3 5Z" /></symbol>
+      <symbol id="i-scale" viewBox="0 0 24 24">
+        <path d="M12 3v18" /><path d="M5 7h14" /><path d="m5 7-3 6h6L5 7Z" /><path d="m19 7-3 6h6l-3-6Z" /><path d="M8 21h8" />
+      </symbol>
+      <symbol id="i-list" viewBox="0 0 24 24">
+        <path d="M8 6h13" /><path d="M8 12h13" /><path d="M8 18h13" /><path d="M3 6h.01" /><path d="M3 12h.01" /><path d="M3 18h.01" />
+      </symbol>
+      <symbol id="i-zoom" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /><path d="M11 8v6" /><path d="M8 11h6" />
+      </symbol>
+      <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14" /><path d="m5 12 7 7 7-7" /></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
     </svg>
 
     <header class="nav" id="nav">
@@ -135,8 +167,9 @@
         <nav class="nav-links" aria-label="Primary">
           <a href="#overview">Overview</a>
           <a href="#features">Features</a>
-          <a href="#screens">Screens</a>
-          <a href="#stack">Stack</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#workflows">Workflows</a>
+          <a href="#docs">Docs</a>
           <a href="#faq">FAQ</a>
         </nav>
 
@@ -161,8 +194,12 @@
     <div class="mobile-menu" id="mobile-menu" hidden>
       <a href="#overview">Overview</a>
       <a href="#features">Features</a>
-      <a href="#screens">Screens</a>
-      <a href="#stack">Stack</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#workflows">Workflows</a>
+      <a href="#data">Data &amp; security</a>
+      <a href="#quality">Testing</a>
+      <a href="#docs">Docs</a>
+      <a href="#roadmap">Roadmap</a>
       <a href="#faq">FAQ</a>
       <a
         class="btn btn-primary"
@@ -185,9 +222,9 @@
             cards, holds, fines, reading room and analytics in one calm system.
           </p>
           <div class="hero-actions" data-reveal>
-            <a class="btn btn-primary" href="#features">
-              Explore the build
-              <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+            <a class="btn btn-primary" href="#overview">
+              Take the tour
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-down" /></svg>
             </a>
             <a
               class="btn btn-outline"
@@ -246,35 +283,269 @@
         </div>
       </section>
 
-      <section class="stats" id="overview" aria-label="Project at a glance">
-        <div class="wrap stats-grid">
-          <div class="stat" data-reveal>
-            <span class="stat-num" data-count="3636">3,636</span>
-            <span class="stat-label">titles in the catalog</span>
+      <section class="overview" id="overview" aria-labelledby="overview-title">
+        <div class="wrap overview-intro">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow">The project</p>
+            <h2 id="overview-title">A library desk that remembers everything.</h2>
+            <p class="lede">
+              Most college libraries run on a mix of registers, spreadsheets and memory. This project puts the
+              catalogue, the counter, the member and the annual report on the same set of rules — so the
+              library can answer a simple question at any moment: <em>what is true right now?</em>
+            </p>
           </div>
-          <div class="stat" data-reveal>
-            <span class="stat-num" data-count="1050">1,050</span>
-            <span class="stat-label">students on the rolls</span>
+
+          <div class="overview-story" data-reveal>
+            <div class="story-lead">
+              <p class="story-label">The problem</p>
+              <p class="story-quote">A register can record a book. It cannot tell you what to do next.</p>
+            </div>
+            <div class="story-body">
+              <p>
+                A student walks in looking for the one copy of a prescribed text. The catalogue says it is
+                available; the shelf says otherwise. A fine was collected but not written down. A semester
+                rollover is done by hand, twice, and two lists disagree. None of this is anyone’s fault — it
+                is what happens when each task keeps its own book.
+              </p>
+              <p>
+                This system replaces those separate books with one. Availability is calculated from the same
+                copies the desk issues, the fine is the same fine the member sees, and the annual report is
+                built from the loans that actually happened. The rules are written once, in code, and applied
+                everywhere.
+              </p>
+              <div class="story-pillars">
+                <div>
+                  <span class="pillar-num">01</span>
+                  <h3>One source of truth</h3>
+                  <p>Every screen reads the same scoped snapshot. There is no second copy to reconcile.</p>
+                </div>
+                <div>
+                  <span class="pillar-num">02</span>
+                  <h3>Rules before records</h3>
+                  <p>Limits, holds, fines and renewals are checked before anything is written, not after.</p>
+                </div>
+                <div>
+                  <span class="pillar-num">03</span>
+                  <h3>Calm by default</h3>
+                  <p>Plain language, quiet surfaces and a desk that tells you what needs attention.</p>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="stat" data-reveal>
-            <span class="stat-num" data-count="20000" data-suffix="+">20,000+</span>
-            <span class="stat-label">loans in the demo</span>
+        </div>
+
+        <div class="stats" aria-label="The demo library at a glance">
+          <div class="wrap stats-grid">
+            <div class="stat" data-reveal>
+              <span class="stat-num" data-count="3636">3,636</span>
+              <span class="stat-label">titles in the catalog</span>
+            </div>
+            <div class="stat" data-reveal>
+              <span class="stat-num" data-count="1050">1,050</span>
+              <span class="stat-label">students on the rolls</span>
+            </div>
+            <div class="stat" data-reveal>
+              <span class="stat-num" data-count="20000" data-suffix="+">20,000+</span>
+              <span class="stat-label">loans in the demo</span>
+            </div>
+            <div class="stat" data-reveal>
+              <span class="stat-num" data-count="150">150</span>
+              <span class="stat-label">reading-room seats</span>
+            </div>
           </div>
-          <div class="stat" data-reveal>
-            <span class="stat-num" data-count="150">150</span>
-            <span class="stat-label">reading-room seats</span>
+        </div>
+
+        <div class="wrap overview-roles">
+          <div class="section-head compact" data-reveal>
+            <p class="eyebrow">Who it is for</p>
+            <h2>Three roles. One library.</h2>
+            <p class="lede">
+              Everyone sees the same catalogue and the same truth, scoped to what their role needs. Choose a
+              role to see the library from where they stand.
+            </p>
+          </div>
+
+          <div class="tabs role-tabs" data-tabs="roles" data-reveal>
+            <div class="tablist" role="tablist" aria-label="Library roles">
+              <button
+                class="tab"
+                type="button"
+                role="tab"
+                id="role-tab-member"
+                aria-controls="role-panel-member"
+                aria-selected="true"
+              >
+                <svg class="icon" aria-hidden="true"><use href="#i-graduation" /></svg>
+                Students &amp; faculty
+              </button>
+              <button
+                class="tab"
+                type="button"
+                role="tab"
+                id="role-tab-librarian"
+                aria-controls="role-panel-librarian"
+                aria-selected="false"
+              >
+                <svg class="icon" aria-hidden="true"><use href="#i-book" /></svg>
+                Librarian
+              </button>
+              <button
+                class="tab"
+                type="button"
+                role="tab"
+                id="role-tab-assistant"
+                aria-controls="role-panel-assistant"
+                aria-selected="false"
+              >
+                <svg class="icon" aria-hidden="true"><use href="#i-users" /></svg>
+                Assistant librarian
+              </button>
+            </div>
+
+            <div
+              class="tab-panel role-panel"
+              id="role-panel-member"
+              role="tabpanel"
+              aria-labelledby="role-tab-member"
+              tabindex="0"
+            >
+              <div class="role-panel-grid">
+                <div>
+                  <p class="feature-index">The member</p>
+                  <h3>Borrow, reserve and renew from a phone.</h3>
+                  <p>
+                    A student or faculty member signs in with a university roll number or e-mail, searches a
+                    catalogue organised by branch, semester and paper, and sees availability that already
+                    accounts for books set aside for someone else.
+                  </p>
+                  <p>
+                    Reserving for pickup, joining a waitlist, renewing a loan and checking a due date are two
+                    taps each. The digital card carries a scannable QR, so “I forgot my card” stops being a
+                    reason to go back to the hostel.
+                  </p>
+                  <a class="text-link" href="./docs/user-guide.html">
+                    Read the member guide
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+                  </a>
+                </div>
+                <div class="role-card">
+                  <p class="role-card-title">What they can do</p>
+                  <ul class="ticks">
+                    <li>Search by course, paper, author, ISBN or subject</li>
+                    <li>Reserve a free copy or join the waitlist</li>
+                    <li>Renew when the rules allow it</li>
+                    <li>Request a return and track a fine</li>
+                    <li>Keep a reading goal and borrowing history</li>
+                    <li>Ask for a book and read the staff reply</li>
+                  </ul>
+                  <p class="role-note">
+                    They never receive another member’s name, e-mail, phone, roll or registration number.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="tab-panel role-panel"
+              id="role-panel-librarian"
+              role="tabpanel"
+              aria-labelledby="role-tab-librarian"
+              tabindex="0"
+              hidden
+            >
+              <div class="role-panel-grid">
+                <div>
+                  <p class="feature-index">The librarian</p>
+                  <h3>Run the whole library from one desk.</h3>
+                  <p>
+                    The librarian sees everything: circulation, books, members, analytics, requests, notices,
+                    rules and settings. Issuing and returning take a scan; fines are collected with a receipt;
+                    enrolment derives a student’s branch and semester from their roll number instead of asking
+                    for them.
+                  </p>
+                  <p>
+                    Rules that belong to the institution — loan periods, limits, the fine rate, the hold window,
+                    opening days — live in one settings screen. The librarian is the final authority on
+                    sensitive actions, and every change leaves an activity entry.
+                  </p>
+                  <a class="text-link" href="./docs/workflows.html">
+                    Follow the librarian workflows
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+                  </a>
+                </div>
+                <div class="role-card">
+                  <p class="role-card-title">What they can do</p>
+                  <ul class="ticks">
+                    <li>Issue, return and renew at the desk</li>
+                    <li>Enrol one member or import a whole batch</li>
+                    <li>Add books, change copies, print labels</li>
+                    <li>Collect, adjust or waive a fine</li>
+                    <li>Run the reading room and answer requests</li>
+                    <li>Read analytics, change rules, roll over semesters</li>
+                  </ul>
+                  <p class="role-note">
+                    Demo top-up is librarian-only. In demo mode any staff account may reset the demo data.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="tab-panel role-panel"
+              id="role-panel-assistant"
+              role="tabpanel"
+              aria-labelledby="role-tab-assistant"
+              tabindex="0"
+              hidden
+            >
+              <div class="role-panel-grid">
+                <div>
+                  <p class="feature-index">The assistant</p>
+                  <h3>The desk, without the keys to the rulebook.</h3>
+                  <p>
+                    The assistant librarian does the daily work of the counter: issuing, returns, fines,
+                    members, books, the reading room, requests and notices. What changes is not the interface
+                    but the permission behind it.
+                  </p>
+                  <p>
+                    Waiving or adjusting a fine, changing library rules, deleting a book, running semester
+                    rollover and topping up the demo are reserved for the librarian. The restriction is
+                    enforced by the server, not hidden with CSS.
+                  </p>
+                  <a class="text-link" href="./docs/security.html#6-authorization">
+                    How authorisation is enforced
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+                  </a>
+                </div>
+                <div class="role-card">
+                  <p class="role-card-title">The same desk, fewer keys</p>
+                  <ul class="ticks">
+                    <li><strong>Can</strong> issue, return, collect fines and run the reading room</li>
+                    <li><strong>Can</strong> manage books and members, answer requests, post notices</li>
+                    <li><strong>Can</strong> read analytics and look up an ISBN</li>
+                    <li><strong>Cannot</strong> waive or adjust a fine</li>
+                    <li><strong>Cannot</strong> change rules, delete books or roll over semesters</li>
+                    <li><strong>Cannot</strong> top up the demo data</li>
+                  </ul>
+                  <p class="role-note">
+                    Least privilege is a design rule: the desk needs the work, not the whole library.
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="section" id="features">
+      <section class="section features" id="features" aria-labelledby="features-title">
         <div class="wrap">
           <div class="section-head" data-reveal>
             <p class="eyebrow">The product</p>
-            <h2>One system for the whole library.</h2>
+            <h2 id="features-title">Every counter, every shelf, one system.</h2>
             <p class="lede">
               The catalog, the desk, the member and the annual report all read from the same rules and the
-              same data. Nothing is re-typed, and nothing is out of date.
+              same data. Nothing is re-typed, and nothing is out of date. These are the capabilities behind
+              that sentence, starting with the busiest place in the library.
             </p>
           </div>
 
@@ -284,21 +555,18 @@
               <h3>The desk, without the paperwork.</h3>
               <p>
                 Scan a library card, scan a book. Limits, holds, fines and suspensions are checked by the
-                same rules the members see, before anything leaves the desk.
+                same rules the members see, before anything leaves the desk. If a rule says no, the action
+                writes nothing and explains why.
               </p>
               <ul class="ticks">
                 <li>Issue, return and renew in seconds</li>
                 <li>Barcode and card scanning built in</li>
                 <li>Fines collected with a printable receipt</li>
+                <li>Every attempt logged, refusals included</li>
               </ul>
-              <a
-                class="text-link"
-                href="https://github.com/Birendra-Nath-Nandi/library-management-system/blob/main/docs/WORKFLOWS.md"
-                target="_blank"
-                rel="noreferrer"
-              >
+              <a class="text-link" href="./docs/workflows.html#4-borrowing">
                 Follow the circulation flow
-                <svg class="icon" aria-hidden="true"><use href="#i-up-right" /></svg>
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
               </a>
             </div>
             <div class="feature-visual">
@@ -325,21 +593,18 @@
               <h3>Every borrower, looked after.</h3>
               <p>
                 Current loans, due dates, ready holds and reading goals on one quiet dashboard. Renewals
-                and reservations take two taps, and the card is always in their pocket.
+                and reservations take two taps, and the card is always in their pocket. When a book comes
+                back, the next person in the queue is told.
               </p>
               <ul class="ticks">
                 <li>Live due-date reminders and ready holds</li>
-                <li>A waitlist that tells the truth</li>
-                <li>Digital card with a scannable QR</li>
+                <li>A waitlist that tells the truth about position</li>
+                <li>Digital card with a scannable QR and barcode</li>
+                <li>Reading goal, history, reviews and wishlist</li>
               </ul>
-              <a
-                class="text-link"
-                href="https://github.com/Birendra-Nath-Nandi/library-management-system/blob/main/docs/USER_GUIDE.md"
-                target="_blank"
-                rel="noreferrer"
-              >
+              <a class="text-link" href="./docs/user-guide.html#2-members">
                 Read the member guide
-                <svg class="icon" aria-hidden="true"><use href="#i-up-right" /></svg>
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
               </a>
             </div>
             <div class="feature-visual">
@@ -360,58 +625,53 @@
             </div>
           </article>
         </div>
-      </section>
 
-      <section class="dark-band" id="screens">
-        <div class="wrap">
-          <article class="feature" data-reveal>
-            <div class="feature-copy">
-              <p class="feature-index">03 — Analytics</p>
-              <h3>See the whole library clearly.</h3>
-              <p>
-                Borrowing, collection, demand, members, fines and the reading room, measured against the
-                period before. Export the annual report without touching a spreadsheet.
-              </p>
-              <ul class="ticks">
-                <li>Eight report sections, one source of truth</li>
-                <li>Department, year and member filters</li>
-                <li>One-click CSV export</li>
-              </ul>
-              <a
-                class="text-link"
-                href="https://github.com/Birendra-Nath-Nandi/library-management-system/blob/main/docs/ARCHITECTURE.md"
-                target="_blank"
-                rel="noreferrer"
-              >
-                How the report is built
-                <svg class="icon" aria-hidden="true"><use href="#i-up-right" /></svg>
-              </a>
-            </div>
-            <div class="feature-visual">
-              <div class="browser browser-dark">
-                <div class="browser-bar" aria-hidden="true">
-                  <i></i><i></i><i></i>
-                  <span class="browser-url">mit-library.edu/admin/analytics</span>
+        <div class="dark-band" id="analytics">
+          <div class="wrap">
+            <article class="feature" data-reveal>
+              <div class="feature-copy">
+                <p class="feature-index">03 — Analytics</p>
+                <h3>See the whole library clearly.</h3>
+                <p>
+                  Borrowing, collection, demand, members, fines and the reading room, measured against the
+                  period before. Export the annual report without touching a spreadsheet. Every number is
+                  calculated from the loans and visits that actually happened.
+                </p>
+                <ul class="ticks">
+                  <li>Eight report sections, one source of truth</li>
+                  <li>Department, year and member filters</li>
+                  <li>Comparison with the previous period</li>
+                  <li>One-click CSV or PDF export per section</li>
+                </ul>
+                <a class="text-link" href="./docs/architecture.html#9-analytics-pipeline">
+                  How the report is built
+                  <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+                </a>
+              </div>
+              <div class="feature-visual">
+                <div class="browser browser-dark">
+                  <div class="browser-bar" aria-hidden="true">
+                    <i></i><i></i><i></i>
+                    <span class="browser-url">mit-library.edu/admin/analytics</span>
+                  </div>
+                  <img
+                    src="./assets/screenshots/analytics.webp"
+                    width="2880"
+                    height="2000"
+                    alt="The collection analytics report with title counts, copies on loan and loans by subject"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </div>
-                <img
-                  src="./assets/screenshots/analytics.webp"
-                  width="2880"
-                  height="2000"
-                  alt="The collection analytics report with title counts, copies on loan and loans by subject"
-                  loading="lazy"
-                  decoding="async"
-                />
+                <div class="chip chip-dark">
+                  <svg class="icon" aria-hidden="true"><use href="#i-chart" /></svg>
+                  <div><strong>92% on time</strong><span>last 30 days</span></div>
+                </div>
               </div>
-              <div class="chip chip-dark">
-                <svg class="icon" aria-hidden="true"><use href="#i-chart" /></svg>
-                <div><strong>92% on time</strong><span>last 30 days</span></div>
-              </div>
-            </div>
-          </article>
+            </article>
+          </div>
         </div>
-      </section>
 
-      <section class="section">
         <div class="wrap">
           <article class="feature" data-reveal>
             <div class="feature-copy">
@@ -419,13 +679,18 @@
               <h3>A library card that lives in your pocket.</h3>
               <p>
                 A member ID with a scannable QR, available on any phone. No plastic, no queue, and no
-                “I forgot my card” at the desk.
+                “I forgot my card” at the desk. Staff can scan the same code from the counter.
               </p>
               <ul class="ticks">
                 <li>Flip to barcode in one tap</li>
                 <li>Works offline on the phone</li>
-                <li>Staff scan it at the desk</li>
+                <li>Deterministic member code, no guesswork</li>
+                <li>Name, tier and validity always visible</li>
               </ul>
+              <a class="text-link" href="./docs/user-guide.html#25-digital-card">
+                See the digital card
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+              </a>
             </div>
             <div class="feature-visual device-duo">
               <div class="browser browser-back">
@@ -455,252 +720,1568 @@
             </div>
           </article>
         </div>
+
+        <div class="section bento-section">
+          <div class="wrap">
+            <div class="section-head" data-reveal>
+              <p class="eyebrow">The details</p>
+              <h2>The small things, handled.</h2>
+              <p class="lede">
+                The parts of a library that usually live in a register — holds, fines, requests, notices,
+                occupancy — are part of the same system.
+              </p>
+            </div>
+
+            <div class="bento">
+              <article class="bento-card wide" data-reveal>
+                <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-bookmark" /></svg></span>
+                <h3>Holds that keep their promise</h3>
+                <p>
+                  Waitlists promote in order, holds expire, and the next member is told the moment a copy
+                  comes back. The catalog’s “available” count already accounts for books set aside.
+                </p>
+              </article>
+
+              <article class="bento-card" data-reveal>
+                <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-clock" /></svg></span>
+                <h3>Fines, without the argument</h3>
+                <p>₹2 a day, capped, receipted. Adjust or waive with a reason and an audit trail.</p>
+              </article>
+
+              <article class="bento-card" data-reveal>
+                <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-users" /></svg></span>
+                <h3>A reading room, counted</h3>
+                <p>150 seats, live occupancy and daily visits — without a paper register at the door.</p>
+              </article>
+
+              <article class="bento-card" data-reveal>
+                <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg></span>
+                <h3>Requests, answered</h3>
+                <p>Members ask for a title; staff reply in the same thread, and the answer reaches the inbox.</p>
+              </article>
+
+              <article class="bento-card" data-reveal>
+                <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-shield" /></svg></span>
+                <h3>Notices and an outbox</h3>
+                <p>Every e-mail is recorded, with a working unsubscribe link and no silent sends.</p>
+              </article>
+
+              <article class="bento-card wide" data-reveal>
+                <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg></span>
+                <h3>Three roles, one truth</h3>
+                <p>
+                  Librarian, assistant and member see exactly what they should. Permissions are enforced on
+                  the server, not hidden in the interface, and members never receive another member’s data.
+                </p>
+              </article>
+
+              <article class="bento-card wide" data-reveal>
+                <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-import" /></svg></span>
+                <h3>Import the real world</h3>
+                <p>Students and books in from CSV, with row-level errors; reports out as CSV.</p>
+              </article>
+
+              <article class="bento-card dark wide" data-reveal>
+                <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-offline" /></svg></span>
+                <h3>No Docker. No setup.</h3>
+                <p>
+                  The demo ships with PGlite, a real Postgres in a single file. <code>npm run dev</code> and
+                  the library is there — no database server, no seed script, no waiting.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <section class="section bento-section">
+      <section class="section capability-section" id="capabilities" aria-labelledby="capabilities-title">
         <div class="wrap">
           <div class="section-head" data-reveal>
-            <p class="eyebrow">The details</p>
-            <h2>The small things, handled.</h2>
+            <p class="eyebrow">Everything in the system</p>
+            <h2 id="capabilities-title">Twenty capabilities, one index.</h2>
             <p class="lede">
-              The parts of a library that usually live in a register — holds, fines, requests, notices,
-              occupancy — are part of the same system.
+              A quick, filterable map of what the system actually does. Filter by the part of the library you
+              care about, or leave it on “All” for the complete list.
             </p>
           </div>
 
-          <div class="bento">
-            <article class="bento-card wide" data-reveal>
+          <div class="cap-filters" role="group" aria-label="Filter capabilities" data-reveal>
+            <button class="chip-filter is-active" type="button" data-cap-filter="all" aria-pressed="true">All</button>
+            <button class="chip-filter" type="button" data-cap-filter="catalog" aria-pressed="false">Catalog</button>
+            <button class="chip-filter" type="button" data-cap-filter="circulation" aria-pressed="false">Circulation</button>
+            <button class="chip-filter" type="button" data-cap-filter="members" aria-pressed="false">Members</button>
+            <button class="chip-filter" type="button" data-cap-filter="desk" aria-pressed="false">Desk</button>
+            <button class="chip-filter" type="button" data-cap-filter="insights" aria-pressed="false">Insights</button>
+            <button class="chip-filter" type="button" data-cap-filter="trust" aria-pressed="false">Trust</button>
+          </div>
+
+          <div class="cap-grid" data-cap-grid data-reveal>
+            <article class="cap-card" data-cat="catalog">
+              <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-book" /></svg></span>
+              <h3>Course-aware catalogue</h3>
+              <p>3,636 titles organised by branch, semester and paper, with a general collection alongside.</p>
+            </article>
+            <article class="cap-card" data-cat="catalog">
+              <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-search" /></svg></span>
+              <h3>Search and filters</h3>
+              <p>Title, author, ISBN, course, genre, subject, availability, year, rating and collection.</p>
+            </article>
+            <article class="cap-card" data-cat="catalog">
+              <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-filter" /></svg></span>
+              <h3>Availability that tells the truth</h3>
+              <p>“Available” excludes copies on loan, lost, damaged, withdrawn or held for someone else.</p>
+            </article>
+            <article class="cap-card" data-cat="catalog">
+              <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-scan" /></svg></span>
+              <h3>ISBN lookup</h3>
+              <p>Staff scan an ISBN; Open Library and Google Books metadata is merged, never invented.</p>
+            </article>
+
+            <article class="cap-card" data-cat="circulation">
+              <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-refresh" /></svg></span>
+              <h3>Issue and return</h3>
+              <p>Card scan or manual ID, barcode or title, with eligibility checked before the write.</p>
+            </article>
+            <article class="cap-card" data-cat="circulation">
               <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-bookmark" /></svg></span>
-              <h3>Holds that keep their promise</h3>
-              <p>
-                Waitlists promote in order, holds expire, and the next member is told the moment a copy
-                comes back. The catalog’s “available” count already accounts for books set aside.
-              </p>
+              <h3>Holds and waitlists</h3>
+              <p>Pickup reservations, ordered queues, expiry windows and automatic promotion.</p>
             </article>
-
-            <article class="bento-card" data-reveal>
+            <article class="cap-card" data-cat="circulation">
               <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-clock" /></svg></span>
-              <h3>Fines, without the argument</h3>
-              <p>₹2 a day, capped, receipted. Adjust or waive with a reason and an audit trail.</p>
+              <h3>Renewals</h3>
+              <p>Due dates move to the next open day, until the limit or another member’s hold stops it.</p>
+            </article>
+            <article class="cap-card" data-cat="circulation">
+              <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-card" /></svg></span>
+              <h3>Fines and receipts</h3>
+              <p>₹2 a day, calendar-based, printable. Collect, adjust or waive with an audit trail.</p>
             </article>
 
-            <article class="bento-card" data-reveal>
-              <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-users" /></svg></span>
-              <h3>A reading room, counted</h3>
-              <p>150 seats, live occupancy and daily visits — without a paper register at the door.</p>
+            <article class="cap-card" data-cat="members">
+              <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-graduation" /></svg></span>
+              <h3>Enrolment from a roll number</h3>
+              <p>Branch, admission year, lateral status and semester are derived from MAKAUT numbers.</p>
             </article>
-
-            <article class="bento-card" data-reveal>
-              <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg></span>
-              <h3>Requests, answered</h3>
-              <p>Members ask for a title; staff reply in the same thread, and the answer reaches the inbox.</p>
-            </article>
-
-            <article class="bento-card" data-reveal>
-              <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-shield" /></svg></span>
-              <h3>Notices and an outbox</h3>
-              <p>Every e-mail is recorded, with a working unsubscribe link and no silent sends.</p>
-            </article>
-
-            <article class="bento-card wide" data-reveal>
-              <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg></span>
-              <h3>Three roles, one truth</h3>
-              <p>
-                Librarian, assistant and member see exactly what they should. Permissions are enforced on
-                the server, not hidden in the interface, and members never receive another member’s data.
-              </p>
-            </article>
-
-            <article class="bento-card wide" data-reveal>
+            <article class="cap-card" data-cat="members">
               <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-import" /></svg></span>
-              <h3>Import the real world</h3>
-              <p>Students and books in from CSV, with row-level errors; reports out as CSV.</p>
+              <h3>Bulk import</h3>
+              <p>Up to 600 students per CSV, validated in the browser and enrolled in batches of 40.</p>
+            </article>
+            <article class="cap-card" data-cat="members">
+              <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-user" /></svg></span>
+              <h3>Digital card and reading goal</h3>
+              <p>A QR card on the phone, a yearly reading goal and a borrowing history that adds up.</p>
             </article>
 
-            <article class="bento-card dark wide" data-reveal>
-              <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-offline" /></svg></span>
-              <h3>No Docker. No setup.</h3>
-              <p>
-                The demo ships with PGlite, a real Postgres in a single file. <code>npm run dev</code> and
-                the library is there — no database server, no seed script, no waiting.
-              </p>
+            <article class="cap-card" data-cat="desk">
+              <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-users" /></svg></span>
+              <h3>Reading room</h3>
+              <p>150 seats, check-in and check-out, live occupancy and daily counts.</p>
+            </article>
+            <article class="cap-card" data-cat="desk">
+              <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg></span>
+              <h3>Requests and notices</h3>
+              <p>Members ask for a title; staff answer with Ordered, Added or Declined, and post notices.</p>
+            </article>
+            <article class="cap-card" data-cat="desk">
+              <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg></span>
+              <h3>E-mail outbox</h3>
+              <p>Every queued message is visible, with an unsubscribe token and no silent sends.</p>
+            </article>
+
+            <article class="cap-card" data-cat="insights">
+              <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-chart" /></svg></span>
+              <h3>Eight-section analytics</h3>
+              <p>Overview, circulation, collection, demand, members, fines, room and departments.</p>
+            </article>
+            <article class="cap-card" data-cat="insights">
+              <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-list" /></svg></span>
+              <h3>Exports that reconcile</h3>
+              <p>CSV or PDF per section, computed from raw rows and checked against direct SQL counts.</p>
+            </article>
+
+            <article class="cap-card" data-cat="trust">
+              <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg></span>
+              <h3>Three roles, enforced twice</h3>
+              <p>UI routes and server actions both check the role; the domain engine is the final authority.</p>
+            </article>
+            <article class="cap-card" data-cat="trust">
+              <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-shield" /></svg></span>
+              <h3>Scoped snapshots</h3>
+              <p>Members receive their own records and anonymised neighbours — never another identity.</p>
+            </article>
+            <article class="cap-card" data-cat="trust">
+              <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-layers" /></svg></span>
+              <h3>Transactional writes</h3>
+              <p>One advisory lock and one transaction per action. A refusal changes nothing.</p>
+            </article>
+            <article class="cap-card" data-cat="trust">
+              <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-scale" /></svg></span>
+              <h3>Audit trail</h3>
+              <p>Who did what, kept append-only and trimmed to the latest 100 entries in the snapshot.</p>
             </article>
           </div>
+          <p class="cap-empty" hidden>No capabilities in this category.</p>
         </div>
       </section>
 
-      <section class="section" id="stack">
-        <div class="wrap stack-grid">
+      <section class="section gallery-section" id="screens" aria-labelledby="screens-title">
+        <div class="wrap">
           <div class="section-head" data-reveal>
-            <p class="eyebrow">Under the hood</p>
-            <h2>Small on the surface. Serious underneath.</h2>
+            <p class="eyebrow">A look inside</p>
+            <h2 id="screens-title">The real screens, not mockups.</h2>
             <p class="lede">
-              Every action runs through one pure rules engine, inside a database transaction, behind an
-              advisory lock. Two people cannot borrow the last copy at the same time.
+              Captured from the running application with generated demo data. Open any screen to see it at
+              full size.
             </p>
           </div>
 
-          <div class="flow" data-reveal aria-label="Request flow">
-            <span class="flow-step">Next.js UI</span>
-            <span class="flow-arrow" aria-hidden="true">→</span>
-            <span class="flow-step">API + Zod</span>
-            <span class="flow-arrow" aria-hidden="true">→</span>
-            <span class="flow-step">Rules engine</span>
-            <span class="flow-arrow" aria-hidden="true">→</span>
-            <span class="flow-step">Postgres / PGlite</span>
-          </div>
-
-          <div class="badges" data-reveal>
-            <span>Next.js 14</span><span>React 18</span><span>TypeScript 5</span><span>Tailwind CSS</span>
-            <span>PostgreSQL</span><span>PGlite</span><span>Zod</span><span>JWT + bcrypt</span>
-          </div>
-
-          <div class="stack-links" data-reveal>
-            <a
-              class="text-link"
-              href="https://github.com/Birendra-Nath-Nandi/library-management-system/blob/main/docs/ARCHITECTURE.md"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Architecture <svg class="icon" aria-hidden="true"><use href="#i-up-right" /></svg>
-            </a>
-            <a
-              class="text-link"
-              href="https://github.com/Birendra-Nath-Nandi/library-management-system/blob/main/docs/API.md"
-              target="_blank"
-              rel="noreferrer"
-            >
-              API reference <svg class="icon" aria-hidden="true"><use href="#i-up-right" /></svg>
-            </a>
-            <a
-              class="text-link"
-              href="https://github.com/Birendra-Nath-Nandi/library-management-system/blob/main/docs/DATABASE.md"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Database schema <svg class="icon" aria-hidden="true"><use href="#i-up-right" /></svg>
-            </a>
+          <div class="shot-grid" data-reveal>
+            <figure class="shot wide">
+              <a href="./assets/screenshots/catalog.webp" target="_blank" rel="noreferrer" aria-label="Open the catalog screenshot at full size">
+                <img src="./assets/screenshots/catalog-1440.webp" width="2160" height="1350" alt="Catalog with course filters, book covers and availability" loading="lazy" decoding="async" />
+                <span class="shot-open">Open</span>
+              </a>
+              <figcaption><strong>Catalog</strong><span>Member · search by course and paper</span></figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="./assets/screenshots/circulation.webp" target="_blank" rel="noreferrer" aria-label="Open the circulation screenshot at full size">
+                <img src="./assets/screenshots/circulation.webp" width="2880" height="1800" alt="Circulation desk with issue, return and pickup lists" loading="lazy" decoding="async" />
+                <span class="shot-open">Open</span>
+              </a>
+              <figcaption><strong>Circulation</strong><span>Desk · issue, return, pickups</span></figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="./assets/screenshots/dashboard.webp" target="_blank" rel="noreferrer" aria-label="Open the dashboard screenshot at full size">
+                <img src="./assets/screenshots/dashboard.webp" width="2880" height="1800" alt="Member dashboard with loans, fines and reading goal" loading="lazy" decoding="async" />
+                <span class="shot-open">Open</span>
+              </a>
+              <figcaption><strong>Dashboard</strong><span>Member · loans and goals</span></figcaption>
+            </figure>
+            <figure class="shot wide">
+              <a href="./assets/screenshots/analytics.webp" target="_blank" rel="noreferrer" aria-label="Open the analytics screenshot at full size">
+                <img src="./assets/screenshots/analytics.webp" width="2880" height="2000" alt="Analytics report with collection, circulation and demand sections" loading="lazy" decoding="async" />
+                <span class="shot-open">Open</span>
+              </a>
+              <figcaption><strong>Analytics</strong><span>Librarian · eight report sections</span></figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="./assets/screenshots/card.webp" target="_blank" rel="noreferrer" aria-label="Open the digital card screenshot at full size">
+                <img src="./assets/screenshots/card.webp" width="2880" height="1800" alt="Digital library card on a desktop screen" loading="lazy" decoding="async" />
+                <span class="shot-open">Open</span>
+              </a>
+              <figcaption><strong>Digital card</strong><span>Member · QR and barcode</span></figcaption>
+            </figure>
+            <figure class="shot phone-shot">
+              <a href="./assets/screenshots/card-mobile.webp" target="_blank" rel="noreferrer" aria-label="Open the mobile card screenshot at full size">
+                <img src="./assets/screenshots/card-mobile.webp" width="780" height="1688" alt="Digital library card on a phone" loading="lazy" decoding="async" />
+                <span class="shot-open">Open</span>
+              </a>
+              <figcaption><strong>Card, on a phone</strong><span>Member · offline</span></figcaption>
+            </figure>
           </div>
         </div>
       </section>
 
-      <section class="section run">
-        <div class="wrap run-grid">
-          <div data-reveal>
-            <p class="eyebrow">Try it</p>
-            <h2>Run the real thing in four commands.</h2>
+      <section class="section architecture" id="architecture" aria-labelledby="architecture-title">
+        <div class="wrap">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow">How it works</p>
+            <h2 id="architecture-title">Layered like a library, not a pile of pages.</h2>
             <p class="lede">
-              GitHub Pages only serves this page. The application needs a Node server and a database, so
-              it runs on your machine — with the full demo already inside.
+              The interface never talks to the database directly. A request passes through six deliberate
+              layers, each with one job. Select a layer to see what it does, what it is built with and where
+              it lives in the code.
             </p>
-            <p class="run-note">
-              Demo mode is on by default: the first start creates the database, applies migrations and
-              seeds three years of borrowing history. Node 20 or newer.
+          </div>
+
+          <div class="arch-explorer" data-tabs="layers" data-reveal>
+            <div class="arch-rail" role="tablist" aria-label="Architecture layers" aria-orientation="vertical">
+              <button class="arch-tab" type="button" role="tab" id="layer-tab-ui" aria-controls="layer-panel-ui" aria-selected="true">
+                <span class="arch-num">01</span>
+                <span><strong>Browser UI</strong><small>What people see</small></span>
+              </button>
+              <button class="arch-tab" type="button" role="tab" id="layer-tab-state" aria-controls="layer-panel-state" aria-selected="false">
+                <span class="arch-num">02</span>
+                <span><strong>Client state</strong><small>The screen’s copy</small></span>
+              </button>
+              <button class="arch-tab" type="button" role="tab" id="layer-tab-http" aria-controls="layer-panel-http" aria-selected="false">
+                <span class="arch-num">03</span>
+                <span><strong>HTTP boundary</strong><small>The front door</small></span>
+              </button>
+              <button class="arch-tab" type="button" role="tab" id="layer-tab-services" aria-controls="layer-panel-services" aria-selected="false">
+                <span class="arch-num">04</span>
+                <span><strong>Application services</strong><small>Use cases</small></span>
+              </button>
+              <button class="arch-tab" type="button" role="tab" id="layer-tab-domain" aria-controls="layer-panel-domain" aria-selected="false">
+                <span class="arch-num">05</span>
+                <span><strong>Domain engine</strong><small>The law</small></span>
+              </button>
+              <button class="arch-tab" type="button" role="tab" id="layer-tab-data" aria-controls="layer-panel-data" aria-selected="false">
+                <span class="arch-num">06</span>
+                <span><strong>Persistence</strong><small>Where it is written</small></span>
+              </button>
+            </div>
+
+            <div class="arch-detail">
+              <article class="arch-panel" id="layer-panel-ui" role="tabpanel" aria-labelledby="layer-tab-ui" tabindex="0">
+                <p class="arch-eyebrow">Layer 01 · Presentation</p>
+                <h3>What people see and click.</h3>
+                <p>
+                  Next.js App Router pages render a role-aware shell: a sidebar on a desktop, a bottom tab bar
+                  on a phone. The same components serve the catalog, the desk, the member dashboard and the
+                  reports, so a button behaves the same way wherever it appears.
+                </p>
+                <ul class="ticks">
+                  <li>Members and staff get different routes and navigation</li>
+                  <li>ShadCN primitives and Tailwind keep the surface quiet</li>
+                  <li>Ctrl/Cmd + K jumps to a page, action, book or member</li>
+                </ul>
+                <div class="arch-meta">
+                  <div><span>Built with</span><div class="badges"><span>Next.js 14</span><span>React 18</span><span>Tailwind</span><span>ShadCN</span></div></div>
+                  <div><span>In the code</span><div class="file-chips"><code>app/</code><code>components/</code><code>hooks/</code></div></div>
+                </div>
+                <a class="text-link" href="./docs/architecture.html#31-presentation-layer">Read the presentation layer <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+              </article>
+
+              <article class="arch-panel" id="layer-panel-state" role="tabpanel" aria-labelledby="layer-tab-state" tabindex="0" hidden>
+                <p class="arch-eyebrow">Layer 02 · Client state</p>
+                <h3>One shared copy of the library on the screen.</h3>
+                <p>
+                  The first load fetches a role-scoped snapshot. After that, every action returns a small patch
+                  describing exactly what changed, and the browser applies it. The screen stays in step without
+                  re-downloading the library for every scan.
+                </p>
+                <ul class="ticks">
+                  <li>Zustand holds one scoped snapshot per session</li>
+                  <li>Selector hooks derive loans, queues and reports</li>
+                  <li>Patches are computed from the actor’s view, so they cannot leak</li>
+                </ul>
+                <div class="arch-meta">
+                  <div><span>Built with</span><div class="badges"><span>Zustand 5</span><span>React hooks</span><span>TypeScript</span></div></div>
+                  <div><span>In the code</span><div class="file-chips"><code>store/</code><code>hooks/</code></div></div>
+                </div>
+                <a class="text-link" href="./docs/architecture.html#8-client-state-and-synchronisation">Read about synchronisation <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+              </article>
+
+              <article class="arch-panel" id="layer-panel-http" role="tabpanel" aria-labelledby="layer-tab-http" tabindex="0" hidden>
+                <p class="arch-eyebrow">Layer 03 · HTTP boundary</p>
+                <h3>The front door for every request.</h3>
+                <p>
+                  Route handlers read the session cookie, refuse cross-origin writes, validate the request with
+                  a Zod tuple and only then call an action. Reads and writes are dynamic and marked
+                  <code>no-store</code>; the snapshot is gzipped when the browser accepts it.
+                </p>
+                <ul class="ticks">
+                  <li>Same-origin check plus <code>SameSite=Lax</code> cookies</li>
+                  <li>Unknown fields are stripped before a rule runs</li>
+                  <li>Readable errors, with no partial write</li>
+                </ul>
+                <div class="arch-meta">
+                  <div><span>Built with</span><div class="badges"><span>Route handlers</span><span>Zod</span><span>JWT</span></div></div>
+                  <div><span>In the code</span><div class="file-chips"><code>app/api/</code><code>server/auth.ts</code><code>lib/schemas.ts</code></div></div>
+                </div>
+                <a class="text-link" href="./docs/api.html">Open the API reference <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+              </article>
+
+              <article class="arch-panel" id="layer-panel-services" role="tabpanel" aria-labelledby="layer-tab-services" tabindex="0" hidden>
+                <p class="arch-eyebrow">Layer 04 · Application services</p>
+                <h3>Use cases that coordinate the work.</h3>
+                <p>
+                  The action registry names every mutation and the role allowed to run it. A service opens one
+                  transaction, loads a working window, runs housekeeping, calls the pure engine, saves the diff
+                  and queues e-mail — all before the commit.
+                </p>
+                <ul class="ticks">
+                  <li>One advisory lock serialises writes</li>
+                  <li>Snapshot, scoping and analytics live here</li>
+                  <li>After-hooks run only after the change is saved</li>
+                </ul>
+                <div class="arch-meta">
+                  <div><span>Built with</span><div class="badges"><span>TypeScript</span><span>Repository</span><span>Advisory lock</span></div></div>
+                  <div><span>In the code</span><div class="file-chips"><code>server/actions.ts</code><code>server/scope.ts</code><code>server/analytics.ts</code></div></div>
+                </div>
+                <a class="text-link" href="./docs/architecture.html#4-request-lifecycle">Follow the request lifecycle <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+              </article>
+
+              <article class="arch-panel" id="layer-panel-domain" role="tabpanel" aria-labelledby="layer-tab-domain" tabindex="0" hidden>
+                <p class="arch-eyebrow">Layer 05 · Domain</p>
+                <h3>The law of the library, in pure TypeScript.</h3>
+                <p>
+                  Eligibility, loan periods, limits, holds, fines, renewals and semester rollover are pure
+                  functions. They take data in and return a result; they do not read the clock, the database or
+                  React. That is why the rules can be tested exhaustively in memory.
+                </p>
+                <ul class="ticks">
+                  <li>Issue, return, renew, reserve and fulfil in one engine</li>
+                  <li>MAKAUT roll and registration parsing</li>
+                  <li>Calendar-aware due dates and closed days</li>
+                </ul>
+                <div class="arch-meta">
+                  <div><span>Built with</span><div class="badges"><span>Pure functions</span><span>No I/O</span><span>Fast tests</span></div></div>
+                  <div><span>In the code</span><div class="file-chips"><code>lib/engine/</code><code>lib/rules.ts</code><code>lib/policy.ts</code><code>lib/makaut.ts</code></div></div>
+                </div>
+                <a class="text-link" href="./docs/workflows.html#4-borrowing">See the borrowing rules <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+              </article>
+
+              <article class="arch-panel" id="layer-panel-data" role="tabpanel" aria-labelledby="layer-tab-data" tabindex="0" hidden>
+                <p class="arch-eyebrow">Layer 06 · Persistence</p>
+                <h3>Where the library is written down.</h3>
+                <p>
+                  A repository loads a windowed view of the rows an action needs and saves only the difference.
+                  Migrations are append-only and run once under a lock. In production the store is hosted
+                  PostgreSQL; for the demo it is PGlite, a real Postgres in a single file.
+                </p>
+                <ul class="ticks">
+                  <li>18 tables, with foreign keys and unique constraints</li>
+                  <li>Parameterised SQL throughout</li>
+                  <li>One process, one transaction, one consistent library</li>
+                </ul>
+                <div class="arch-meta">
+                  <div><span>Built with</span><div class="badges"><span>PostgreSQL</span><span>PGlite</span><span>Migrations</span></div></div>
+                  <div><span>In the code</span><div class="file-chips"><code>server/db/client.ts</code><code>server/db/repo.ts</code><code>server/db/ddl.ts</code></div></div>
+                </div>
+                <a class="text-link" href="./docs/database.html">Read the database guide <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+              </article>
+            </div>
+          </div>
+
+          <div class="diagram-pair">
+            <figure class="diagram-card" data-zoom tabindex="0" role="button">
+              <img src="./assets/diagrams/ARCHITECTURE-2.svg" width="1336" height="1366" alt="Layered architecture: presentation, client state, HTTP boundary, application services, domain and persistence" loading="lazy" decoding="async" />
+              <figcaption><strong>The layered system</strong><span>Click to expand · rendered from ARCHITECTURE.md</span></figcaption>
+            </figure>
+            <figure class="diagram-card" data-zoom tabindex="0" role="button">
+              <img src="./assets/diagrams/ARCHITECTURE-4.svg" width="1480" height="1300" alt="The lifecycle of a mutation from the browser through the transaction to the database commit" loading="lazy" decoding="async" />
+              <figcaption><strong>A write, end to end</strong><span>Click to expand · rendered from ARCHITECTURE.md</span></figcaption>
+            </figure>
+          </div>
+
+          <div class="lifecycle-block" data-reveal>
+            <div class="lifecycle-head">
+              <p class="eyebrow">One write, eight steps</p>
+              <h3>Why two desks cannot borrow the last copy.</h3>
+              <p>
+                Every mutating action follows the same envelope. The lock, the transaction and the pure rules
+                are what make a refusal safe and a success durable.
+              </p>
+            </div>
+            <ol class="lifecycle">
+              <li><span class="step-num">1</span><div><h3>Check origin and session</h3><p>The request must come from the same site and carry a valid, current session cookie.</p></div></li>
+              <li><span class="step-num">2</span><div><h3>Validate the arguments</h3><p>Zod checks the tuple, bounds every string and strips fields the action does not accept.</p></div></li>
+              <li><span class="step-num">3</span><div><h3>Begin and lock</h3><p>One transaction starts and takes advisory lock 727001, so writes are serialised.</p></div></li>
+              <li><span class="step-num">4</span><div><h3>Load the working window</h3><p>Only the rows the action needs are read, then housekeeping expires holds and raises alerts.</p></div></li>
+              <li><span class="step-num">5</span><div><h3>Run the pure rules</h3><p>Eligibility, limits, stock, holds and fines are checked before any record changes.</p></div></li>
+              <li><span class="step-num">6</span><div><h3>Refuse, or write the diff</h3><p>A refusal commits housekeeping only. A success saves the difference, activity and queued e-mail.</p></div></li>
+              <li><span class="step-num">7</span><div><h3>Commit and return a patch</h3><p>The transaction ends; the reply carries the result and a patch computed from the caller’s scope.</p></div></li>
+              <li><span class="step-num">8</span><div><h3>Apply it on screen</h3><p>The browser folds the patch into its snapshot. No refetch, no stale second copy.</p></div></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="section workflows" id="workflows" aria-labelledby="workflows-title">
+        <div class="wrap">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow">What happens in practice</p>
+            <h2 id="workflows-title">Follow a book through the library.</h2>
+            <p class="lede">
+              Architecture describes the machine; workflows describe the day. Choose a role and open any task
+              to see the steps, the rules that can stop it and the records that change.
             </p>
-            <div class="run-actions">
-              <a
-                class="btn btn-primary"
-                href="https://github.com/Birendra-Nath-Nandi/library-management-system/blob/main/docs/SETUP.md"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Setup guide
+          </div>
+
+          <div class="loan-life" data-reveal aria-label="The life of a loan">
+            <span>Requested</span><i aria-hidden="true">→</i>
+            <span>Ready</span><i aria-hidden="true">→</i>
+            <span>Issued</span><i aria-hidden="true">→</i>
+            <span>Due</span><i aria-hidden="true">→</i>
+            <span>Returned</span><i aria-hidden="true">→</i>
+            <span>Fine settled</span>
+          </div>
+
+          <div class="tabs wf-tabs" data-tabs="workflows" data-reveal>
+            <div class="tablist" role="tablist" aria-label="Workflow audience">
+              <button class="tab" type="button" role="tab" id="wf-tab-member" aria-controls="wf-panel-member" aria-selected="true">
+                <svg class="icon" aria-hidden="true"><use href="#i-graduation" /></svg>
+                Member
+              </button>
+              <button class="tab" type="button" role="tab" id="wf-tab-librarian" aria-controls="wf-panel-librarian" aria-selected="false">
+                <svg class="icon" aria-hidden="true"><use href="#i-book" /></svg>
+                Librarian
+              </button>
+              <button class="tab" type="button" role="tab" id="wf-tab-assistant" aria-controls="wf-panel-assistant" aria-selected="false">
+                <svg class="icon" aria-hidden="true"><use href="#i-users" /></svg>
+                Assistant
+              </button>
+            </div>
+
+            <div class="tab-panel" id="wf-panel-member" role="tabpanel" aria-labelledby="wf-tab-member" tabindex="0">
+              <div class="wf-list" data-accordion>
+                <details class="wf-item" open>
+                  <summary><span class="wf-num">01</span><span class="wf-title">Sign in for the first time</span><span class="wf-tag">Member</span></summary>
+                  <div class="wf-body">
+                    <ol class="mini-steps">
+                      <li>Enter your university roll number and the first password: your date of birth as <code>DDMMYYYY</code>.</li>
+                      <li>If the account is new, the shell takes you to Profile and will not open anything else until the password is changed.</li>
+                      <li>Changing the password increments the token version, so every other session for that account is signed out.</li>
+                    </ol>
+                    <p class="wf-outcome"><strong>What changes:</strong> the credential row, the token version and an activity entry. Eight failed attempts in ten minutes are rate-limited.</p>
+                    <a class="text-link" href="./docs/workflows.html#1-sign-in-and-first-password">Read the full sign-in flow <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+                  </div>
+                </details>
+
+                <details class="wf-item">
+                  <summary><span class="wf-num">02</span><span class="wf-title">Find a book by course</span><span class="wf-tag">Member</span></summary>
+                  <div class="wf-body">
+                    <ol class="mini-steps">
+                      <li>Search by title, author, ISBN or course name, or filter by branch, semester, paper and availability.</li>
+                      <li>Open a title to see its shelf location, copies, reviews and the actions available to you.</li>
+                      <li>The availability count already subtracts copies on loan and copies held for another member.</li>
+                    </ol>
+                    <p class="wf-outcome"><strong>What changes:</strong> nothing yet. Browsing is read-only and works from the scoped snapshot.</p>
+                    <a class="text-link" href="./docs/workflows.html#3-finding-a-book">Read the catalogue flow <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+                  </div>
+                </details>
+
+                <details class="wf-item">
+                  <summary><span class="wf-num">03</span><span class="wf-title">Reserve a copy for pickup</span><span class="wf-tag">Member</span></summary>
+                  <div class="wf-body">
+                    <ol class="mini-steps">
+                      <li>Choose <strong>Reserve for pickup</strong> on a title with a free copy.</li>
+                      <li>A reservation becomes <code>ready</code> and the copy is held for three days by default.</li>
+                      <li>Collect it at the desk; issuing the book fulfils the reservation and creates the loan.</li>
+                    </ol>
+                    <p class="wf-outcome"><strong>What changes:</strong> a reservation row, a notification and the catalog’s available count. If you do not collect it, the hold expires and the copy moves to the next person.</p>
+                    <a class="text-link" href="./docs/workflows.html#41-reserve-for-pickup-member-initiated">Read the pickup flow <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+                  </div>
+                </details>
+
+                <details class="wf-item">
+                  <summary><span class="wf-num">04</span><span class="wf-title">Join the waitlist</span><span class="wf-tag">Member</span></summary>
+                  <div class="wf-body">
+                    <ol class="mini-steps">
+                      <li>When no copy is free, choose <strong>Join waitlist</strong>. You see your real position in the queue.</li>
+                      <li>When a copy is returned, the oldest waiting reservation is promoted to <code>ready</code> and given a pickup deadline.</li>
+                      <li>You are notified; if e-mail is enabled, the message is queued too.</li>
+                    </ol>
+                    <p class="wf-outcome"><strong>What changes:</strong> a waiting reservation, then a ready hold and a deduplicated notification. One member cannot hold two open reservations of the same title.</p>
+                    <a class="text-link" href="./docs/workflows.html#42-join-the-waitlist-no-copy-free">Read the waitlist flow <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+                  </div>
+                </details>
+
+                <details class="wf-item">
+                  <summary><span class="wf-num">05</span><span class="wf-title">Renew a loan</span><span class="wf-tag">Member</span></summary>
+                  <div class="wf-body">
+                    <ol class="mini-steps">
+                      <li>Open <strong>My shelf</strong> and choose <strong>Renew</strong> before the due date.</li>
+                      <li>The due date moves to the closing time of the next open day and the renewal count increases.</li>
+                      <li>Renewal is refused if the loan is overdue, the material is non-renewable, the limit is reached or another member is waiting.</li>
+                    </ol>
+                    <p class="wf-outcome"><strong>What changes:</strong> the loan’s due date and renewal count. The rules are the same at the desk.</p>
+                    <a class="text-link" href="./docs/workflows.html#6-renewing-a-loan">Read the renewal rules <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+                  </div>
+                </details>
+
+                <details class="wf-item">
+                  <summary><span class="wf-num">06</span><span class="wf-title">Ask for a return, and settle a fine</span><span class="wf-tag">Member</span></summary>
+                  <div class="wf-body">
+                    <ol class="mini-steps">
+                      <li><strong>Request return</strong> tells the desk you are coming; the book stays on loan until staff process it.</li>
+                      <li>The desk closes the loan, returns the copy to stock and computes overdue days from the day after the due date.</li>
+                      <li>An overdue return creates a fine at ₹2 per day. Unpaid fines at or above the block threshold stop new borrowing.</li>
+                    </ol>
+                    <p class="wf-outcome"><strong>What changes:</strong> the loan’s return date, the copy status, stock counts and possibly a fine. A receipt is available when the fine is collected.</p>
+                    <a class="text-link" href="./docs/workflows.html#5-returning-a-book-and-fines">Read the return and fine flow <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+                  </div>
+                </details>
+
+                <details class="wf-item">
+                  <summary><span class="wf-num">07</span><span class="wf-title">Ask for a book, or read a notice</span><span class="wf-tag">Member</span></summary>
+                  <div class="wf-body">
+                    <ol class="mini-steps">
+                      <li>Submit a title, an optional author and a note. You can keep up to five open requests.</li>
+                      <li>Staff reply with <strong>Ordered</strong>, <strong>Added</strong> or <strong>Declined</strong> and a short message.</li>
+                      <li>Active library notices appear under Library info; the reply also arrives as a notification.</li>
+                    </ol>
+                    <p class="wf-outcome"><strong>What changes:</strong> a book request row, a staff reply and a notification — plus an outbox e-mail if you opted in.</p>
+                    <a class="text-link" href="./docs/workflows.html#8-requests-and-notices">Read the requests flow <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+                  </div>
+                </details>
+
+                <details class="wf-item">
+                  <summary><span class="wf-num">08</span><span class="wf-title">Carry the card on a phone</span><span class="wf-tag">Member</span></summary>
+                  <div class="wf-body">
+                    <ol class="mini-steps">
+                      <li>Open the digital card to show a scannable QR; flip once for the barcode.</li>
+                      <li>The card works offline after the first load and carries the name, tier and validity.</li>
+                      <li>Staff scan it at the desk, or type the member ID if the camera is unavailable.</li>
+                    </ol>
+                    <p class="wf-outcome"><strong>What changes:</strong> nothing. The card is a view of your member record, not a second record.</p>
+                    <a class="text-link" href="./docs/user-guide.html#25-digital-card">See the digital card guide <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+                  </div>
+                </details>
+              </div>
+            </div>
+
+            <div class="tab-panel" id="wf-panel-librarian" role="tabpanel" aria-labelledby="wf-tab-librarian" tabindex="0" hidden>
+              <div class="wf-list" data-accordion>
+                <details class="wf-item" open>
+                  <summary><span class="wf-num">01</span><span class="wf-title">Enrol a member</span><span class="wf-tag">Librarian</span></summary>
+                  <div class="wf-body">
+                    <ol class="mini-steps">
+                      <li>Choose Student, Faculty or Staff. For a student, enter the roll number, registration number, name, date of birth and gender.</li>
+                      <li>Branch, admission year, lateral status and semester are derived from the two numbers — not typed.</li>
+                      <li>Submit; the server validates uniqueness, creates the user, hashes the birth-date password and writes an activity entry.</li>
+                    </ol>
+                    <p class="wf-outcome"><strong>What changes:</strong> a user row and a credential with <code>must_change = true</code>. The temporary password is returned once so the desk can hand it over.</p>
+                    <a class="text-link" href="./docs/workflows.html#2-enrolling-a-member">Read the enrolment flow <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+                  </div>
+                </details>
+
+                <details class="wf-item">
+                  <summary><span class="wf-num">02</span><span class="wf-title">Import a whole batch</span><span class="wf-tag">Librarian</span></summary>
+                  <div class="wf-body">
+                    <ol class="mini-steps">
+                      <li>Download the CSV template and upload up to 600 rows.</li>
+                      <li>The browser previews each row with the same validators the server will use.</li>
+                      <li>Valid rows are sent in batches of 40; each batch is one transaction and the reply reports failed row indexes.</li>
+                    </ol>
+                    <p class="wf-outcome"><strong>What changes:</strong> many users and credentials at once. Passwords are not returned in bulk; the birth date remains the first password.</p>
+                    <a class="text-link" href="./docs/workflows.html#bulk-import">Read the import flow <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+                  </div>
+                </details>
+
+                <details class="wf-item">
+                  <summary><span class="wf-num">03</span><span class="wf-title">Issue a book at the desk</span><span class="wf-tag">Librarian</span></summary>
+                  <div class="wf-body">
+                    <ol class="mini-steps">
+                      <li>Scan the card or type the member ID, then scan or select the book.</li>
+                      <li>The engine checks the account, material type, limit, unpaid fines, duplicate loans and physical stock.</li>
+                      <li>On success it picks a copy, sets the due date to the next open day, fulfils any hold and notifies the member.</li>
+                    </ol>
+                    <p class="wf-outcome"><strong>What changes:</strong> a loan row, the copy status, stock counts, possibly a fulfilled reservation, activity and a notification. A refusal writes nothing.</p>
+                    <a class="text-link" href="./docs/workflows.html#43-issue-at-the-desk-walk-in">Read the issue flow <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+                  </div>
+                </details>
+
+                <details class="wf-item">
+                  <summary><span class="wf-num">04</span><span class="wf-title">Take a return and collect a fine</span><span class="wf-tag">Librarian</span></summary>
+                  <div class="wf-body">
+                    <ol class="mini-steps">
+                      <li>Scan the book barcode or find the open loan.</li>
+                      <li>Processing the return closes the loan, returns the copy to stock, computes overdue days and promotes the next waiting member.</li>
+                      <li>Collect, adjust or waive a fine with a reason. A printable receipt is available.</li>
+                    </ol>
+                    <p class="wf-outcome"><strong>What changes:</strong> the loan, the copy, stock, any fine, the next reservation and the activity log. Adjust and waive are librarian-only.</p>
+                    <a class="text-link" href="./docs/workflows.html#5-returning-a-book-and-fines">Read the return and fine flow <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+                  </div>
+                </details>
+
+                <details class="wf-item">
+                  <summary><span class="wf-num">05</span><span class="wf-title">Run the reading room</span><span class="wf-tag">Librarian</span></summary>
+                  <div class="wf-body">
+                    <ol class="mini-steps">
+                      <li>Scan or type a member to check them in. Non-members, alumni, leavers, duplicates and a full room are refused.</li>
+                      <li>The desk sees who is inside, the day’s count and the seats remaining.</li>
+                      <li>Check-out closes the visit. Visits left open from a previous day are closed at 17:00 IST.</li>
+                    </ol>
+                    <p class="wf-outcome"><strong>What changes:</strong> a visit row with check-in and check-out times. Live occupancy is derived, never stored twice.</p>
+                    <a class="text-link" href="./docs/workflows.html#7-reading-room">Read the reading-room flow <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+                  </div>
+                </details>
+
+                <details class="wf-item">
+                  <summary><span class="wf-num">06</span><span class="wf-title">Answer a request and post a notice</span><span class="wf-tag">Librarian</span></summary>
+                  <div class="wf-body">
+                    <ol class="mini-steps">
+                      <li>Open <strong>Requests &amp; notices → Book requests</strong> and read the member’s note.</li>
+                      <li>Reply with Ordered, Added or Declined and a short message.</li>
+                      <li>Post a notice with an optional lifetime; active notices appear in Library info.</li>
+                    </ol>
+                    <p class="wf-outcome"><strong>What changes:</strong> the request status and reply, a member notification, an outbox e-mail if opted in, and the notice list.</p>
+                    <a class="text-link" href="./docs/workflows.html#8-requests-and-notices">Read the requests flow <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+                  </div>
+                </details>
+
+                <details class="wf-item">
+                  <summary><span class="wf-num">07</span><span class="wf-title">Read the annual report</span><span class="wf-tag">Librarian</span></summary>
+                  <div class="wf-body">
+                    <ol class="mini-steps">
+                      <li>Pick a period or preset, a branch, a year of study and a member group.</li>
+                      <li>The analytics route loads raw rows, caches them for 30 seconds and runs the report builder.</li>
+                      <li>Eight sections appear; each exports to CSV or PDF.</li>
+                    </ol>
+                    <p class="wf-outcome"><strong>What changes:</strong> nothing. Reports are read-only and reconcile with direct SQL counts.</p>
+                    <a class="text-link" href="./docs/workflows.html#12-analytics">Read the analytics flow <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+                  </div>
+                </details>
+
+                <details class="wf-item">
+                  <summary><span class="wf-num">08</span><span class="wf-title">Roll over a semester, or refresh the demo</span><span class="wf-tag">Librarian</span></summary>
+                  <div class="wf-body">
+                    <ol class="mini-steps">
+                      <li><strong>Preview</strong> reports how many students move up, graduate or stay unchanged.</li>
+                      <li><strong>Apply</strong> increments continuing students, graduates final-year students and leaves first-year lateral logic alone.</li>
+                      <li>Demo top-up replays each missing open day through the real engine; gaps over 125 days are refused with advice to reset.</li>
+                    </ol>
+                    <p class="wf-outcome"><strong>What changes:</strong> semesters and alumni status, or the demo history. The plan is computed from the MAKAUT admission year, so running it twice changes nothing.</p>
+                    <a class="text-link" href="./docs/workflows.html#10-semester-rollover">Read the rollover flow <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+                  </div>
+                </details>
+              </div>
+            </div>
+
+            <div class="tab-panel" id="wf-panel-assistant" role="tabpanel" aria-labelledby="wf-tab-assistant" tabindex="0" hidden>
+              <div class="assistant-compare">
+                <div class="assistant-col can">
+                  <p class="role-card-title"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg> The assistant can</p>
+                  <ul class="ticks">
+                    <li>Issue and return books</li>
+                    <li>Collect fines</li>
+                    <li>Work the reading room</li>
+                    <li>Manage books and members</li>
+                    <li>Answer requests and post notices</li>
+                    <li>Read analytics and look up ISBNs</li>
+                  </ul>
+                </div>
+                <div class="assistant-col cannot">
+                  <p class="role-card-title"><svg class="icon" aria-hidden="true"><use href="#i-x" /></svg> The assistant cannot</p>
+                  <ul class="ticks">
+                    <li>Waive or adjust a fine</li>
+                    <li>Change library rules or settings</li>
+                    <li>Run semester rollover</li>
+                    <li>Delete a book</li>
+                    <li>Top up the demo data</li>
+                    <li>Suspend a librarian account</li>
+                  </ul>
+                </div>
+                <div class="assistant-note">
+                  <h3>Why draw the line here?</h3>
+                  <p>
+                    The counter needs to keep moving; it does not need the keys to the rulebook. The restriction
+                    is checked in the action registry and again in the domain engine, so hiding a button is not
+                    what protects the library.
+                  </p>
+                  <a class="text-link" href="./docs/security.html#6-authorization">Read the authorisation model <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="diagram-pair compact" data-reveal>
+            <figure class="diagram-card" data-zoom tabindex="0" role="button">
+              <img src="./assets/diagrams/WORKFLOWS-2.svg" width="402" height="339" alt="Reservation lifecycle: ready, fulfilled, cancelled and expired" loading="lazy" decoding="async" />
+              <figcaption><strong>The life of a hold</strong><span>Click to expand</span></figcaption>
+            </figure>
+            <figure class="diagram-card" data-zoom tabindex="0" role="button">
+              <img src="./assets/diagrams/WORKFLOWS-3.svg" width="1400" height="689" alt="Sequence of an issue at the desk, from the scan through the engine to the database commit" loading="lazy" decoding="async" />
+              <figcaption><strong>An issue at the desk</strong><span>Click to expand</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section data-section" id="data" aria-labelledby="data-title">
+        <div class="wrap">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow">Data and trust</p>
+            <h2 id="data-title">The library’s memory, and the locks around it.</h2>
+            <p class="lede">
+              Eighteen tables hold the whole library: people, titles, copies, loans, holds, fines, visits,
+              requests and the audit trail. Select a table to see what it stores and what it connects to.
+            </p>
+          </div>
+
+          <div class="tabs data-explorer" data-tabs="tables" data-reveal>
+            <div class="table-picker" role="tablist" aria-label="Database tables">
+              <button class="table-chip" type="button" role="tab" id="tbl-tab-users" aria-controls="tbl-users" aria-selected="true">users<span>people</span></button>
+              <button class="table-chip" type="button" role="tab" id="tbl-tab-credentials" aria-controls="tbl-credentials" aria-selected="false">credentials<span>passwords</span></button>
+              <button class="table-chip" type="button" role="tab" id="tbl-tab-books" aria-controls="tbl-books" aria-selected="false">books<span>titles</span></button>
+              <button class="table-chip" type="button" role="tab" id="tbl-tab-copies" aria-controls="tbl-copies" aria-selected="false">copies<span>physical</span></button>
+              <button class="table-chip" type="button" role="tab" id="tbl-tab-loans" aria-controls="tbl-loans" aria-selected="false">loans<span>circulation</span></button>
+              <button class="table-chip" type="button" role="tab" id="tbl-tab-reservations" aria-controls="tbl-reservations" aria-selected="false">reservations<span>holds</span></button>
+              <button class="table-chip" type="button" role="tab" id="tbl-tab-fines" aria-controls="tbl-fines" aria-selected="false">fines<span>money</span></button>
+              <button class="table-chip" type="button" role="tab" id="tbl-tab-reviews" aria-controls="tbl-reviews" aria-selected="false">reviews<span>ratings</span></button>
+              <button class="table-chip" type="button" role="tab" id="tbl-tab-wishlist" aria-controls="tbl-wishlist" aria-selected="false">wishlist<span>saved</span></button>
+              <button class="table-chip" type="button" role="tab" id="tbl-tab-notifications" aria-controls="tbl-notifications" aria-selected="false">notifications<span>alerts</span></button>
+              <button class="table-chip" type="button" role="tab" id="tbl-tab-activity" aria-controls="tbl-activity" aria-selected="false">activity<span>audit</span></button>
+              <button class="table-chip" type="button" role="tab" id="tbl-tab-settings" aria-controls="tbl-settings" aria-selected="false">settings<span>rules</span></button>
+              <button class="table-chip" type="button" role="tab" id="tbl-tab-visits" aria-controls="tbl-visits" aria-selected="false">visits<span>room</span></button>
+              <button class="table-chip" type="button" role="tab" id="tbl-tab-email-prefs" aria-controls="tbl-email-prefs" aria-selected="false">email_prefs<span>opt-in</span></button>
+              <button class="table-chip" type="button" role="tab" id="tbl-tab-outbox" aria-controls="tbl-outbox" aria-selected="false">outbox<span>e-mail</span></button>
+              <button class="table-chip" type="button" role="tab" id="tbl-tab-book-requests" aria-controls="tbl-book-requests" aria-selected="false">book_requests<span>asks</span></button>
+              <button class="table-chip" type="button" role="tab" id="tbl-tab-notices" aria-controls="tbl-notices" aria-selected="false">notices<span>board</span></button>
+              <button class="table-chip" type="button" role="tab" id="tbl-tab-migrations" aria-controls="tbl-migrations" aria-selected="false">schema_migrations<span>versions</span></button>
+            </div>
+
+            <div class="table-panels">
+              <article class="table-panel" id="tbl-users" role="tabpanel" aria-labelledby="tbl-tab-users" tabindex="0">
+                <p class="table-kicker">People</p>
+                <h3>users</h3>
+                <p>Every person the library knows: students, faculty, staff and alumni. A member is one row; a staff account is the same row with a staff role.</p>
+                <div class="field-chips"><code>id</code><code>name</code><code>email</code><code>role</code><code>staff_role</code><code>tier</code><code>department</code><code>semester</code><code>roll_no</code><code>reg_no</code><code>status</code><code>member_code</code></div>
+                <p class="table-links"><strong>Connects to:</strong> credentials, loans, reservations, fines, reviews, wishlist, notifications, visits, requests.</p>
+              </article>
+
+              <article class="table-panel" id="tbl-credentials" role="tabpanel" aria-labelledby="tbl-tab-credentials" tabindex="0" hidden>
+                <p class="table-kicker">Authentication</p>
+                <h3>credentials</h3>
+                <p>One row per account: the bcrypt hash, the token version and whether the first password must be changed. It is never part of the browser snapshot.</p>
+                <div class="field-chips"><code>user_id</code><code>password_hash</code><code>token_version</code><code>must_change</code><code>updated_at</code></div>
+                <p class="table-links"><strong>Connects to:</strong> users. Bumping the token version signs every other session out.</p>
+              </article>
+
+              <article class="table-panel" id="tbl-books" role="tabpanel" aria-labelledby="tbl-tab-books" tabindex="0" hidden>
+                <p class="table-kicker">Catalogue</p>
+                <h3>books</h3>
+                <p>A title, not a physical object. It carries the course mapping, material type, stock counters and the optional ISBN and cover. Two copies of the same title are one row here and two rows in <code>copies</code>.</p>
+                <div class="field-chips"><code>id</code><code>title</code><code>author</code><code>isbn</code><code>department</code><code>semester</code><code>course_code</code><code>material_type</code><code>total_copies</code><code>available_copies</code></div>
+                <p class="table-links"><strong>Connects to:</strong> copies, loans, reservations, reviews, wishlist, requests.</p>
+              </article>
+
+              <article class="table-panel" id="tbl-copies" role="tabpanel" aria-labelledby="tbl-tab-copies" tabindex="0" hidden>
+                <p class="table-kicker">Inventory</p>
+                <h3>copies</h3>
+                <p>Each physical copy, with its own barcode, shelf location and status. The copy is what leaves the desk; the title is what the catalogue describes.</p>
+                <div class="field-chips"><code>id</code><code>book_id</code><code>barcode</code><code>status</code><code>shelf</code><code>condition</code></div>
+                <p class="table-links"><strong>Statuses:</strong> available, on_loan, lost, damaged, withdrawn. Stock counters are resynchronised when one changes.</p>
+              </article>
+
+              <article class="table-panel" id="tbl-loans" role="tabpanel" aria-labelledby="tbl-tab-loans" tabindex="0" hidden>
+                <p class="table-kicker">Circulation · the centre of the system</p>
+                <h3>loans</h3>
+                <p>Every book that leaves the desk and comes back. One open loan per member per title is enforced by a partial unique index, so the same copy cannot be issued twice.</p>
+                <div class="field-chips"><code>id</code><code>user_id</code><code>book_id</code><code>copy_id</code><code>issued_at</code><code>due_at</code><code>returned_at</code><code>renewal_count</code><code>return_requested_at</code></div>
+                <p class="table-links"><strong>Connects to:</strong> users, books, copies, fines, activity, notifications.</p>
+              </article>
+
+              <article class="table-panel" id="tbl-reservations" role="tabpanel" aria-labelledby="tbl-tab-reservations" tabindex="0" hidden>
+                <p class="table-kicker">Holds</p>
+                <h3>reservations</h3>
+                <p>A member’s claim on a title: waiting in a queue, ready for pickup, fulfilled, cancelled or expired. The pickup deadline and queue order live here.</p>
+                <div class="field-chips"><code>id</code><code>user_id</code><code>book_id</code><code>status</code><code>created_at</code><code>hold_expires_at</code><code>fulfilled_at</code></div>
+                <p class="table-links"><strong>Connects to:</strong> users, books, loans. A partial unique index prevents two open holds of the same title.</p>
+              </article>
+
+              <article class="table-panel" id="tbl-fines" role="tabpanel" aria-labelledby="tbl-tab-fines" tabindex="0" hidden>
+                <p class="table-kicker">Money</p>
+                <h3>fines</h3>
+                <p>Overdue, damage and loss charges. A fine keeps its amount and reason even if the title or loan changes later, and a waiver is a recorded decision, not a deletion.</p>
+                <div class="field-chips"><code>id</code><code>user_id</code><code>loan_id</code><code>amount</code><code>status</code><code>reason</code><code>created_at</code><code>settled_at</code></div>
+                <p class="table-links"><strong>Statuses:</strong> pending, paid, waived. Unpaid totals drive the borrowing block.</p>
+              </article>
+
+              <article class="table-panel" id="tbl-reviews" role="tabpanel" aria-labelledby="tbl-tab-reviews" tabindex="0" hidden>
+                <p class="table-kicker">Members’ voices</p>
+                <h3>reviews</h3>
+                <p>A rating and a short comment from a member who has borrowed the title. Reviews feed the catalogue’s minimum-rating filter.</p>
+                <div class="field-chips"><code>id</code><code>user_id</code><code>book_id</code><code>rating</code><code>comment</code><code>created_at</code></div>
+                <p class="table-links"><strong>Connects to:</strong> users, books. One review per member per title.</p>
+              </article>
+
+              <article class="table-panel" id="tbl-wishlist" role="tabpanel" aria-labelledby="tbl-tab-wishlist" tabindex="0" hidden>
+                <p class="table-kicker">Saved titles</p>
+                <h3>wishlist</h3>
+                <p>A private list of titles a member wants to read later. It is scoped to the owner and never shared with other members.</p>
+                <div class="field-chips"><code>user_id</code><code>book_id</code><code>created_at</code></div>
+                <p class="table-links"><strong>Connects to:</strong> users, books. The pair is the primary key.</p>
+              </article>
+
+              <article class="table-panel" id="tbl-notifications" role="tabpanel" aria-labelledby="tbl-tab-notifications" tabindex="0" hidden>
+                <p class="table-kicker">Alerts</p>
+                <h3>notifications</h3>
+                <p>Due-soon, overdue, hold-ready, fine and informational messages. A dedupe key stops the same system alert being raised twice.</p>
+                <div class="field-chips"><code>id</code><code>user_id</code><code>type</code><code>title</code><code>message</code><code>created_at</code><code>read</code><code>dedupe_key</code></div>
+                <p class="table-links"><strong>Connects to:</strong> users, books; each notification can become an outbox e-mail.</p>
+              </article>
+
+              <article class="table-panel" id="tbl-activity" role="tabpanel" aria-labelledby="tbl-tab-activity" tabindex="0" hidden>
+                <p class="table-kicker">Audit</p>
+                <h3>activity</h3>
+                <p>An append-only trail of what changed and who changed it. The snapshot shows the latest 100 entries; the repository never deletes rows from this table.</p>
+                <div class="field-chips"><code>id</code><code>type</code><code>message</code><code>created_at</code><code>actor_id</code></div>
+                <p class="table-links"><strong>Connects to:</strong> staff users as the actor. Members never receive the activity feed.</p>
+              </article>
+
+              <article class="table-panel" id="tbl-settings" role="tabpanel" aria-labelledby="tbl-tab-settings" tabindex="0" hidden>
+                <p class="table-kicker">Rules</p>
+                <h3>settings</h3>
+                <p>A single row holding the library’s policy: loan periods and limits by member and material, the fine rate, the block threshold, the hold window, opening days and holidays.</p>
+                <div class="field-chips"><code>id</code><code>loan_policies</code><code>daily_late_fee</code><code>fine_block_threshold</code><code>hold_window_days</code><code>opening_hours</code><code>holidays</code></div>
+                <p class="table-links"><strong>Connects to:</strong> every rule in the domain engine. One row, validated before it is saved.</p>
+              </article>
+
+              <article class="table-panel" id="tbl-visits" role="tabpanel" aria-labelledby="tbl-tab-visits" tabindex="0" hidden>
+                <p class="table-kicker">Reading room</p>
+                <h3>visits</h3>
+                <p>A check-in and check-out for each reading-room visit. Live occupancy is derived from open visits; a visit left open on a previous day is closed automatically.</p>
+                <div class="field-chips"><code>id</code><code>user_id</code><code>checked_in_at</code><code>checked_out_at</code></div>
+                <p class="table-links"><strong>Connects to:</strong> users. The 150-seat cap is enforced before a visit is created.</p>
+              </article>
+
+              <article class="table-panel" id="tbl-email-prefs" role="tabpanel" aria-labelledby="tbl-tab-email-prefs" tabindex="0" hidden>
+                <p class="table-kicker">Consent</p>
+                <h3>email_prefs</h3>
+                <p>Whether a member has opted in to e-mail notifications. A member must have an address before the preference can be enabled.</p>
+                <div class="field-chips"><code>user_id</code><code>enabled</code><code>updated_at</code></div>
+                <p class="table-links"><strong>Connects to:</strong> users, outbox. Nothing is sent unless this row says yes.</p>
+              </article>
+
+              <article class="table-panel" id="tbl-outbox" role="tabpanel" aria-labelledby="tbl-tab-outbox" tabindex="0" hidden>
+                <p class="table-kicker">E-mail</p>
+                <h3>outbox</h3>
+                <p>The exact message that would be sent, kept so staff can read it. In demo mode nothing leaves the machine; in production a mail provider is wired in here. Each row carries its unsubscribe token.</p>
+                <div class="field-chips"><code>id</code><code>user_id</code><code>to_email</code><code>subject</code><code>body</code><code>unsubscribe_token</code><code>created_at</code><code>sent_at</code></div>
+                <p class="table-links"><strong>Connects to:</strong> users, notifications. Treat the outbox as personal data.</p>
+              </article>
+
+              <article class="table-panel" id="tbl-book-requests" role="tabpanel" aria-labelledby="tbl-tab-book-requests" tabindex="0" hidden>
+                <p class="table-kicker">Acquisitions</p>
+                <h3>book_requests</h3>
+                <p>“Could the library buy this?” A member submits a title, an optional author and a note; staff reply with Ordered, Added or Declined and a short message.</p>
+                <div class="field-chips"><code>id</code><code>user_id</code><code>title</code><code>author</code><code>note</code><code>status</code><code>reply</code><code>created_at</code><code>answered_at</code></div>
+                <p class="table-links"><strong>Connects to:</strong> users; the reply becomes a notification and possibly an e-mail.</p>
+              </article>
+
+              <article class="table-panel" id="tbl-notices" role="tabpanel" aria-labelledby="tbl-tab-notices" tabindex="0" hidden>
+                <p class="table-kicker">Notice board</p>
+                <h3>notices</h3>
+                <p>Library announcements with an optional lifetime. Active notices appear under Library info; staff can include expired ones and delete a notice.</p>
+                <div class="field-chips"><code>id</code><code>title</code><code>body</code><code>created_at</code><code>expires_at</code><code>author_id</code></div>
+                <p class="table-links"><strong>Connects to:</strong> staff authors. Expiry is calculated on read, not by a background job.</p>
+              </article>
+
+              <article class="table-panel" id="tbl-migrations" role="tabpanel" aria-labelledby="tbl-tab-migrations" tabindex="0" hidden>
+                <p class="table-kicker">Schema</p>
+                <h3>schema_migrations</h3>
+                <p>The migrations that have run. Entries are append-only and applied once under an advisory lock, so two starting instances cannot both migrate the database.</p>
+                <div class="field-chips"><code>version</code><code>name</code><code>applied_at</code></div>
+                <p class="table-links"><strong>Current:</strong> four versions — initial schema, roll-number sign-in, copies and visits, then e-mail, requests and notices.</p>
+              </article>
+            </div>
+          </div>
+
+          <figure class="diagram-card wide-diagram" data-zoom tabindex="0" role="button" data-reveal>
+            <img src="./assets/diagrams/ARCHITECTURE-5.svg" width="3601" height="2317" alt="Entity relationship diagram connecting users, books, copies, loans, reservations, fines and the other tables" loading="lazy" decoding="async" />
+            <figcaption><strong>The full entity model</strong><span>Click to expand · 18 tables and their relationships</span></figcaption>
+          </figure>
+
+          <div class="permissions-block" data-reveal>
+            <div class="split-head">
+              <div>
+                <p class="eyebrow">Who can do what</p>
+                <h3>Permissions are part of the data path.</h3>
+              </div>
+              <p>
+                A role is not a hidden button. The route, the action registry and the domain engine each check
+                it, so a forged request fails even if the interface is bypassed.
+              </p>
+            </div>
+
+            <div class="matrix-wrap">
+              <table class="permission-table">
+                <caption class="sr-only">What members, the librarian and the assistant librarian are allowed to do</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Action</th>
+                    <th scope="col">Member</th>
+                    <th scope="col">Librarian</th>
+                    <th scope="col">Assistant</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Browse the catalogue</th><td class="yes"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td><td class="yes"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td><td class="yes"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td></tr>
+                  <tr><th scope="row">Reserve a copy or join a waitlist</th><td class="yes"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td><td class="no"><span aria-hidden="true">—</span><span class="sr-only">No</span></td><td class="no"><span aria-hidden="true">—</span><span class="sr-only">No</span></td></tr>
+                  <tr><th scope="row">Issue and return at the desk</th><td class="no"><span aria-hidden="true">—</span><span class="sr-only">No</span></td><td class="yes"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td><td class="yes"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td></tr>
+                  <tr><th scope="row">Collect a fine</th><td class="no"><span aria-hidden="true">—</span><span class="sr-only">No</span></td><td class="yes"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td><td class="yes"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td></tr>
+                  <tr><th scope="row">Adjust or waive a fine</th><td class="no"><span aria-hidden="true">—</span><span class="sr-only">No</span></td><td class="yes"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td><td class="no"><span aria-hidden="true">—</span><span class="sr-only">No</span></td></tr>
+                  <tr><th scope="row">Add or edit books and members</th><td class="no"><span aria-hidden="true">—</span><span class="sr-only">No</span></td><td class="yes"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td><td class="yes"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td></tr>
+                  <tr><th scope="row">Delete a book</th><td class="no"><span aria-hidden="true">—</span><span class="sr-only">No</span></td><td class="yes"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td><td class="no"><span aria-hidden="true">—</span><span class="sr-only">No</span></td></tr>
+                  <tr><th scope="row">Work the reading room</th><td class="no"><span aria-hidden="true">—</span><span class="sr-only">No</span></td><td class="yes"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td><td class="yes"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td></tr>
+                  <tr><th scope="row">Answer requests and post notices</th><td class="no"><span aria-hidden="true">—</span><span class="sr-only">No</span></td><td class="yes"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td><td class="yes"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td></tr>
+                  <tr><th scope="row">Read analytics</th><td class="no"><span aria-hidden="true">—</span><span class="sr-only">No</span></td><td class="yes"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td><td class="yes"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td></tr>
+                  <tr><th scope="row">Change rules and settings</th><td class="no"><span aria-hidden="true">—</span><span class="sr-only">No</span></td><td class="yes"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td><td class="no"><span aria-hidden="true">—</span><span class="sr-only">No</span></td></tr>
+                  <tr><th scope="row">Run semester rollover</th><td class="no"><span aria-hidden="true">—</span><span class="sr-only">No</span></td><td class="yes"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td><td class="no"><span aria-hidden="true">—</span><span class="sr-only">No</span></td></tr>
+                  <tr><th scope="row">Top up the demo data</th><td class="no"><span aria-hidden="true">—</span><span class="sr-only">No</span></td><td class="yes"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td><td class="no"><span aria-hidden="true">—</span><span class="sr-only">No</span></td></tr>
+                  <tr><th scope="row">Reset demo data <small>(demo mode only)</small></th><td class="no"><span aria-hidden="true">—</span><span class="sr-only">No</span></td><td class="yes"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td><td class="yes"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="matrix-note">
+              Demo mode is a development convenience. A production deployment sets <code>DEMO_MODE=false</code>,
+              which removes one-click sign-in and the demo reset entirely.
+            </p>
+          </div>
+
+          <div class="security-block" data-reveal>
+            <div class="split-head">
+              <div>
+                <p class="eyebrow">Security, by construction</p>
+                <h3>Six controls you can point at.</h3>
+              </div>
+              <p>
+                Every claim in the security guide points at a file or a behaviour the server suite exercises.
+                These are the controls that matter most at a library desk.
+              </p>
+            </div>
+
+            <div class="security-grid">
+              <article class="security-card">
+                <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-key" /></svg></span>
+                <h3>Passwords and sessions</h3>
+                <p>bcrypt hashes, a seven-day httpOnly JWT cookie and a token version that signs every other session out when a password changes.</p>
+              </article>
+              <article class="security-card">
+                <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-shield" /></svg></span>
+                <h3>CSRF and bad input</h3>
+                <p>Same-origin checks, <code>SameSite=Lax</code>, JSON-only bodies and a Zod schema per action. SQL is parameterised throughout.</p>
+              </article>
+              <article class="security-card">
+                <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg></span>
+                <h3>Three permission checks</h3>
+                <p>The UI hides routes, the action registry names the role and the domain engine enforces it. Bypassing the interface does not bypass the rule.</p>
+              </article>
+              <article class="security-card">
+                <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-users" /></svg></span>
+                <h3>Scoped snapshots</h3>
+                <p>Members get their own loans, fines and notifications; other members are reduced to stable anonymous ids. Patches cannot leak what the snapshot withheld.</p>
+              </article>
+              <article class="security-card">
+                <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-layers" /></svg></span>
+                <h3>One write at a time</h3>
+                <p>An advisory lock and a transaction wrap every mutation. Two desks cannot take the last copy, and a refused action leaves nothing behind.</p>
+              </article>
+              <article class="security-card">
+                <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-list" /></svg></span>
+                <h3>Audit and rate limits</h3>
+                <p>An append-only activity trail records who did what. Eight failed sign-ins per IP and identifier in ten minutes slow a brute-force attempt.</p>
+              </article>
+            </div>
+
+            <div class="security-note">
+              <div>
+                <h3>Before this runs a real library</h3>
+                <p>The project is honest about the gap between a demo and production. The security guide lists every step.</p>
+              </div>
+              <ul class="ticks">
+                <li>Set <code>DEMO_MODE=false</code> and strong staff passwords</li>
+                <li>Use a hosted PostgreSQL over TLS and a least-privilege user</li>
+                <li>Add HTTPS, HSTS and the recommended security headers</li>
+                <li>Move the rate limiter to a shared store if running more than one instance</li>
+              </ul>
+              <a class="text-link" href="./docs/security.html#15-hardening-checklist">
+                Read the hardening checklist
                 <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
               </a>
-              <a
-                class="btn btn-outline"
-                href="https://github.com/Birendra-Nath-Nandi/library-management-system/blob/main/docs/ARCHITECTURE.md"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Read the architecture
-              </a>
             </div>
-          </div>
-
-          <div class="terminal" data-reveal>
-            <div class="terminal-bar">
-              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span>terminal</span>
-              <button class="copy-btn" type="button" data-copy="run-commands">Copy</button>
-            </div>
-            <pre id="run-commands"><span class="d"># clone the repository</span>
-<span class="c">git clone</span> https://github.com/Birendra-Nath-Nandi/library-management-system.git
-<span class="c">cd</span> library-management-system
-
-<span class="d"># install and start</span>
-<span class="c">npm install</span>
-<span class="c">npm run dev</span>
-
-<span class="d"># → http://localhost:3000</span></pre>
           </div>
         </div>
       </section>
 
-      <section class="section faq" id="faq">
-        <div class="wrap faq-wrap">
+      <section class="dark-band quality" id="quality" aria-labelledby="quality-title">
+        <div class="wrap">
           <div class="section-head" data-reveal>
-            <p class="eyebrow">Questions</p>
-            <h2>A few honest answers.</h2>
-            <p class="lede">What this page is, what the code is, and how to see it running.</p>
+            <p class="eyebrow">Built to be checked</p>
+            <h2 id="quality-title">A demo is easy. A library that reconciles is harder.</h2>
+            <p class="lede">
+              The project ships with four verification suites, a production build and a documented manual QA
+              pass. They exist because circulation bugs are quiet: a lost copy, a double fine, a queue that
+              skips a person.
+            </p>
           </div>
 
-          <div class="faq-list" data-reveal>
-            <details>
-              <summary>Is there a live demo I can try?</summary>
+          <div class="quality-stats" data-reveal>
+            <div><strong>4</strong><span>verification suites</span></div>
+            <div><strong>38</strong><span>named actions</span></div>
+            <div><strong>18</strong><span>database tables</span></div>
+            <div><strong>100</strong><span>accessibility score</span></div>
+          </div>
+
+          <div class="quality-grid">
+            <div class="suite-list" data-reveal>
+              <article class="suite">
+                <span class="suite-num">01</span>
+                <div>
+                  <h3>Domain rules, in memory</h3>
+                  <p>MAKAUT number parsing, the 3,636-title catalogue, every borrowing rule, fines, holds, renewals, imports and an inventory audit that must return zero discrepancies.</p>
+                  <code>npm run verify</code>
+                </div>
+              </article>
+              <article class="suite">
+                <span class="suite-num">02</span>
+                <div>
+                  <h3>Server and security</h3>
+                  <p>Real Postgres, real migrations, sign-in, tampered cookies, scoping, forbidden fields, admin restrictions, races and the rule that no plaintext password is stored.</p>
+                  <code>npm run verify:server</code>
+                </div>
+              </article>
+              <article class="suite">
+                <span class="suite-num">03</span>
+                <div>
+                  <h3>Analytics cross-check</h3>
+                  <p>Builds the report and compares every section with direct SQL counts, so a chart cannot quietly disagree with the loans behind it.</p>
+                  <code>scripts/verify-analytics.ts</code>
+                </div>
+              </article>
+              <article class="suite">
+                <span class="suite-num">04</span>
+                <div>
+                  <h3>Demo replay</h3>
+                  <p>Replays the generated history through the same engine the live desk uses, then verifies stock, loans and fines still reconcile.</p>
+                  <code>scripts/verify-topup.ts</code>
+                </div>
+              </article>
+            </div>
+
+            <aside class="quality-side" data-reveal>
+              <p class="eyebrow">Ship it</p>
+              <h3>One Node process. Any Postgres.</h3>
               <p>
-                Not on this page. GitHub Pages is static hosting, and the application needs a Node server
-                and a database. Clone the repository and run <code>npm run dev</code> for the full demo,
-                including the librarian and student accounts printed on the sign-in screen.
+                The app is a single Next.js deployment. The local demo uses PGlite, a real Postgres in one
+                file; production points <code>DATABASE_URL</code> at a hosted database and sets
+                <code>DEMO_MODE=false</code>.
               </p>
+              <div class="badges">
+                <span>Vercel</span><span>Railway</span><span>Render</span><span>Fly.io</span><span>VPS + nginx</span>
+                <span>Docker</span>
+              </div>
+              <ul class="ticks">
+                <li>Migrations run at boot under a lock</li>
+                <li>Fail at boot, not on the first sign-in</li>
+                <li>Backups, HTTPS and rollback are documented</li>
+                <li>No Docker required for the demo</li>
+              </ul>
+              <div class="quality-actions">
+                <a class="btn btn-light" href="./docs/deployment.html">
+                  Deployment guide
+                  <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+                </a>
+                <a class="btn btn-ghost-light" href="./docs/testing.html">Testing guide</a>
+              </div>
+              <p class="quality-foot">
+                Lighthouse on the showcase: 98 performance, 100 accessibility, 100 best practices, 100 SEO.
+              </p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="section docs-section" id="docs" aria-labelledby="docs-title">
+        <div class="wrap">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow">The documentation</p>
+            <h2 id="docs-title">Every document, on the site.</h2>
+            <p class="lede">
+              <span data-doc-count>19</span> documents, from a five-minute setup to the full security model.
+              Search by name or filter by what you are trying to do — reading, running or changing the
+              project.
+            </p>
+          </div>
+
+          <div class="docs-toolbar" data-reveal>
+            <label class="docs-search">
+              <svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
+              <input type="search" data-docs-search placeholder="Search documents by name or topic" autocomplete="off" />
+            </label>
+            <div class="docs-filters" role="group" aria-label="Filter documents">
+              <button class="chip-filter is-active" type="button" data-docs-filter="all" aria-pressed="true">All</button>
+              <button class="chip-filter" type="button" data-docs-filter="understand" aria-pressed="false">Understand</button>
+              <button class="chip-filter" type="button" data-docs-filter="run" aria-pressed="false">Run &amp; deploy</button>
+              <button class="chip-filter" type="button" data-docs-filter="build" aria-pressed="false">Build &amp; operate</button>
+              <button class="chip-filter" type="button" data-docs-filter="licence" aria-pressed="false">Licence</button>
+            </div>
+          </div>
+
+          <div class="docs-grid" data-docs-grid>
+          <!-- DOCS:START -->
+          <a class="doc-card" href="./docs/index.html" data-category="understand" data-search="documentation index the reading order for every audience: evaluating, running and changing the project. start here docs/readme.md">
+            <span class="doc-card-top"><span class="doc-card-num">01</span><span class="doc-card-cat">Start here</span></span>
+            <h3>Documentation index</h3>
+            <p>The reading order for every audience: evaluating, running and changing the project.</p>
+            <span class="doc-card-open">Read the document <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
+          </a>
+          <a class="doc-card" href="./docs/project-overview.html" data-category="understand" data-search="project overview the front door: what the system is, its highlights, stack, quick start and commands. start here readme.md">
+            <span class="doc-card-top"><span class="doc-card-num">02</span><span class="doc-card-cat">Start here</span></span>
+            <h3>Project overview</h3>
+            <p>The front door: what the system is, its highlights, stack, quick start and commands.</p>
+            <span class="doc-card-open">Read the document <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
+          </a>
+          <a class="doc-card" href="./docs/architecture.html" data-category="understand" data-search="architecture goals, layers, request lifecycles, authorisation, the domain model and every design trade-off. understand docs/architecture.md">
+            <span class="doc-card-top"><span class="doc-card-num">03</span><span class="doc-card-cat">Understand</span></span>
+            <h3>Architecture</h3>
+            <p>Goals, layers, request lifecycles, authorisation, the domain model and every design trade-off.</p>
+            <span class="doc-card-open">Read the document <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
+          </a>
+          <a class="doc-card" href="./docs/workflows.html" data-category="understand" data-search="workflows each real library task followed from the counter to the rows written in the database. understand docs/workflows.md">
+            <span class="doc-card-top"><span class="doc-card-num">04</span><span class="doc-card-cat">Understand</span></span>
+            <h3>Workflows</h3>
+            <p>Each real library task followed from the counter to the rows written in the database.</p>
+            <span class="doc-card-open">Read the document <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
+          </a>
+          <a class="doc-card" href="./docs/user-guide.html" data-category="understand" data-search="user guide day-to-day instructions for members, the librarian and the library assistant. understand docs/user_guide.md">
+            <span class="doc-card-top"><span class="doc-card-num">05</span><span class="doc-card-cat">Understand</span></span>
+            <h3>User guide</h3>
+            <p>Day-to-day instructions for members, the librarian and the library assistant.</p>
+            <span class="doc-card-open">Read the document <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
+          </a>
+          <a class="doc-card" href="./docs/demo-data.html" data-category="understand" data-search="what is real an honest inventory of which demo records are real and which are generated. understand docs/demo_data.md">
+            <span class="doc-card-top"><span class="doc-card-num">06</span><span class="doc-card-cat">Understand</span></span>
+            <h3>What is real</h3>
+            <p>An honest inventory of which demo records are real and which are generated.</p>
+            <span class="doc-card-open">Read the document <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
+          </a>
+          <a class="doc-card" href="./docs/phase-history.html" data-category="understand" data-search="phase history how the project grew, phase by phase, from the first scaffold to the finished desk. understand docs/phase_history.md">
+            <span class="doc-card-top"><span class="doc-card-num">07</span><span class="doc-card-cat">Understand</span></span>
+            <h3>Phase history</h3>
+            <p>How the project grew, phase by phase, from the first scaffold to the finished desk.</p>
+            <span class="doc-card-open">Read the document <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
+          </a>
+          <a class="doc-card" href="./docs/setup.html" data-category="run" data-search="setup prerequisites, install, first run, database options, imports, scanning and troubleshooting. run &amp; deploy docs/setup.md">
+            <span class="doc-card-top"><span class="doc-card-num">08</span><span class="doc-card-cat">Run &amp; deploy</span></span>
+            <h3>Setup</h3>
+            <p>Prerequisites, install, first run, database options, imports, scanning and troubleshooting.</p>
+            <span class="doc-card-open">Read the document <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
+          </a>
+          <a class="doc-card" href="./docs/configuration.html" data-category="run" data-search="configuration every environment variable, demo-versus-production behaviour, secrets and files on disk. run &amp; deploy docs/configuration.md">
+            <span class="doc-card-top"><span class="doc-card-num">09</span><span class="doc-card-cat">Run &amp; deploy</span></span>
+            <h3>Configuration</h3>
+            <p>Every environment variable, demo-versus-production behaviour, secrets and files on disk.</p>
+            <span class="doc-card-open">Read the document <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
+          </a>
+          <a class="doc-card" href="./docs/deployment.html" data-category="run" data-search="deployment vercel, railway, render, fly.io or your own vps — postgres, https, backups and rollback. run &amp; deploy docs/deployment.md">
+            <span class="doc-card-top"><span class="doc-card-num">10</span><span class="doc-card-cat">Run &amp; deploy</span></span>
+            <h3>Deployment</h3>
+            <p>Vercel, Railway, Render, Fly.io or your own VPS — Postgres, HTTPS, backups and rollback.</p>
+            <span class="doc-card-open">Read the document <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
+          </a>
+          <a class="doc-card" href="./docs/development.html" data-category="build" data-search="development the file map, conventions, and recipes for adding an action, page, column or setting. build &amp; operate docs/development.md">
+            <span class="doc-card-top"><span class="doc-card-num">11</span><span class="doc-card-cat">Build &amp; operate</span></span>
+            <h3>Development</h3>
+            <p>The file map, conventions, and recipes for adding an action, page, column or setting.</p>
+            <span class="doc-card-open">Read the document <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
+          </a>
+          <a class="doc-card" href="./docs/database.html" data-category="build" data-search="database all 18 tables, constraints, migrations, the working window, backup and reset. build &amp; operate docs/database.md">
+            <span class="doc-card-top"><span class="doc-card-num">12</span><span class="doc-card-cat">Build &amp; operate</span></span>
+            <h3>Database</h3>
+            <p>All 18 tables, constraints, migrations, the working window, backup and reset.</p>
+            <span class="doc-card-open">Read the document <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
+          </a>
+          <a class="doc-card" href="./docs/api.html" data-category="build" data-search="http api every route, action, argument schema, response shape and permission in one reference. build &amp; operate docs/api.md">
+            <span class="doc-card-top"><span class="doc-card-num">13</span><span class="doc-card-cat">Build &amp; operate</span></span>
+            <h3>HTTP API</h3>
+            <p>Every route, action, argument schema, response shape and permission in one reference.</p>
+            <span class="doc-card-open">Read the document <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
+          </a>
+          <a class="doc-card" href="./docs/testing.html" data-category="build" data-search="testing the four verification suites, what they prove, how to run them and the manual qa list. build &amp; operate docs/testing.md">
+            <span class="doc-card-top"><span class="doc-card-num">14</span><span class="doc-card-cat">Build &amp; operate</span></span>
+            <h3>Testing</h3>
+            <p>The four verification suites, what they prove, how to run them and the manual QA list.</p>
+            <span class="doc-card-open">Read the document <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
+          </a>
+          <a class="doc-card" href="./docs/security.html" data-category="build" data-search="security threat model, sessions, csrf, authorisation, data scoping and the production checklist. build &amp; operate docs/security.md">
+            <span class="doc-card-top"><span class="doc-card-num">15</span><span class="doc-card-cat">Build &amp; operate</span></span>
+            <h3>Security</h3>
+            <p>Threat model, sessions, CSRF, authorisation, data scoping and the production checklist.</p>
+            <span class="doc-card-open">Read the document <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
+          </a>
+          <a class="doc-card" href="./docs/dependencies.html" data-category="build" data-search="dependencies each runtime and development package, why it exists and how versions are chosen. build &amp; operate docs/dependencies.md">
+            <span class="doc-card-top"><span class="doc-card-num">16</span><span class="doc-card-cat">Build &amp; operate</span></span>
+            <h3>Dependencies</h3>
+            <p>Each runtime and development package, why it exists and how versions are chosen.</p>
+            <span class="doc-card-open">Read the document <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
+          </a>
+          <a class="doc-card" href="./docs/contributing.html" data-category="build" data-search="contributing branch, commit, review and testing conventions for anyone working on the code. build &amp; operate docs/contributing.md">
+            <span class="doc-card-top"><span class="doc-card-num">17</span><span class="doc-card-cat">Build &amp; operate</span></span>
+            <h3>Contributing</h3>
+            <p>Branch, commit, review and testing conventions for anyone working on the code.</p>
+            <span class="doc-card-open">Read the document <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
+          </a>
+          <a class="doc-card" href="./docs/licensing.html" data-category="licence" data-search="licensing what is allowed today, how attribution and permission work, and the move to mit after grading. licence docs/licensing.md">
+            <span class="doc-card-top"><span class="doc-card-num">18</span><span class="doc-card-cat">Licence</span></span>
+            <h3>Licensing</h3>
+            <p>What is allowed today, how attribution and permission work, and the move to MIT after grading.</p>
+            <span class="doc-card-open">Read the document <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
+          </a>
+          <a class="doc-card" href="./docs/license.html" data-category="licence" data-search="licence text the full source-available terms: study and fork with credit, reuse only with permission. licence license">
+            <span class="doc-card-top"><span class="doc-card-num">19</span><span class="doc-card-cat">Licence</span></span>
+            <h3>Licence text</h3>
+            <p>The full source-available terms: study and fork with credit, reuse only with permission.</p>
+            <span class="doc-card-open">Read the document <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
+          </a>
+          <!-- DOCS:END -->
+          </div>
+          <p class="docs-empty" hidden>No document matches that search. Try a shorter word, or clear the filters.</p>
+
+          <div class="reading-paths" data-reveal>
+            <div class="reading-path">
+              <p class="eyebrow">Evaluating it?</p>
+              <h3>Start with the story.</h3>
+              <ol>
+                <li><a href="./docs/project-overview.html">Project overview</a></li>
+                <li><a href="./docs/architecture.html">Architecture</a></li>
+                <li><a href="./docs/workflows.html">Workflows</a></li>
+                <li><a href="./docs/demo-data.html">What the demo data is</a></li>
+              </ol>
+            </div>
+            <div class="reading-path">
+              <p class="eyebrow">Running it?</p>
+              <h3>Start with setup.</h3>
+              <ol>
+                <li><a href="./docs/setup.html">Setup</a></li>
+                <li><a href="./docs/configuration.html">Configuration</a></li>
+                <li><a href="./docs/deployment.html">Deployment</a></li>
+                <li><a href="./docs/user-guide.html">User guide</a></li>
+              </ol>
+            </div>
+            <div class="reading-path">
+              <p class="eyebrow">Changing it?</p>
+              <h3>Start with the map.</h3>
+              <ol>
+                <li><a href="./docs/development.html">Development</a></li>
+                <li><a href="./docs/database.html">Database</a></li>
+                <li><a href="./docs/api.html">API</a></li>
+                <li><a href="./docs/testing.html">Testing</a></li>
+                <li><a href="./docs/security.html">Security</a></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section run-section" id="run" aria-labelledby="run-title">
+        <div class="wrap run-grid">
+          <div class="run-copy" data-reveal>
+            <p class="eyebrow">Run it yourself</p>
+            <h2 id="run-title">Two commands to a working library.</h2>
+            <p class="lede">
+              The demo needs Node 20 and nothing else. It creates a real PostgreSQL database in a single file,
+              generates a term of realistic history, and opens on the sign-in page. No Docker, no database
+              server, no seed file to find.
+            </p>
+
+            <div class="terminal" data-copy-root>
+              <div class="terminal-bar">
+                <i></i><i></i><i></i>
+                <span>terminal</span>
+                <button class="copy-btn" type="button" data-copy="#run-code" aria-label="Copy the commands">
+                  <svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg>
+                  <span>Copy</span>
+                </button>
+              </div>
+              <pre id="run-code" class="terminal-code"><code><span class="t-comment"># 1. install</span>
+npm install
+
+<span class="t-comment"># 2. run the demo</span>
+npm run dev
+
+<span class="t-comment"># open http://localhost:3000</span></code></pre>
+            </div>
+
+            <div class="run-notes">
+              <div>
+                <h3>What the demo gives you</h3>
+                <ul class="ticks">
+                  <li>3,636 catalogued titles and 1,050 members</li>
+                  <li>A full term of generated loans, holds, fines and visits</li>
+                  <li>One-click sign-in as librarian, student or faculty</li>
+                  <li>Reset or top up the history from the demo controls</li>
+                </ul>
+              </div>
+              <div>
+                <h3>For a real deployment</h3>
+                <ul class="ticks">
+                  <li>Point <code>DATABASE_URL</code> at hosted PostgreSQL</li>
+                  <li>Set <code>DEMO_MODE=false</code> and a strong <code>AUTH_SECRET</code></li>
+                  <li>Choose <code>TRUST_PROXY</code> behind a load balancer</li>
+                  <li>Migrations run once at boot, under a lock</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="hero-actions run-actions">
+              <a class="btn btn-primary" href="./docs/setup.html">
+                Read the setup guide
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+              </a>
+              <a class="btn btn-outline" href="./docs/configuration.html">Configuration</a>
+            </div>
+          </div>
+
+          <aside class="run-side" data-reveal>
+            <div class="run-card">
+              <p class="eyebrow">Under the hood</p>
+              <dl class="spec-list">
+                <div><dt>Framework</dt><dd>Next.js 14 · App Router</dd></div>
+                <div><dt>Language</dt><dd>TypeScript, strict</dd></div>
+                <div><dt>Interface</dt><dd>React 18 · Tailwind · ShadCN</dd></div>
+                <div><dt>State</dt><dd>Zustand snapshot + patches</dd></div>
+                <div><dt>Database</dt><dd>PostgreSQL · PGlite for the demo</dd></div>
+                <div><dt>Auth</dt><dd>httpOnly JWT cookie · bcrypt</dd></div>
+                <div><dt>Reports</dt><dd>Server-built CSV and PDF</dd></div>
+                <div><dt>Tests</dt><dd>Four verification suites</dd></div>
+              </dl>
+            </div>
+
+            <div class="run-card accent">
+              <p class="eyebrow">Demo, honestly labelled</p>
+              <p>
+                Name, fine receipts, notices and reading-room activity are generated for demonstration. The
+                catalog data is curated; the application, rules and database are real.
+              </p>
+              <a class="text-link" href="./docs/demo-data.html">
+                What is generated
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+              </a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section roadmap-section" id="roadmap" aria-labelledby="roadmap-title">
+        <div class="wrap">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow">How it got here</p>
+            <h2 id="roadmap-title">Built in phases, not one heroic push.</h2>
+            <p class="lede">
+              The project moved from an interface prototype to a real backend, then to operational features
+              one at a time. Each phase left the library working.
+            </p>
+          </div>
+
+          <ol class="timeline" data-reveal>
+            <li>
+              <div class="timeline-dot" aria-hidden="true"></div>
+              <div>
+                <p class="timeline-phase">Phase 1–2</p>
+                <h3>Foundation and the shell</h3>
+                <p>Authentication, the role-aware layout and the design language that every later screen inherits.</p>
+              </div>
+            </li>
+            <li>
+              <div class="timeline-dot" aria-hidden="true"></div>
+              <div>
+                <p class="timeline-phase">Phase 3–4</p>
+                <h3>Two portals</h3>
+                <p>The member shelf and the librarian desk, each built around the task the person actually came to do.</p>
+              </div>
+            </li>
+            <li>
+              <div class="timeline-dot" aria-hidden="true"></div>
+              <div>
+                <p class="timeline-phase">Phase 5</p>
+                <h3>Enrolment and cards</h3>
+                <p>MAKAUT roll-number parsing, batch import and the digital card with a scannable code.</p>
+              </div>
+            </li>
+            <li>
+              <div class="timeline-dot" aria-hidden="true"></div>
+              <div>
+                <p class="timeline-phase">Phase 6</p>
+                <h3>The real backend</h3>
+                <p>PostgreSQL, migrations, the transactional action envelope and the snapshot/patch model.</p>
+              </div>
+            </li>
+            <li>
+              <div class="timeline-dot" aria-hidden="true"></div>
+              <div>
+                <p class="timeline-phase">Phase 8.4–8.7</p>
+                <h3>Operational depth</h3>
+                <p>Analytics and exports, the reading room, requests and notices, quick scan, performance and polish.</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="limits-block" data-reveal>
+            <div class="split-head">
+              <div>
+                <p class="eyebrow">Known limits</p>
+                <h3>What this is not, yet.</h3>
+              </div>
+              <p>
+                These are deliberate scope choices for a college library and a final-year project. They are
+                written down so the next person inherits the truth, not a surprise.
+              </p>
+            </div>
+
+            <div class="accordion" data-accordion>
+              <details>
+                <summary>It runs as one process<svg class="icon accordion-icon" aria-hidden="true"><use href="#i-chevron" /></svg></summary>
+                <p>The demo database (PGlite) supports one process only. Production must use a hosted PostgreSQL through <code>DATABASE_URL</code>, and the in-memory login limiter should move to a shared store if more than one instance runs.</p>
+              </details>
+              <details>
+                <summary>Writes are serialised<svg class="icon accordion-icon" aria-hidden="true"><use href="#i-chevron" /></svg></summary>
+                <p>One advisory lock makes every mutation correct and order-independent. At high concurrency the next step is sharding by library or finer-grained locking.</p>
+              </details>
+              <details>
+                <summary>Actions load a working window<svg class="icon accordion-icon" aria-hidden="true"><use href="#i-chevron" /></svg></summary>
+                <p>Comfortable at college scale. At hundreds of thousands of live rows, each action should move to targeted SQL instead of a windowed load.</p>
+              </details>
+              <details>
+                <summary>No background worker<svg class="icon accordion-icon" aria-hidden="true"><use href="#i-chevron" /></svg></summary>
+                <p>Expired holds and due-soon alerts are processed on request. That is fine for a staffed desk; a scheduler would be better for a 24-hour service.</p>
+              </details>
+              <details>
+                <summary>E-mail is an outbox in the demo<svg class="icon accordion-icon" aria-hidden="true"><use href="#i-chevron" /></svg></summary>
+                <p>Messages are recorded, not delivered. A production deployment wires a provider into the outbox and must honour the stored unsubscribe token.</p>
+              </details>
+              <details>
+                <summary>Analytics are cached for 30 seconds<svg class="icon accordion-icon" aria-hidden="true"><use href="#i-chevron" /></svg></summary>
+                <p>The report is rebuilt from raw rows; a materialised view or warehouse would suit a very large history. The current approach keeps the numbers honest and the code small.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section faq-section" id="faq" aria-labelledby="faq-title">
+        <div class="wrap">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow">Questions</p>
+            <h2 id="faq-title">The things people ask first.</h2>
+            <p class="lede">
+              Straight answers about the project, the demo and what happens after grading. If something is
+              missing, the documentation goes deeper.
+            </p>
+          </div>
+
+          <div class="accordion faq-list" data-accordion data-reveal>
+            <details open>
+              <summary>Is this a real system or a mock-up?<svg class="icon accordion-icon" aria-hidden="true"><use href="#i-chevron" /></svg></summary>
+              <p>It is a working full-stack application: a real PostgreSQL database, server-enforced permissions, real borrowing rules and a real audit trail. The people, fines and history in the demo are generated so a visitor can see a busy library on first run.</p>
             </details>
             <details>
-              <summary>Can I use the code?</summary>
-              <p>
-                The source is public so you can read it and learn from it. Please credit
-                <strong>Birendra Nath Nandi and Team</strong> and ask before reusing any part of it. The
-                project will be released under the MIT licence after it is submitted and graded — see the
-                <a
-                  href="https://github.com/Birendra-Nath-Nandi/library-management-system/blob/main/LICENSE"
-                  target="_blank"
-                  rel="noreferrer"
-                  >licence</a
-                >.
-              </p>
+              <summary>Why can’t I try the app on this page?<svg class="icon accordion-icon" aria-hidden="true"><use href="#i-chevron" /></svg></summary>
+              <p>This page is a static showcase on GitHub Pages. The application needs a Node server and a database, so it cannot run here. Clone the repository and run the two commands above to use it locally.</p>
             </details>
             <details>
-              <summary>What is it built with?</summary>
-              <p>
-                Next.js 14 App Router, React 18, TypeScript, Tailwind CSS, PostgreSQL (or PGlite for the
-                local demo), Zod, JWT sessions and bcrypt. The full list is in the
-                <a
-                  href="https://github.com/Birendra-Nath-Nandi/library-management-system/blob/main/docs/DEPENDENCIES.md"
-                  target="_blank"
-                  rel="noreferrer"
-                  >dependency notes</a
-                >.
-              </p>
+              <summary>What does “source-available” mean here?<svg class="icon accordion-icon" aria-hidden="true"><use href="#i-chevron" /></svg></summary>
+              <p>You may view, study and fork the project with credit to <strong>Birendra Nath Nandi and Team</strong>. Any other use or reuse needs prior written permission while the project is being graded. After submission and grading it becomes MIT licensed.</p>
             </details>
             <details>
-              <summary>Is the data real?</summary>
-              <p>
-                No. Students, loans, fines and history are generated from a fixed seed so the demo is
-                repeatable. College names, staff names and roll-number formats are used as project
-                context, and the demo can be reset at any time.
-              </p>
+              <summary>Which parts were generated for the demo?<svg class="icon accordion-icon" aria-hidden="true"><use href="#i-chevron" /></svg></summary>
+              <p>Names, e-mail addresses, fines, notices, visits and the term of loan history are generated from a seed. The catalogue is curated, and every rule, table and screen is the real thing. The demo-data document lists exactly what is synthetic.</p>
             </details>
             <details>
-              <summary>Who built it?</summary>
-              <p>
-                A final-year B.Tech project at Mallabhum Institute of Technology, Bishnupur, by Birendra
-                Nath Nandi and Team. The repository, documentation and phase history are on
-                <a
-                  href="https://github.com/Birendra-Nath-Nandi/library-management-system"
-                  target="_blank"
-                  rel="noreferrer"
-                  >GitHub</a
-                >.
-              </p>
+              <summary>Who can see a member’s data?<svg class="icon accordion-icon" aria-hidden="true"><use href="#i-chevron" /></svg></summary>
+              <p>Staff can see member records because the desk needs them. A member’s snapshot contains their own records and anonymised neighbours — never another member’s name, e-mail, phone, roll or registration number.</p>
+            </details>
+            <details>
+              <summary>Can it handle our college’s roll numbers?<svg class="icon accordion-icon" aria-hidden="true"><use href="#i-chevron" /></svg></summary>
+              <p>The parser understands MAKAUT university roll and registration numbers and derives branch, admission year, lateral entry and semester from them. The rules live in one module, so another university’s format is a contained change.</p>
+            </details>
+            <details>
+              <summary>What happens when a student graduates?<svg class="icon accordion-icon" aria-hidden="true"><use href="#i-chevron" /></svg></summary>
+              <p>Semester rollover previews the change first, then increments continuing students and marks final-year students as alumni. It is computed from the admission year, so running it twice changes nothing.</p>
+            </details>
+            <details>
+              <summary>How was this built?<svg class="icon accordion-icon" aria-hidden="true"><use href="#i-chevron" /></svg></summary>
+              <p>As a final-year B.Tech project at Mallabhum Institute of Technology, Bishnupur, in phases — each one leaving the library in a working state. The phase history document records what changed and why.</p>
+            </details>
+            <details>
+              <summary>Can we use it for our own library?<svg class="icon accordion-icon" aria-hidden="true"><use href="#i-chevron" /></svg></summary>
+              <p>After grading, yes, under the MIT licence. Before then, ask first. The licensing notes explain attribution, reuse and the transition in plain language.</p>
             </details>
           </div>
         </div>
@@ -721,13 +2302,8 @@
                 <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
                 View the source
               </a>
-              <a
-                class="btn btn-ghost-light"
-                href="https://github.com/Birendra-Nath-Nandi/library-management-system/blob/main/docs/SETUP.md"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Read the setup guide
+              <a class="btn btn-ghost-light" href="./docs/index.html">
+                Read the documentation
                 <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
               </a>
             </div>
@@ -759,30 +2335,26 @@
           </div>
 
           <div>
-            <h3>Project</h3>
+            <h3>Explore</h3>
             <ul>
               <li><a href="#overview">Overview</a></li>
               <li><a href="#features">Features</a></li>
-              <li><a href="#screens">Screens</a></li>
-              <li><a href="#stack">Stack</a></li>
+              <li><a href="#architecture">Architecture</a></li>
+              <li><a href="#workflows">Workflows</a></li>
+              <li><a href="#data">Data &amp; security</a></li>
+              <li><a href="#roadmap">Roadmap</a></li>
             </ul>
           </div>
 
           <div>
-            <h3>Docs</h3>
+            <h3>Documentation</h3>
             <ul>
-              <li>
-                <a href="https://github.com/Birendra-Nath-Nandi/library-management-system/blob/main/docs/SETUP.md" target="_blank" rel="noreferrer">Setup</a>
-              </li>
-              <li>
-                <a href="https://github.com/Birendra-Nath-Nandi/library-management-system/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noreferrer">Architecture</a>
-              </li>
-              <li>
-                <a href="https://github.com/Birendra-Nath-Nandi/library-management-system/blob/main/docs/API.md" target="_blank" rel="noreferrer">API</a>
-              </li>
-              <li>
-                <a href="https://github.com/Birendra-Nath-Nandi/library-management-system/blob/main/docs/SECURITY.md" target="_blank" rel="noreferrer">Security</a>
-              </li>
+              <li><a href="./docs/index.html">All documents</a></li>
+              <li><a href="./docs/setup.html">Setup</a></li>
+              <li><a href="./docs/architecture.html">Architecture</a></li>
+              <li><a href="./docs/api.html">HTTP API</a></li>
+              <li><a href="./docs/security.html">Security</a></li>
+              <li><a href="./docs/testing.html">Testing</a></li>
             </ul>
           </div>
 
@@ -795,17 +2367,16 @@
               <li>
                 <a href="https://github.com/Birendra-Nath-Nandi/library-management-system/issues" target="_blank" rel="noreferrer">Issues</a>
               </li>
-              <li>
-                <a href="https://github.com/Birendra-Nath-Nandi/library-management-system/blob/main/LICENSE" target="_blank" rel="noreferrer">Licence</a>
-              </li>
+              <li><a href="./docs/license.html">Licence</a></li>
+              <li><a href="./docs/licensing.html">Licensing notes</a></li>
             </ul>
           </div>
         </div>
 
         <div class="footer-bottom">
           <p>
-            © 2026 Birendra Nath Nandi and Team. Source available for viewing and learning — please credit
-            the authors and ask before reuse. MIT licence after submission and grading.
+            © <span data-year>2026</span> Birendra Nath Nandi and Team. Source available for viewing and
+            learning — please credit the authors and ask before reuse. MIT licence after submission and grading.
           </p>
           <p>Demo data is generated. Made in Bishnupur, West Bengal.</p>
         </div>

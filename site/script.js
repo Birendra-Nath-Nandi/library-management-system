@@ -133,10 +133,19 @@
       var text = source.innerText.replace(/\u00a0/g, " ");
 
       function done() {
-        var original = button.textContent;
+        var label = button.querySelector("span");
+        if (label) {
+          var original = label.textContent;
+          label.textContent = "Copied";
+          window.setTimeout(function () {
+            label.textContent = original;
+          }, 1600);
+          return;
+        }
+        var originalText = button.textContent;
         button.textContent = "Copied";
         window.setTimeout(function () {
-          button.textContent = original;
+          button.textContent = originalText;
         }, 1600);
       }
 
@@ -186,6 +195,173 @@
       activeObserver.observe(section);
     });
   }
+
+  /* ---------- accessible tabs (roles, workflows, layers, tables) ---------- */
+  document.querySelectorAll("[data-tabs]").forEach(function (group) {
+    var buttons = Array.prototype.slice.call(group.querySelectorAll("[role='tab']"));
+    if (!buttons.length) return;
+
+    function activate(button, focus) {
+      buttons.forEach(function (other) {
+        var selected = other === button;
+        other.setAttribute("aria-selected", selected ? "true" : "false");
+        other.setAttribute("tabindex", selected ? "0" : "-1");
+        var panel = document.getElementById(other.getAttribute("aria-controls"));
+        if (panel) panel.hidden = !selected;
+      });
+      if (focus) button.focus();
+    }
+
+    buttons.forEach(function (button, index) {
+      if (!button.hasAttribute("tabindex")) button.setAttribute("tabindex", button.getAttribute("aria-selected") === "true" ? "0" : "-1");
+      button.addEventListener("click", function () {
+        activate(button, false);
+      });
+      button.addEventListener("keydown", function (event) {
+        var key = event.key;
+        var next = null;
+        if (key === "ArrowRight" || key === "ArrowDown") next = index + 1;
+        else if (key === "ArrowLeft" || key === "ArrowUp") next = index - 1;
+        else if (key === "Home") next = 0;
+        else if (key === "End") next = buttons.length - 1;
+        if (next === null) return;
+        event.preventDefault();
+        activate(buttons[(next + buttons.length) % buttons.length], true);
+      });
+    });
+  });
+
+  /* ---------- capability filter ---------- */
+  var capFilterButtons = Array.prototype.slice.call(document.querySelectorAll("[data-cap-filter]"));
+  var capCards = Array.prototype.slice.call(document.querySelectorAll("[data-cap-grid] [data-cat]"));
+  var capEmpty = document.querySelector(".cap-empty");
+
+  if (capFilterButtons.length && capCards.length) {
+    capFilterButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        var filter = button.getAttribute("data-cap-filter");
+        capFilterButtons.forEach(function (other) {
+          var active = other === button;
+          other.classList.toggle("is-active", active);
+          other.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+        var shown = 0;
+        capCards.forEach(function (card) {
+          var match = filter === "all" || card.getAttribute("data-cat") === filter;
+          card.hidden = !match;
+          if (match) shown += 1;
+        });
+        if (capEmpty) capEmpty.hidden = shown !== 0;
+      });
+    });
+  }
+
+  /* ---------- documentation search and filter ---------- */
+  var docsGrid = document.querySelector("[data-docs-grid]");
+  var docsSearch = document.querySelector("[data-docs-search]");
+  var docsFilterButtons = Array.prototype.slice.call(document.querySelectorAll("[data-docs-filter]"));
+  var docsEmpty = document.querySelector(".docs-empty");
+  var docsCategory = "all";
+
+  function filterDocs() {
+    if (!docsGrid) return;
+    var query = docsSearch ? docsSearch.value.trim().toLowerCase() : "";
+    var shown = 0;
+    Array.prototype.slice.call(docsGrid.querySelectorAll(".doc-card")).forEach(function (card) {
+      var category = card.getAttribute("data-category") || "";
+      var haystack = card.getAttribute("data-search") || card.textContent.toLowerCase();
+      var matchCategory = docsCategory === "all" || category === docsCategory;
+      var matchQuery = !query || haystack.indexOf(query) !== -1;
+      var match = matchCategory && matchQuery;
+      card.hidden = !match;
+      if (match) shown += 1;
+    });
+    if (docsEmpty) docsEmpty.hidden = shown !== 0;
+  }
+
+  if (docsGrid) {
+    docsFilterButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        docsCategory = button.getAttribute("data-docs-filter");
+        docsFilterButtons.forEach(function (other) {
+          var active = other === button;
+          other.classList.toggle("is-active", active);
+          other.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+        filterDocs();
+      });
+    });
+    if (docsSearch) docsSearch.addEventListener("input", filterDocs);
+  }
+
+  /* ---------- diagram lightbox ---------- */
+  var zoomables = Array.prototype.slice.call(document.querySelectorAll("[data-zoom]"));
+  var lightbox = null;
+  var lastFocus = null;
+
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.classList.remove("open");
+    document.body.classList.remove("lightbox-open");
+    window.setTimeout(function () {
+      if (lightbox) lightbox.hidden = true;
+    }, 260);
+    if (lastFocus) lastFocus.focus();
+  }
+
+  function buildLightbox() {
+    lightbox = document.createElement("div");
+    lightbox.className = "lightbox";
+    lightbox.setAttribute("role", "dialog");
+    lightbox.setAttribute("aria-modal", "true");
+    lightbox.setAttribute("aria-label", "Diagram preview");
+    lightbox.hidden = true;
+    lightbox.innerHTML =
+      '<button class="lightbox-close" type="button" aria-label="Close preview">' +
+      '<svg class="icon" aria-hidden="true"><use href="#i-x" /></svg></button>' +
+      '<img alt="" />' +
+      '<p class="lightbox-caption"></p>';
+    document.body.appendChild(lightbox);
+    lightbox.addEventListener("click", function (event) {
+      if (event.target === lightbox || event.target.closest(".lightbox-close")) closeLightbox();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && lightbox && lightbox.classList.contains("open")) closeLightbox();
+    });
+  }
+
+  function openLightbox(figure) {
+    var image = figure.querySelector("img");
+    if (!image) return;
+    if (!lightbox) buildLightbox();
+    var preview = lightbox.querySelector("img");
+    var caption = lightbox.querySelector(".lightbox-caption");
+    preview.src = image.currentSrc || image.src;
+    preview.alt = image.alt || "";
+    var captionText = figure.querySelector("figcaption");
+    var captionParts = captionText ? [captionText.querySelector("strong"), captionText.querySelector("span")].filter(Boolean).map(function (part) { return part.textContent.trim(); }) : [];
+    caption.textContent = captionParts.join(" — ");
+    lastFocus = document.activeElement;
+    lightbox.hidden = false;
+    window.requestAnimationFrame(function () {
+      lightbox.classList.add("open");
+      document.body.classList.add("lightbox-open");
+      var close = lightbox.querySelector(".lightbox-close");
+      if (close) close.focus();
+    });
+  }
+
+  zoomables.forEach(function (figure) {
+    figure.addEventListener("click", function () {
+      openLightbox(figure);
+    });
+    figure.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openLightbox(figure);
+      }
+    });
+  });
 
   /* ---------- current year ---------- */
   var year = document.querySelector("[data-year]");

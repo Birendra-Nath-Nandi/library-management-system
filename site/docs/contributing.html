@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contributing — MIT Central Library docs</title>
+    <meta name="description" content="Branch, commit, review and testing conventions for anyone working on the code." />
+    <meta name="theme-color" content="#f5f6f9" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../assets/fonts/public-sans-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../assets/fonts/spectral-500.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../assets/vendor/hljs.css" />
+    <link rel="stylesheet" href="../doc.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body class="doc-page">
+    <a class="skip" href="#doc-main">Skip to content</a>
+    <header class="nav scrolled doc-nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="../index.html">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <rect width="40" height="40" rx="10" fill="#7a1f36" />
+            <rect x="9" y="11" width="6" height="19" rx="1" fill="#f7f1e6" />
+            <rect x="17" y="7" width="6" height="23" rx="1" fill="#c9963f" />
+            <rect x="25.2" y="12" width="6" height="18" rx="1" transform="rotate(8 28 30)" fill="#f7f1e6" />
+            <rect x="7" y="31.5" width="26" height="2" rx="1" fill="#f7f1e6" opacity=".7" />
+          </svg>
+          <span class="brand-text">
+            <strong>MIT Library</strong>
+            <small>Documentation</small>
+          </span>
+        </a>
+        <nav class="nav-links doc-nav-links" aria-label="Documentation">
+          <a href="./index.html">All docs</a>
+          <a href="../index.html#architecture">Architecture</a>
+          <a href="../index.html#workflows">Workflows</a>
+          <a href="../index.html#docs">Docs hub</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="btn btn-outline btn-sm nav-github" href="https://github.com/Birendra-Nath-Nandi/library-management-system" target="_blank" rel="noreferrer" aria-label="GitHub repository">
+            <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
+            <span>GitHub</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="doc-shell wrap" id="doc-main">
+      <aside class="doc-side" aria-label="All documents">
+        <a class="doc-back" href="../index.html">← Back to the showcase</a>
+        <div class="doc-nav-group">
+        <p class="doc-nav-label">Start here</p>
+        <ul><li><a href="./index.html">Documentation index</a></li><li><a href="./project-overview.html">Project overview</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Understand</p>
+        <ul><li><a href="./architecture.html">Architecture</a></li><li><a href="./workflows.html">Workflows</a></li><li><a href="./user-guide.html">User guide</a></li><li><a href="./demo-data.html">What is real</a></li><li><a href="./phase-history.html">Phase history</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Run &amp; deploy</p>
+        <ul><li><a href="./setup.html">Setup</a></li><li><a href="./configuration.html">Configuration</a></li><li><a href="./deployment.html">Deployment</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Build &amp; operate</p>
+        <ul><li><a href="./development.html">Development</a></li><li><a href="./database.html">Database</a></li><li><a href="./api.html">HTTP API</a></li><li><a href="./testing.html">Testing</a></li><li><a href="./security.html">Security</a></li><li><a href="./dependencies.html">Dependencies</a></li><li><a href="./contributing.html" aria-current="page">Contributing</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Licence</p>
+        <ul><li><a href="./licensing.html">Licensing</a></li><li><a href="./license.html">Licence text</a></li></ul>
+      </div>
+        <p class="doc-licence">Source-available until grading. Please credit <strong>Birendra Nath Nandi and Team</strong>.</p>
+      </aside>
+
+      <article class="doc-article">
+        <nav class="doc-crumbs" aria-label="Breadcrumb">
+          <a href="../index.html">Showcase</a><span aria-hidden="true">/</span>
+          <a href="./index.html">Docs</a><span aria-hidden="true">/</span>
+          <span>Build &amp; operate</span>
+        </nav>
+        <details class="doc-mobile-docs">
+          <summary>All documents</summary>
+          <div class="doc-nav-group">
+        <p class="doc-nav-label">Start here</p>
+        <ul><li><a href="./index.html">Documentation index</a></li><li><a href="./project-overview.html">Project overview</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Understand</p>
+        <ul><li><a href="./architecture.html">Architecture</a></li><li><a href="./workflows.html">Workflows</a></li><li><a href="./user-guide.html">User guide</a></li><li><a href="./demo-data.html">What is real</a></li><li><a href="./phase-history.html">Phase history</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Run &amp; deploy</p>
+        <ul><li><a href="./setup.html">Setup</a></li><li><a href="./configuration.html">Configuration</a></li><li><a href="./deployment.html">Deployment</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Build &amp; operate</p>
+        <ul><li><a href="./development.html">Development</a></li><li><a href="./database.html">Database</a></li><li><a href="./api.html">HTTP API</a></li><li><a href="./testing.html">Testing</a></li><li><a href="./security.html">Security</a></li><li><a href="./dependencies.html">Dependencies</a></li><li><a href="./contributing.html" aria-current="page">Contributing</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Licence</p>
+        <ul><li><a href="./licensing.html">Licensing</a></li><li><a href="./license.html">Licence text</a></li></ul>
+      </div>
+        </details>
+        <h1 id="contributing">Contributing</h1>
+<blockquote>
+<p><strong>Licence:</strong> this project is source-available until it is submitted and graded. Copyright © 2026 Birendra Nath Nandi and Team. All rights reserved. You may view, study and fork it with credit to the authors; any other reuse requires prior written permission. After grading it will be released under the MIT License. See <a href="license.html">LICENSE</a> and <a href="licensing.html">LICENSING</a>.</p>
+</blockquote>
+<p>This is a final-year project, but it is structured like a small production application. These conventions keep changes predictable and the demo stable.</p>
+<p>Read <a href="development.html">DEVELOPMENT.md</a> before making a non-trivial change, and <a href="testing.html">TESTING.md</a> before opening a pull request.</p>
+<hr>
+<h2 id="1-getting-set-up"><a class="anchor" href="#1-getting-set-up" aria-label="Link to this section">#</a>1. Getting set up</h2>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-bash">npm install
+npm run dev</code></pre></div>
+<p>Open <a href="http://localhost:3000" target="_blank" rel="noreferrer">http://localhost:3000</a> and sign in with a demo account (see <a href="project-overview.html#demo-accounts">README.md</a>).</p>
+<p>The first start creates <code>.data/pglite</code>, applies migrations and seeds the demo. <code>npm run db:reset</code> starts over.</p>
+<hr>
+<h2 id="2-before-you-start"><a class="anchor" href="#2-before-you-start" aria-label="Link to this section">#</a>2. Before you start</h2>
+<ul>
+<li>Search the codebase for an existing pattern before adding a new one.</li>
+<li>Keep business rules on the server. Components may display and request, never decide.</li>
+<li>Do not commit <code>.env.local</code>, <code>.data</code>, <code>.next</code> or <code>node_modules</code>.</li>
+<li>Do not upgrade a major dependency as part of an unrelated change.</li>
+<li>For a schema change, append a migration; never edit one that has shipped.</li>
+</ul>
+<hr>
+<h2 id="3-branch-and-commit-style"><a class="anchor" href="#3-branch-and-commit-style" aria-label="Link to this section">#</a>3. Branch and commit style</h2>
+<p>There is no enforced tooling, but these keep history readable:</p>
+<ul>
+<li>Branch: <code>feature/&lt;short-name&gt;</code>, <code>fix/&lt;short-name&gt;</code>, <code>docs/&lt;short-name&gt;</code>.</li>
+<li>Commit subject in the imperative mood: <code>Add copy-status action</code>, <code>Fix hold expiry on return</code>.</li>
+<li>Keep commits focused; avoid mixing formatting with behaviour.</li>
+<li>Describe <strong>why</strong> in the body when the change is not obvious.</li>
+</ul>
+<hr>
+<h2 id="4-what-to-run"><a class="anchor" href="#4-what-to-run" aria-label="Link to this section">#</a>4. What to run</h2>
+<p>Minimum before committing:</p>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-bash">npm run typecheck
+npm run lint
+npm run verify</code></pre></div>
+<p>Before a release or a large change:</p>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-bash">npm run verify:server
+npx tsx scripts/verify-analytics.ts
+npx tsx scripts/verify-topup.ts
+npm run build</code></pre></div>
+<p>All suites must pass. If you change a rule, add a case to the relevant suite.</p>
+<hr>
+<h2 id="5-change-recipes"><a class="anchor" href="#5-change-recipes" aria-label="Link to this section">#</a>5. Change recipes</h2>
+<p>Detailed steps live in <a href="development.html">DEVELOPMENT.md</a>:</p>
+<ul>
+<li>add an action,</li>
+<li>add a page,</li>
+<li>add a database column,</li>
+<li>add a setting,</li>
+<li>add a CSV column.</li>
+</ul>
+<p>In short:</p>
+<ol>
+<li>Types in <code>types/library.ts</code>.</li>
+<li>Rule in <code>lib/engine/actions.ts</code>.</li>
+<li>Schema and registry entry in <code>server/actions.ts</code>.</li>
+<li>Store method in <code>store/useLibraryStore.ts</code>.</li>
+<li>UI in the relevant component.</li>
+<li>Test in <code>scripts/verify.ts</code> and, if permissions matter, <code>scripts/verify-server.ts</code>.</li>
+<li>Docs if behaviour, the API or setup changed.</li>
+</ol>
+<hr>
+<h2 id="6-code-style"><a class="anchor" href="#6-code-style" aria-label="Link to this section">#</a>6. Code style</h2>
+<ul>
+<li>TypeScript strict; avoid <code>any</code>.</li>
+<li>Server-only code stays under <code>server/</code>.</li>
+<li>Client components start with <code>&quot;use client&quot;</code>.</li>
+<li>Use the <code>@/*</code> path alias.</li>
+<li>Tailwind utilities with <code>cn()</code>; no ad-hoc CSS unless necessary.</li>
+<li>Semantic HTML and labelled controls; icon-only buttons need <code>aria-label</code>.</li>
+<li>Keep user-facing copy clear and consistent with the existing tone.</li>
+</ul>
+<hr>
+<h2 id="7-review-checklist"><a class="anchor" href="#7-review-checklist" aria-label="Link to this section">#</a>7. Review checklist</h2>
+<ul>
+<li><input disabled="" type="checkbox"> Rule lives in the engine, not the component.</li>
+<li><input disabled="" type="checkbox"> Server validates with Zod and strips unknown fields.</li>
+<li><input disabled="" type="checkbox"> Permissions enforced in the registry and the engine.</li>
+<li><input disabled="" type="checkbox"> Member, librarian and assistant behaviour considered.</li>
+<li><input disabled="" type="checkbox"> Light/dark themes and mobile/desktop checked.</li>
+<li><input disabled="" type="checkbox"> Keyboard and screen-reader labels checked.</li>
+<li><input disabled="" type="checkbox"> Typecheck, lint and tests pass.</li>
+<li><input disabled="" type="checkbox"> Docs updated.</li>
+<li><input disabled="" type="checkbox"> No secrets, debug logs or generated files committed.</li>
+</ul>
+<hr>
+<h2 id="8-reporting-bugs"><a class="anchor" href="#8-reporting-bugs" aria-label="Link to this section">#</a>8. Reporting bugs</h2>
+<p>Include:</p>
+<ul>
+<li>what you did,</li>
+<li>what you expected,</li>
+<li>what happened,</li>
+<li>the page or action name,</li>
+<li>the server log line (for example <code>[action:issueLoan] ...</code>),</li>
+<li>browser and Node version.</li>
+</ul>
+<p>Do not include passwords, session cookies or database URLs.</p>
+<p>Security issues: follow <a href="security.html#16-reporting-a-vulnerability">SECURITY.md</a>.</p>
+
+        <nav class="doc-pager" aria-label="Previous and next document">
+          <a class="doc-pager-link prev" href="./dependencies.html"><span>Previous</span><strong>← Dependencies</strong></a>
+          <a class="doc-pager-link next" href="./licensing.html"><span>Next</span><strong>Licensing →</strong></a>
+        </nav>
+        <p class="doc-source">
+          Found a mistake? The authoritative source is
+          <a href="https://github.com/Birendra-Nath-Nandi/library-management-system/blob/main/docs/CONTRIBUTING.md" target="_blank" rel="noreferrer">docs/CONTRIBUTING.md</a>.
+        </p>
+      </article>
+
+      <aside class="doc-toc" aria-label="On this page">
+        <p class="doc-nav-label">On this page</p>
+        <ul><li><a href="#1-getting-set-up">1. Getting set up</a></li><li><a href="#2-before-you-start">2. Before you start</a></li><li><a href="#3-branch-and-commit-style">3. Branch and commit style</a></li><li><a href="#4-what-to-run">4. What to run</a></li><li><a href="#5-change-recipes">5. Change recipes</a></li><li><a href="#6-code-style">6. Code style</a></li><li><a href="#7-review-checklist">7. Review checklist</a></li><li><a href="#8-reporting-bugs">8. Reporting bugs</a></li></ul>
+      </aside>
+    </main>
+
+    <footer class="doc-footer">
+      <div class="wrap">
+        <p>© 2026 Birendra Nath Nandi and Team. Source available for study — credit the authors and ask before reuse.</p>
+        <p><a href="../index.html">Showcase</a> · <a href="./index.html">Documentation</a> · <a href="https://github.com/Birendra-Nath-Nandi/library-management-system" target="_blank" rel="noreferrer">GitHub</a></p>
+      </div>
+    </footer>
+
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-github" viewBox="0 0 24 24">
+        <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+        <path d="M9 18c-4.51 2-5-2-7-2" />
+      </symbol>
+    </svg>
+    <script src="../doc.js" defer></script>
+  </body>
+</html>

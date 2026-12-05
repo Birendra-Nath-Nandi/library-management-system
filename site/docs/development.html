@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Development guide — MIT Central Library docs</title>
+    <meta name="description" content="The file map, conventions, and recipes for adding an action, page, column or setting." />
+    <meta name="theme-color" content="#f5f6f9" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../assets/fonts/public-sans-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../assets/fonts/spectral-500.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../assets/vendor/hljs.css" />
+    <link rel="stylesheet" href="../doc.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body class="doc-page">
+    <a class="skip" href="#doc-main">Skip to content</a>
+    <header class="nav scrolled doc-nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="../index.html">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <rect width="40" height="40" rx="10" fill="#7a1f36" />
+            <rect x="9" y="11" width="6" height="19" rx="1" fill="#f7f1e6" />
+            <rect x="17" y="7" width="6" height="23" rx="1" fill="#c9963f" />
+            <rect x="25.2" y="12" width="6" height="18" rx="1" transform="rotate(8 28 30)" fill="#f7f1e6" />
+            <rect x="7" y="31.5" width="26" height="2" rx="1" fill="#f7f1e6" opacity=".7" />
+          </svg>
+          <span class="brand-text">
+            <strong>MIT Library</strong>
+            <small>Documentation</small>
+          </span>
+        </a>
+        <nav class="nav-links doc-nav-links" aria-label="Documentation">
+          <a href="./index.html">All docs</a>
+          <a href="../index.html#architecture">Architecture</a>
+          <a href="../index.html#workflows">Workflows</a>
+          <a href="../index.html#docs">Docs hub</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="btn btn-outline btn-sm nav-github" href="https://github.com/Birendra-Nath-Nandi/library-management-system" target="_blank" rel="noreferrer" aria-label="GitHub repository">
+            <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
+            <span>GitHub</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="doc-shell wrap" id="doc-main">
+      <aside class="doc-side" aria-label="All documents">
+        <a class="doc-back" href="../index.html">← Back to the showcase</a>
+        <div class="doc-nav-group">
+        <p class="doc-nav-label">Start here</p>
+        <ul><li><a href="./index.html">Documentation index</a></li><li><a href="./project-overview.html">Project overview</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Understand</p>
+        <ul><li><a href="./architecture.html">Architecture</a></li><li><a href="./workflows.html">Workflows</a></li><li><a href="./user-guide.html">User guide</a></li><li><a href="./demo-data.html">What is real</a></li><li><a href="./phase-history.html">Phase history</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Run &amp; deploy</p>
+        <ul><li><a href="./setup.html">Setup</a></li><li><a href="./configuration.html">Configuration</a></li><li><a href="./deployment.html">Deployment</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Build &amp; operate</p>
+        <ul><li><a href="./development.html" aria-current="page">Development</a></li><li><a href="./database.html">Database</a></li><li><a href="./api.html">HTTP API</a></li><li><a href="./testing.html">Testing</a></li><li><a href="./security.html">Security</a></li><li><a href="./dependencies.html">Dependencies</a></li><li><a href="./contributing.html">Contributing</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Licence</p>
+        <ul><li><a href="./licensing.html">Licensing</a></li><li><a href="./license.html">Licence text</a></li></ul>
+      </div>
+        <p class="doc-licence">Source-available until grading. Please credit <strong>Birendra Nath Nandi and Team</strong>.</p>
+      </aside>
+
+      <article class="doc-article">
+        <nav class="doc-crumbs" aria-label="Breadcrumb">
+          <a href="../index.html">Showcase</a><span aria-hidden="true">/</span>
+          <a href="./index.html">Docs</a><span aria-hidden="true">/</span>
+          <span>Build &amp; operate</span>
+        </nav>
+        <details class="doc-mobile-docs">
+          <summary>All documents</summary>
+          <div class="doc-nav-group">
+        <p class="doc-nav-label">Start here</p>
+        <ul><li><a href="./index.html">Documentation index</a></li><li><a href="./project-overview.html">Project overview</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Understand</p>
+        <ul><li><a href="./architecture.html">Architecture</a></li><li><a href="./workflows.html">Workflows</a></li><li><a href="./user-guide.html">User guide</a></li><li><a href="./demo-data.html">What is real</a></li><li><a href="./phase-history.html">Phase history</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Run &amp; deploy</p>
+        <ul><li><a href="./setup.html">Setup</a></li><li><a href="./configuration.html">Configuration</a></li><li><a href="./deployment.html">Deployment</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Build &amp; operate</p>
+        <ul><li><a href="./development.html" aria-current="page">Development</a></li><li><a href="./database.html">Database</a></li><li><a href="./api.html">HTTP API</a></li><li><a href="./testing.html">Testing</a></li><li><a href="./security.html">Security</a></li><li><a href="./dependencies.html">Dependencies</a></li><li><a href="./contributing.html">Contributing</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Licence</p>
+        <ul><li><a href="./licensing.html">Licensing</a></li><li><a href="./license.html">Licence text</a></li></ul>
+      </div>
+        </details>
+        <h1 id="development-guide">Development guide</h1>
+<p>This page is for someone changing the code: where everything lives, the conventions to follow, and recipes for common changes.</p>
+<p>Read first: <a href="architecture.html">ARCHITECTURE.md</a>. Reference: <a href="api.html">API.md</a>, <a href="database.html">DATABASE.md</a>, <a href="testing.html">TESTING.md</a>.</p>
+<hr>
+<h2 id="1-project-map"><a class="anchor" href="#1-project-map" aria-label="Link to this section">#</a>1. Project map</h2>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-text">app/
+  layout.tsx                 root layout, fonts, theme script
+  page.tsx                   redirects to the right home for the role
+  globals.css                Tailwind layers and CSS variables
+  (auth)/login/              sign-in page
+  (app)/layout.tsx           authenticated shell (AppShell)
+  (app)/dashboard/           member dashboard
+  (app)/catalog/             catalog explorer (Suspense for search params)
+  (app)/shelf/               loans, renewals, history
+  (app)/card/                digital library card
+  (app)/profile/             profile, password, preferences
+  (app)/library/             library info, hours, notices
+  (app)/admin/dashboard/     librarian dashboard
+  (app)/admin/circulation/   issue, return, fines, reading room
+  (app)/admin/books/         inventory, copies, import, ISBN
+  (app)/admin/members/       enrolment, import, status
+  (app)/admin/requests/      book requests, notices, outbox
+  (app)/admin/analytics/     reports
+  (app)/admin/settings/      rules, holidays, rollover, demo
+  api/                       route handlers (see API.md)
+
+components/
+  ui/                        ShadCN-style primitives (button, dialog, table, ...)
+  layout/                    AppShell, sidebar, top bar, mobile nav, command palette
+  admin/                     feature panels for the staff portal
+  analytics/                 report viewer and exports
+  auth/                      login form and demo buttons
+  catalog/                   catalog grid, filters, book sheet
+  member/                    dashboard, shelf, card
+  profile/                   profile and password forms
+  library/                   info page pieces
+  shared/                    page header, skeletons, empty states, KPI cards
+  providers.tsx              theme, tooltip, toaster, bootstrap
+
+hooks/
+  useLibrary.ts              selectors, derived view models, bootstrap
+  useAdmin.ts                staff-specific helpers
+  useMediaQuery.ts, useSidebar.ts
+
+store/
+  useLibraryStore.ts         Zustand store: snapshot, patches, callAction
+
+lib/
+  engine/actions.ts          all mutating business rules (pure)
+  engine/copies.ts           copies, barcodes, stock sync
+  engine/audit.ts            inventory reconciliation
+  rules.ts                   loans, fines, renewals, eligibility, notifications
+  policy.ts                  member/material limits and due dates
+  schemas.ts                 Zod schemas shared with the server
+  academics.ts               departments, courses, syllabus access
+  makaut.ts                  roll/registration parsing, semester maths
+  import.ts                  CSV parsing and row validation
+  patch.ts                   snapshot diff for action replies
+  analytics/                 types, compute, export
+  isbn.ts, csv.ts, format.ts, id.ts, names.ts, constants.ts
+
+server/
+  db/client.ts               pg / PGlite connection and migration entry
+  db/ddl.ts                  ordered migrations (append only)
+  db/repo.ts                 working-window load, saveDiff, insertAll
+  service.ts                 withEngine: lock, load, run, save, commit
+  actions.ts                 public action registry + Zod schemas
+  run-action.ts              validate, execute, package reply
+  scope.ts                   role-based serialization
+  auth.ts, credentials.ts    hashing, JWT, session lookup
+  http.ts                    json, sameOrigin, cookies
+  rate-limit.ts              in-memory sign-in limiter
+  bootstrap.ts               seed or first librarian, reset
+  topup.ts                   demo replay
+  analytics.ts, extras.ts    read models and extra features
+  isbn-lookup.ts             Open Library + Google Books
+  env.ts                     demo-mode flag
+
+data/
+  seed.ts                    deterministic demo generator
+  demo/people.ts, catalog.ts, history.ts, calendar.ts, rng.ts
+  syllabus.json              generated course/catalog data
+  sheets/*.xlsx              MAKAUT source workbooks
+  sample-students.csv        import example
+
+scripts/
+  verify.ts                  domain suite
+  verify-server.ts           backend/auth/scoping/race suite
+  verify-analytics.ts        analytics cross-check
+  verify-topup.ts            demo replay check
+  db-reset.ts                delete local PGlite
+  build-syllabus.ts          rebuild syllabus.json
+
+types/
+  library.ts                 all domain types</code></pre></div>
+<hr>
+<h2 id="2-conventions"><a class="anchor" href="#2-conventions" aria-label="Link to this section">#</a>2. Conventions</h2>
+<h3 id="typescript"><a class="anchor" href="#typescript" aria-label="Link to this section">#</a>TypeScript</h3>
+<ul>
+<li>Strict mode. No <code>any</code> unless isolating an external shape; prefer <code>unknown</code> and narrow.</li>
+<li>Domain types live in <code>types/library.ts</code>. Do not duplicate them in components.</li>
+<li>Server-only code stays under <code>server/</code>; never import it from a client component.</li>
+<li>Use the <code>@/*</code> path alias.</li>
+</ul>
+<h3 id="components"><a class="anchor" href="#components" aria-label="Link to this section">#</a>Components</h3>
+<ul>
+<li>Pages are server components that export <code>metadata</code> and render one client feature component.</li>
+<li>Interactive screens start with <code>&quot;use client&quot;</code>.</li>
+<li>Group by feature; shared primitives go in <code>components/ui</code> or <code>components/shared</code>.</li>
+<li>Use the existing <code>PageHeader</code>, <code>EmptyState</code>, <code>Skeleton</code>, <code>KpiCard</code> patterns before adding new layout code.</li>
+<li>Prefer semantic HTML and labelled controls; every icon-only button needs <code>aria-label</code>.</li>
+</ul>
+<h3 id="styling"><a class="anchor" href="#styling" aria-label="Link to this section">#</a>Styling</h3>
+<ul>
+<li>Tailwind utilities, with CSS variables for the palette (<code>globals.css</code>).</li>
+<li>Use <code>cn()</code> from <code>lib/utils</code> to merge classes.</li>
+<li>Test light and dark themes and the 375 px, 768 px and 1280 px widths.</li>
+<li>Avoid horizontal scrolling; tables scroll inside their container.</li>
+</ul>
+<h3 id="rules"><a class="anchor" href="#rules" aria-label="Link to this section">#</a>Rules</h3>
+<ul>
+<li>Business rules live in <code>lib/engine/actions.ts</code> and <code>lib/rules.ts</code>, never in components.</li>
+<li>The engine is pure: it receives <code>LibraryData</code> and returns <code>ActionResult</code>.</li>
+<li>Server actions validate arguments with Zod. Unknown fields must be stripped, not trusted.</li>
+<li>Any new permission check belongs in the action registry <strong>and</strong> the engine.</li>
+</ul>
+<h3 id="data-access"><a class="anchor" href="#data-access" aria-label="Link to this section">#</a>Data access</h3>
+<ul>
+<li>Reads in the browser come from the store, not from ad-hoc fetches.</li>
+<li>Mutations always go through <code>callAction</code> in the store.</li>
+<li>Server-side features outside the engine (notices, requests, outbox) query through <code>Queryable</code> in <code>server/extras.ts</code>.</li>
+</ul>
+<hr>
+<h2 id="3-recipe-add-an-action"><a class="anchor" href="#3-recipe-add-an-action" aria-label="Link to this section">#</a>3. Recipe: add an action</h2>
+<p>Example: a “mark a copy as reference-only” action.</p>
+<ol>
+<li><strong>Types</strong> — add any new input/output to <code>types/library.ts</code>.</li>
+<li><strong>Rule</strong> — implement the operation in <code>lib/engine/actions.ts</code> inside <code>createActions</code>, returning <code>ok(...)</code> or <code>fail(&quot;...&quot;)</code>. Enforce <code>requireAdmin()</code> / ownership here.</li>
+<li><strong>Registry</strong> — add an entry to <code>ACTIONS</code> in <code>server/actions.ts</code> with a Zod tuple schema:<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-ts"><span class="hljs-attr">markReferenceOnly</span>: <span class="hljs-title function_">def</span>(z.<span class="hljs-title function_">tuple</span>([id]), <span class="hljs-function">(<span class="hljs-params">c, [copyId]</span>) =&gt;</span> <span class="hljs-title function_">act</span>(c).<span class="hljs-title function_">markReferenceOnly</span>(copyId)),</code></pre></div>
+</li>
+<li><strong>Client</strong> — add a method to the store (<code>store/useLibraryStore.ts</code>) that calls <code>callAction(&quot;markReferenceOnly&quot;, [id])</code>.</li>
+<li><strong>UI</strong> — call it from the relevant component and handle <code>ok</code> / <code>error</code>.</li>
+<li><strong>Tests</strong> — add a case to <code>scripts/verify.ts</code> (rule) and, if permissions matter, <code>scripts/verify-server.ts</code>.</li>
+<li>Run <code>npm run typecheck &amp;&amp; npm run verify &amp;&amp; npm run verify:server</code>.</li>
+</ol>
+<p>Action arguments are positional. Optional trailing arguments are padded with <code>undefined</code> before validation.</p>
+<hr>
+<h2 id="4-recipe-add-a-page"><a class="anchor" href="#4-recipe-add-a-page" aria-label="Link to this section">#</a>4. Recipe: add a page</h2>
+<ol>
+<li>Create <code>app/(app)/&lt;route&gt;/page.tsx</code>:<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-tsx"><span class="hljs-keyword">import</span> <span class="hljs-keyword">type</span> { <span class="hljs-title class_">Metadata</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;next&quot;</span>;
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">MyView</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;@/components/&lt;area&gt;/my-view&quot;</span>;
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> <span class="hljs-attr">metadata</span>: <span class="hljs-title class_">Metadata</span> = { <span class="hljs-attr">title</span>: <span class="hljs-string">&quot;My page&quot;</span> };
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">MyPage</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">MyView</span> /&gt;</span></span>;
+}</code></pre></div>
+</li>
+<li>Add the client component under <code>components/&lt;area&gt;/</code>.</li>
+<li>Use <code>useSearchParams</code> only inside a <code>&lt;Suspense&gt;</code> boundary (see catalog, shelf, circulation pages).</li>
+<li>Add the destination to <code>components/layout/nav-config.ts</code> for the right roles.</li>
+<li>If it is staff-only, confirm <code>canAccess</code> and any API route enforce it.</li>
+<li>Add a skeleton for the loading state.</li>
+<li>Check the mobile bottom navigation and command palette.</li>
+</ol>
+<hr>
+<h2 id="5-recipe-add-a-database-column"><a class="anchor" href="#5-recipe-add-a-database-column" aria-label="Link to this section">#</a>5. Recipe: add a database column</h2>
+<ol>
+<li>Append a migration in <code>server/db/ddl.ts</code>:<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-ts">{ <span class="hljs-attr">version</span>: <span class="hljs-number">5</span>, <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;add book edition&quot;</span>, <span class="hljs-attr">sql</span>: <span class="hljs-string">`ALTER TABLE books ADD COLUMN edition text NOT NULL DEFAULT &#x27;&#x27;;`</span> }</code></pre></div>
+</li>
+<li>Add the field to the matching type in <code>types/library.ts</code>.</li>
+<li>Map it in <code>server/db/repo.ts</code> inside the <code>books</code> <code>TableSpec</code> (<code>c(&quot;edition&quot;, &quot;text&quot;)</code>).</li>
+<li>Update the seed in <code>data/seed.ts</code> / <code>data/demo/catalog.ts</code> if demo rows need it.</li>
+<li>Update forms and schemas if it is editable.</li>
+<li>Add a verification case.</li>
+<li>Run <code>npm run typecheck</code>, <code>npm run verify</code>, <code>npm run verify:server</code>.</li>
+<li>For a local PGlite database, the migration runs on next start. Existing rows get the default.</li>
+</ol>
+<p>Never edit a migration that has already shipped. Append a new one.</p>
+<hr>
+<h2 id="6-recipe-add-a-setting"><a class="anchor" href="#6-recipe-add-a-setting" aria-label="Link to this section">#</a>6. Recipe: add a setting</h2>
+<ol>
+<li>Add the key to <code>LibrarySettings</code> in <code>types/library.ts</code>.</li>
+<li>Give it a default in <code>DEFAULT_SETTINGS</code> (<code>lib/constants.ts</code>).</li>
+<li>Validate it in <code>settingsSchema</code> (<code>lib/schemas.ts</code>).</li>
+<li>Use it in <code>lib/policy.ts</code> or <code>lib/rules.ts</code>.</li>
+<li>Add a control to <code>components/admin/settings-view.tsx</code>.</li>
+<li>The repository merges stored settings over defaults, so old rows pick up the new key automatically.</li>
+<li>Add a test.</li>
+</ol>
+<hr>
+<h2 id="7-recipe-add-a-csv-column"><a class="anchor" href="#7-recipe-add-a-csv-column" aria-label="Link to this section">#</a>7. Recipe: add a CSV column</h2>
+<ol>
+<li>Add the header and alias in <code>lib/import.ts</code> (<code>checkColumns</code>, row mapper).</li>
+<li>Validate it with the shared schema.</li>
+<li>Update the template generator.</li>
+<li>The browser preview and the server both use the same functions, so they stay in sync.</li>
+<li>Add a parsing test to <code>scripts/verify.ts</code>.</li>
+</ol>
+<hr>
+<h2 id="8-debugging"><a class="anchor" href="#8-debugging" aria-label="Link to this section">#</a>8. Debugging</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Where to look</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Action returns a refusal</td>
+<td><code>result.error</code> from the engine; the rule that calls <code>fail(...)</code></td>
+</tr>
+<tr>
+<td>400 from an action</td>
+<td>Zod schema in <code>server/actions.ts</code>; check argument order and types</td>
+</tr>
+<tr>
+<td>401 loops</td>
+<td>cookie not set (HTTPS/Secure), expired token, or <code>token_version</code> mismatch</td>
+</tr>
+<tr>
+<td>403 on a write</td>
+<td><code>sameOrigin</code> failed (missing/mismatched <code>Origin</code>) or role refused</td>
+</tr>
+<tr>
+<td>Empty or stale UI</td>
+<td><code>/api/state</code> response, <code>hydrated</code> flag, browser console</td>
+</tr>
+<tr>
+<td>Inventory mismatch</td>
+<td><code>auditInventory</code> in <code>lib/engine/audit.ts</code>; run <code>npm run verify</code></td>
+</tr>
+<tr>
+<td>PGlite lock error</td>
+<td>two servers on the same <code>.data/pglite</code></td>
+</tr>
+<tr>
+<td>Slow mutation</td>
+<td>size of the working window; check <code>TABLES</code> in <code>server/db/repo.ts</code></td>
+</tr>
+</tbody></table></div>
+<p>The dev server logs action failures as <code>[action:&lt;name&gt;]</code>. Server errors never leak stack traces to the browser.</p>
+<p>Useful commands:</p>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-bash">npm run typecheck
+npm run lint
+npm run verify
+npm run verify:server
+npx tsx scripts/verify-analytics.ts
+npx tsx scripts/verify-topup.ts
+npm run build</code></pre></div>
+<hr>
+<h2 id="9-code-review-checklist"><a class="anchor" href="#9-code-review-checklist" aria-label="Link to this section">#</a>9. Code review checklist</h2>
+<ul>
+<li><input disabled="" type="checkbox"> Rule lives in the engine, not the component.</li>
+<li><input disabled="" type="checkbox"> Server validates and strips unknown fields.</li>
+<li><input disabled="" type="checkbox"> Permissions enforced in registry <strong>and</strong> engine.</li>
+<li><input disabled="" type="checkbox"> Works for member, librarian and assistant as appropriate.</li>
+<li><input disabled="" type="checkbox"> Light and dark theme, mobile and desktop.</li>
+<li><input disabled="" type="checkbox"> Keyboard accessible; icon buttons labelled.</li>
+<li><input disabled="" type="checkbox"> No <code>console.log</code> left in client code.</li>
+<li><input disabled="" type="checkbox"> Typecheck, lint, tests and build pass.</li>
+<li><input disabled="" type="checkbox"> Docs updated if behaviour, setup or the API changed.</li>
+</ul>
+<hr>
+<h2 id="10-release-checklist"><a class="anchor" href="#10-release-checklist" aria-label="Link to this section">#</a>10. Release checklist</h2>
+<ol>
+<li><code>npm ci</code> from a clean checkout.</li>
+<li><code>npm run typecheck</code></li>
+<li><code>npm run lint</code></li>
+<li><code>npm run verify</code></li>
+<li><code>npm run verify:server</code></li>
+<li><code>npx tsx scripts/verify-analytics.ts</code></li>
+<li><code>npx tsx scripts/verify-topup.ts</code></li>
+<li><code>npm run build</code></li>
+<li>Manual smoke test: sign in as librarian and student; issue and return a book; collect a fine; load analytics; export CSV.</li>
+<li>Confirm environment variables for the target platform.</li>
+<li>Back up the production database before deploying migrations.</li>
+</ol>
+<p>See <a href="testing.html">TESTING.md</a> and <a href="deployment.html">DEPLOYMENT.md</a>.</p>
+
+        <nav class="doc-pager" aria-label="Previous and next document">
+          <a class="doc-pager-link prev" href="./deployment.html"><span>Previous</span><strong>← Deployment</strong></a>
+          <a class="doc-pager-link next" href="./database.html"><span>Next</span><strong>Database →</strong></a>
+        </nav>
+        <p class="doc-source">
+          Found a mistake? The authoritative source is
+          <a href="https://github.com/Birendra-Nath-Nandi/library-management-system/blob/main/docs/DEVELOPMENT.md" target="_blank" rel="noreferrer">docs/DEVELOPMENT.md</a>.
+        </p>
+      </article>
+
+      <aside class="doc-toc" aria-label="On this page">
+        <p class="doc-nav-label">On this page</p>
+        <ul><li><a href="#1-project-map">1. Project map</a></li><li><a href="#2-conventions">2. Conventions</a></li><li><a href="#3-recipe-add-an-action">3. Recipe: add an action</a></li><li><a href="#4-recipe-add-a-page">4. Recipe: add a page</a></li><li><a href="#5-recipe-add-a-database-column">5. Recipe: add a database column</a></li><li><a href="#6-recipe-add-a-setting">6. Recipe: add a setting</a></li><li><a href="#7-recipe-add-a-csv-column">7. Recipe: add a CSV column</a></li><li><a href="#8-debugging">8. Debugging</a></li><li><a href="#9-code-review-checklist">9. Code review checklist</a></li><li><a href="#10-release-checklist">10. Release checklist</a></li></ul>
+      </aside>
+    </main>
+
+    <footer class="doc-footer">
+      <div class="wrap">
+        <p>© 2026 Birendra Nath Nandi and Team. Source available for study — credit the authors and ask before reuse.</p>
+        <p><a href="../index.html">Showcase</a> · <a href="./index.html">Documentation</a> · <a href="https://github.com/Birendra-Nath-Nandi/library-management-system" target="_blank" rel="noreferrer">GitHub</a></p>
+      </div>
+    </footer>
+
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-github" viewBox="0 0 24 24">
+        <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+        <path d="M9 18c-4.51 2-5-2-7-2" />
+      </symbol>
+    </svg>
+    <script src="../doc.js" defer></script>
+  </body>
+</html>

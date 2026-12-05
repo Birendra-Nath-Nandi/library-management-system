@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Phase history — MIT Central Library docs</title>
+    <meta name="description" content="How the project grew, phase by phase, from the first scaffold to the finished desk." />
+    <meta name="theme-color" content="#f5f6f9" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../assets/fonts/public-sans-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../assets/fonts/spectral-500.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../assets/vendor/hljs.css" />
+    <link rel="stylesheet" href="../doc.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body class="doc-page">
+    <a class="skip" href="#doc-main">Skip to content</a>
+    <header class="nav scrolled doc-nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="../index.html">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <rect width="40" height="40" rx="10" fill="#7a1f36" />
+            <rect x="9" y="11" width="6" height="19" rx="1" fill="#f7f1e6" />
+            <rect x="17" y="7" width="6" height="23" rx="1" fill="#c9963f" />
+            <rect x="25.2" y="12" width="6" height="18" rx="1" transform="rotate(8 28 30)" fill="#f7f1e6" />
+            <rect x="7" y="31.5" width="26" height="2" rx="1" fill="#f7f1e6" opacity=".7" />
+          </svg>
+          <span class="brand-text">
+            <strong>MIT Library</strong>
+            <small>Documentation</small>
+          </span>
+        </a>
+        <nav class="nav-links doc-nav-links" aria-label="Documentation">
+          <a href="./index.html">All docs</a>
+          <a href="../index.html#architecture">Architecture</a>
+          <a href="../index.html#workflows">Workflows</a>
+          <a href="../index.html#docs">Docs hub</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="btn btn-outline btn-sm nav-github" href="https://github.com/Birendra-Nath-Nandi/library-management-system" target="_blank" rel="noreferrer" aria-label="GitHub repository">
+            <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
+            <span>GitHub</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="doc-shell wrap" id="doc-main">
+      <aside class="doc-side" aria-label="All documents">
+        <a class="doc-back" href="../index.html">← Back to the showcase</a>
+        <div class="doc-nav-group">
+        <p class="doc-nav-label">Start here</p>
+        <ul><li><a href="./index.html">Documentation index</a></li><li><a href="./project-overview.html">Project overview</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Understand</p>
+        <ul><li><a href="./architecture.html">Architecture</a></li><li><a href="./workflows.html">Workflows</a></li><li><a href="./user-guide.html">User guide</a></li><li><a href="./demo-data.html">What is real</a></li><li><a href="./phase-history.html" aria-current="page">Phase history</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Run &amp; deploy</p>
+        <ul><li><a href="./setup.html">Setup</a></li><li><a href="./configuration.html">Configuration</a></li><li><a href="./deployment.html">Deployment</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Build &amp; operate</p>
+        <ul><li><a href="./development.html">Development</a></li><li><a href="./database.html">Database</a></li><li><a href="./api.html">HTTP API</a></li><li><a href="./testing.html">Testing</a></li><li><a href="./security.html">Security</a></li><li><a href="./dependencies.html">Dependencies</a></li><li><a href="./contributing.html">Contributing</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Licence</p>
+        <ul><li><a href="./licensing.html">Licensing</a></li><li><a href="./license.html">Licence text</a></li></ul>
+      </div>
+        <p class="doc-licence">Source-available until grading. Please credit <strong>Birendra Nath Nandi and Team</strong>.</p>
+      </aside>
+
+      <article class="doc-article">
+        <nav class="doc-crumbs" aria-label="Breadcrumb">
+          <a href="../index.html">Showcase</a><span aria-hidden="true">/</span>
+          <a href="./index.html">Docs</a><span aria-hidden="true">/</span>
+          <span>Understand</span>
+        </nav>
+        <details class="doc-mobile-docs">
+          <summary>All documents</summary>
+          <div class="doc-nav-group">
+        <p class="doc-nav-label">Start here</p>
+        <ul><li><a href="./index.html">Documentation index</a></li><li><a href="./project-overview.html">Project overview</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Understand</p>
+        <ul><li><a href="./architecture.html">Architecture</a></li><li><a href="./workflows.html">Workflows</a></li><li><a href="./user-guide.html">User guide</a></li><li><a href="./demo-data.html">What is real</a></li><li><a href="./phase-history.html" aria-current="page">Phase history</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Run &amp; deploy</p>
+        <ul><li><a href="./setup.html">Setup</a></li><li><a href="./configuration.html">Configuration</a></li><li><a href="./deployment.html">Deployment</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Build &amp; operate</p>
+        <ul><li><a href="./development.html">Development</a></li><li><a href="./database.html">Database</a></li><li><a href="./api.html">HTTP API</a></li><li><a href="./testing.html">Testing</a></li><li><a href="./security.html">Security</a></li><li><a href="./dependencies.html">Dependencies</a></li><li><a href="./contributing.html">Contributing</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Licence</p>
+        <ul><li><a href="./licensing.html">Licensing</a></li><li><a href="./license.html">Licence text</a></li></ul>
+      </div>
+        </details>
+        <h1 id="phase-history">Phase history</h1>
+<p>This page records how the project was built, phase by phase. It is kept for the final-year report and for anyone reading the commit history. For current setup instructions use <a href="setup.html">SETUP.md</a>; for current architecture use <a href="architecture.html">ARCHITECTURE.md</a>.</p>
+<hr>
+<h2 id="phase-12-foundation-authentication-and-application-shell"><a class="anchor" href="#phase-12-foundation-authentication-and-application-shell" aria-label="Link to this section">#</a>Phase 1–2 — Foundation, authentication and application shell</h2>
+<p>The project started from <code>create-next-app@14</code>:</p>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-bash">npx create-next-app@14 library-management-system \
+  --typescript --tailwind --eslint --app --no-src-dir --import-alias <span class="hljs-string">&quot;@/*&quot;</span></code></pre></div>
+<p>Phase 1 established the domain types (<code>types/library.ts</code>), seed data, rules, schemas, the Zustand store and the ShadCN component set. Phase 2 added the authenticated application shell.</p>
+<p>Delivered:</p>
+<ul>
+<li><strong>Desktop (768px and up):</strong> collapsible left sidebar with remembered state, sticky top bar.</li>
+<li><strong>Mobile (below 768px):</strong> fixed bottom tab bar and a slide-over menu with every destination.</li>
+<li><strong>Ctrl/Cmd + K palette:</strong> jumps to pages, actions, any book and (for librarians) any member.</li>
+<li><strong>Light, dark and system themes.</strong></li>
+<li><strong>Demo role switcher</strong> in the top bar.</li>
+<li><strong>Route guard:</strong> signed-out visitors go to <code>/login</code>; members cannot open <code>/admin/*</code>.</li>
+<li><strong>Notifications</strong> bell with unread count.</li>
+<li><strong>Sign-in</strong> and profile pages; first password change.</li>
+<li><strong>PWA basics:</strong> manifest, icons, theme colour, mobile viewport. No service worker.</li>
+</ul>
+<p>At this stage dashboard, catalog, shelf, card and admin screens showed “arrives in Phase 3/4” empty states.</p>
+<hr>
+<h2 id="phase-34-member-and-librarian-portals"><a class="anchor" href="#phase-34-member-and-librarian-portals" aria-label="Link to this section">#</a>Phase 3–4 — Member and librarian portals</h2>
+<p>Phase 3 delivered the member experience:</p>
+<ul>
+<li><strong>Dashboard:</strong> active loans, due dates, reading goal, fines, recommendations.</li>
+<li><strong>Catalog:</strong> search and filters by branch, semester, course, genre, material, subject, availability, year and rating.</li>
+<li><strong>Book details:</strong> reserve for pickup, join a waitlist, read-only items, reviews and wishlist.</li>
+<li><strong>My Shelf:</strong> active loans, renewals, return requests, history, waitlist.</li>
+<li><strong>Digital card:</strong> QR code and Code 128 barcode.</li>
+</ul>
+<p>Phase 4 delivered the librarian portal:</p>
+<ul>
+<li><strong>Dashboard:</strong> live counts, circulation by month, demand by department, items needing attention.</li>
+<li><strong>Circulation desk:</strong> hand over reserved books, issue to walk-ins, receive returns, collect/adjust/waive fines.</li>
+<li><strong>Books:</strong> add, edit, delete in bulk, export CSV, link books to courses.</li>
+<li><strong>Members:</strong> search, filter by department, edit, suspend/reactivate.</li>
+<li><strong>Rules &amp; settings:</strong> loan period, limits, pickup window and late fee (default ₹2/day).</li>
+</ul>
+<hr>
+<h2 id="phase-5-enrolment-and-card-scanning"><a class="anchor" href="#phase-5-enrolment-and-card-scanning" aria-label="Link to this section">#</a>Phase 5 — Enrolment and card scanning</h2>
+<ul>
+<li>Removed public sign-up. A librarian enrols each student under <strong>Members → Enrol student</strong>, which creates the library card and a one-time password.</li>
+<li>Students change the password on first sign-in.</li>
+<li>Desk staff scan the QR code or Code 128 barcode on the printed/digital card before issuing a book. A typed member ID is available for damaged cards and recorded as such in the activity log.</li>
+<li>Camera access requires HTTPS or localhost.</li>
+</ul>
+<hr>
+<h2 id="phase-6-real-backend"><a class="anchor" href="#phase-6-real-backend" aria-label="Link to this section">#</a>Phase 6 — Real backend</h2>
+<p>The browser stopped holding rules or data. Everything goes through the server.</p>
+<ul>
+<li><strong>Database:</strong> Postgres. With no setup it uses PGlite in <code>.data/pglite</code>; set <code>DATABASE_URL</code> for hosted Postgres. Tables are created automatically (<code>server/db/ddl.ts</code>).</li>
+<li><strong>Sign-in:</strong> bcrypt hashes, signed httpOnly cookie for 7 days. Changing a password signs other sessions out. Eight wrong attempts from one address and identifier locks sign-in for ten minutes.</li>
+<li><strong>Role scoping:</strong> librarians get everything; members get the catalog and their own records, with other members reduced to anonymous ids (<code>server/scope.ts</code>).</li>
+<li><strong>First sign-in:</strong> an enrolled student must choose a new password.</li>
+<li><strong>API:</strong> <code>GET /api/state</code>, <code>POST /api/auth/login | logout | demo</code>, <code>POST /api/actions/&lt;name&gt;</code>. Inputs validated with Zod; rules run inside one database transaction with a lock.</li>
+</ul>
+<p>Commands introduced:</p>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-bash">npm run dev
+npm run verify
+npm run verify:server
+npm run db:reset</code></pre></div>
+<hr>
+<h2 id="phase-84-analytics"><a class="anchor" href="#phase-84-analytics" aria-label="Link to this section">#</a>Phase 8.4 — Analytics</h2>
+<p>Open <strong>Analytics</strong> below Members as the librarian. Choose a period, branch, year or member group; every section exports to PDF or CSV. Numbers come from the full database, not the browser cache. Verified by <code>scripts/verify-analytics.ts</code>.</p>
+<hr>
+<h2 id="phase-85-operational-features"><a class="anchor" href="#phase-85-operational-features" aria-label="Link to this section">#</a>Phase 8.5 — Operational features</h2>
+<ul>
+<li><strong>Demo stays current.</strong> <em>Rules &amp; Settings → Demo data → Bring demo up to today</em> replays the days since the last activity (up to about 4 months). It also runs at server start. For a longer gap run <code>npm run db:reset</code>.</li>
+<li><strong>Faculty demo.</strong> The login page and account switcher gained a Faculty entry: a CSE lecturer with borrowing history.</li>
+<li><strong>Optional e-mail notifications.</strong> Members opt in once; every e-mail has an unsubscribe link. In demo mode messages stay in the outbox.</li>
+<li><strong>Library info</strong>, notices and book requests.</li>
+<li><strong>Reading room</strong> tab on the circulation desk (150 seats).</li>
+<li><strong>Fine receipts</strong> and <strong>barcode labels</strong>.</li>
+<li><strong>Semester rollover</strong> in Rules &amp; Settings (run each January and July).</li>
+<li><strong>Assistant librarian</strong> can work the desk but cannot waive/change fines, change rules, roll semesters over or delete books.</li>
+</ul>
+<p>Checks: <code>npx tsx scripts/verify.ts</code>, <code>verify-server.ts</code>, <code>verify-analytics.ts</code>, <code>verify-topup.ts</code>.</p>
+<hr>
+<h2 id="phase-86-performance-and-polish"><a class="anchor" href="#phase-86-performance-and-polish" aria-label="Link to this section">#</a>Phase 8.6 — Performance and polish</h2>
+<ul>
+<li><strong>Faster first load:</strong> page data is sent compressed and default avatars are rebuilt in the browser, so the first screen downloads roughly 220 KB (student) or 320 KB (librarian) instead of 2–3.4 MB.</li>
+<li><strong>Full page check:</strong> every page opened as librarian, student and college staff at phone, tablet and desktop widths, in light and dark themes, with no sideways scrolling or console errors.</li>
+<li><strong>Dashboard numbers</strong> use thousands separators.</li>
+<li>Added <strong><a href="demo-data.html">DEMO_DATA.md</a></strong> explaining what is real and what is generated.</li>
+</ul>
+<hr>
+<h2 id="phase-87-quick-scan-and-refinements"><a class="anchor" href="#phase-87-quick-scan-and-refinements" aria-label="Link to this section">#</a>Phase 8.7 — Quick scan and refinements</h2>
+<ul>
+<li><strong>Scan card (top bar):</strong> scan any student’s or faculty member’s library card from any page (or Ctrl K → “Scan a library card”). The panel shows fine to pay, books out, next due date and waiting-list status, with buttons to receive a return, renew, collect a fine (with receipt) or issue a book.</li>
+<li><strong>Issue page:</strong> “Issue a book at the desk” placed above reserved pickups.</li>
+<li><strong>Demo login:</strong> third button renamed Faculty.</li>
+<li><strong>Analytics:</strong> fixed loading spinner position and removed a vertical scrollbar on the tab strip.</li>
+<li><strong>Librarian first load</strong> no longer includes other members’ notifications.</li>
+</ul>
+<hr>
+<h2 id="original-setup-notes-kept-for-reference"><a class="anchor" href="#original-setup-notes-kept-for-reference" aria-label="Link to this section">#</a>Original setup notes (kept for reference)</h2>
+<p>The original hand-off zip was applied over a fresh <code>create-next-app</code> project:</p>
+<ol>
+<li>Create the project with the command above.</li>
+<li>Unzip the phase source into the project root and overwrite generated files.</li>
+<li>Delete generated <code>app/fonts</code> and <code>app/favicon.ico</code>.</li>
+<li>Run <code>npm install</code> using the supplied <code>package.json</code> — it pins versions that work together.</li>
+<li>Check with <code>npm run typecheck</code>, <code>npm run verify</code>, then <code>npm run dev</code>.</li>
+</ol>
+<p>ShadCN components were shipped in <code>components/ui</code> with <code>components.json</code>; no <code>shadcn init</code> was needed. If adding new components, pin the CLI to a release matching Next 14, Tailwind 3 and Radix:</p>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-bash">npx shadcn@2.1.8 add &lt;component&gt;</code></pre></div>
+<p>The newest CLI defaults to a different component style and can overwrite these files.</p>
+
+        <nav class="doc-pager" aria-label="Previous and next document">
+          <a class="doc-pager-link prev" href="./demo-data.html"><span>Previous</span><strong>← What is real</strong></a>
+          <a class="doc-pager-link next" href="./setup.html"><span>Next</span><strong>Setup →</strong></a>
+        </nav>
+        <p class="doc-source">
+          Found a mistake? The authoritative source is
+          <a href="https://github.com/Birendra-Nath-Nandi/library-management-system/blob/main/docs/PHASE_HISTORY.md" target="_blank" rel="noreferrer">docs/PHASE_HISTORY.md</a>.
+        </p>
+      </article>
+
+      <aside class="doc-toc" aria-label="On this page">
+        <p class="doc-nav-label">On this page</p>
+        <ul><li><a href="#phase-12-foundation-authentication-and-application-shell">Phase 1–2 — Foundation, authentication and application shell</a></li><li><a href="#phase-34-member-and-librarian-portals">Phase 3–4 — Member and librarian portals</a></li><li><a href="#phase-5-enrolment-and-card-scanning">Phase 5 — Enrolment and card scanning</a></li><li><a href="#phase-6-real-backend">Phase 6 — Real backend</a></li><li><a href="#phase-84-analytics">Phase 8.4 — Analytics</a></li><li><a href="#phase-85-operational-features">Phase 8.5 — Operational features</a></li><li><a href="#phase-86-performance-and-polish">Phase 8.6 — Performance and polish</a></li><li><a href="#phase-87-quick-scan-and-refinements">Phase 8.7 — Quick scan and refinements</a></li><li><a href="#original-setup-notes-kept-for-reference">Original setup notes (kept for reference)</a></li></ul>
+      </aside>
+    </main>
+
+    <footer class="doc-footer">
+      <div class="wrap">
+        <p>© 2026 Birendra Nath Nandi and Team. Source available for study — credit the authors and ask before reuse.</p>
+        <p><a href="../index.html">Showcase</a> · <a href="./index.html">Documentation</a> · <a href="https://github.com/Birendra-Nath-Nandi/library-management-system" target="_blank" rel="noreferrer">GitHub</a></p>
+      </div>
+    </footer>
+
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-github" viewBox="0 0 24 24">
+        <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+        <path d="M9 18c-4.51 2-5-2-7-2" />
+      </symbol>
+    </svg>
+    <script src="../doc.js" defer></script>
+  </body>
+</html>

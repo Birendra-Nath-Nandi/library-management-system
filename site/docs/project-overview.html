@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MIT Central Library — Library Management System — MIT Central Library docs</title>
+    <meta name="description" content="The front door: what the system is, its highlights, stack, quick start and commands." />
+    <meta name="theme-color" content="#f5f6f9" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../assets/fonts/public-sans-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../assets/fonts/spectral-500.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../assets/vendor/hljs.css" />
+    <link rel="stylesheet" href="../doc.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body class="doc-page">
+    <a class="skip" href="#doc-main">Skip to content</a>
+    <header class="nav scrolled doc-nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="../index.html">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <rect width="40" height="40" rx="10" fill="#7a1f36" />
+            <rect x="9" y="11" width="6" height="19" rx="1" fill="#f7f1e6" />
+            <rect x="17" y="7" width="6" height="23" rx="1" fill="#c9963f" />
+            <rect x="25.2" y="12" width="6" height="18" rx="1" transform="rotate(8 28 30)" fill="#f7f1e6" />
+            <rect x="7" y="31.5" width="26" height="2" rx="1" fill="#f7f1e6" opacity=".7" />
+          </svg>
+          <span class="brand-text">
+            <strong>MIT Library</strong>
+            <small>Documentation</small>
+          </span>
+        </a>
+        <nav class="nav-links doc-nav-links" aria-label="Documentation">
+          <a href="./index.html">All docs</a>
+          <a href="../index.html#architecture">Architecture</a>
+          <a href="../index.html#workflows">Workflows</a>
+          <a href="../index.html#docs">Docs hub</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="btn btn-outline btn-sm nav-github" href="https://github.com/Birendra-Nath-Nandi/library-management-system" target="_blank" rel="noreferrer" aria-label="GitHub repository">
+            <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
+            <span>GitHub</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="doc-shell wrap" id="doc-main">
+      <aside class="doc-side" aria-label="All documents">
+        <a class="doc-back" href="../index.html">← Back to the showcase</a>
+        <div class="doc-nav-group">
+        <p class="doc-nav-label">Start here</p>
+        <ul><li><a href="./index.html">Documentation index</a></li><li><a href="./project-overview.html" aria-current="page">Project overview</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Understand</p>
+        <ul><li><a href="./architecture.html">Architecture</a></li><li><a href="./workflows.html">Workflows</a></li><li><a href="./user-guide.html">User guide</a></li><li><a href="./demo-data.html">What is real</a></li><li><a href="./phase-history.html">Phase history</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Run &amp; deploy</p>
+        <ul><li><a href="./setup.html">Setup</a></li><li><a href="./configuration.html">Configuration</a></li><li><a href="./deployment.html">Deployment</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Build &amp; operate</p>
+        <ul><li><a href="./development.html">Development</a></li><li><a href="./database.html">Database</a></li><li><a href="./api.html">HTTP API</a></li><li><a href="./testing.html">Testing</a></li><li><a href="./security.html">Security</a></li><li><a href="./dependencies.html">Dependencies</a></li><li><a href="./contributing.html">Contributing</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Licence</p>
+        <ul><li><a href="./licensing.html">Licensing</a></li><li><a href="./license.html">Licence text</a></li></ul>
+      </div>
+        <p class="doc-licence">Source-available until grading. Please credit <strong>Birendra Nath Nandi and Team</strong>.</p>
+      </aside>
+
+      <article class="doc-article">
+        <nav class="doc-crumbs" aria-label="Breadcrumb">
+          <a href="../index.html">Showcase</a><span aria-hidden="true">/</span>
+          <a href="./index.html">Docs</a><span aria-hidden="true">/</span>
+          <span>Start here</span>
+        </nav>
+        <details class="doc-mobile-docs">
+          <summary>All documents</summary>
+          <div class="doc-nav-group">
+        <p class="doc-nav-label">Start here</p>
+        <ul><li><a href="./index.html">Documentation index</a></li><li><a href="./project-overview.html" aria-current="page">Project overview</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Understand</p>
+        <ul><li><a href="./architecture.html">Architecture</a></li><li><a href="./workflows.html">Workflows</a></li><li><a href="./user-guide.html">User guide</a></li><li><a href="./demo-data.html">What is real</a></li><li><a href="./phase-history.html">Phase history</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Run &amp; deploy</p>
+        <ul><li><a href="./setup.html">Setup</a></li><li><a href="./configuration.html">Configuration</a></li><li><a href="./deployment.html">Deployment</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Build &amp; operate</p>
+        <ul><li><a href="./development.html">Development</a></li><li><a href="./database.html">Database</a></li><li><a href="./api.html">HTTP API</a></li><li><a href="./testing.html">Testing</a></li><li><a href="./security.html">Security</a></li><li><a href="./dependencies.html">Dependencies</a></li><li><a href="./contributing.html">Contributing</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Licence</p>
+        <ul><li><a href="./licensing.html">Licensing</a></li><li><a href="./license.html">Licence text</a></li></ul>
+      </div>
+        </details>
+        <h1 id="mit-central-library-library-management-system">MIT Central Library — Library Management System</h1>
+<p>A full-stack library management system for <strong>Mallabhum Institute of Technology (MIT), Bishnupur</strong> (MAKAUT-affiliated). It replaces paper registers and spreadsheets with a catalog, a circulation desk, digital library cards, member self-service, analytics and configurable library rules.</p>
+<p>The project is built as a final-year B.Tech submission and is also designed to run as a real college library system: the demo data is generated, but every transaction after start-up goes through the same rules and database a production deployment would use.</p>
+<p><strong>Showcase:</strong> <a href="https://birendra-nath-nandi.github.io/library-management-system/" target="_blank" rel="noreferrer">https://birendra-nath-nandi.github.io/library-management-system/</a> — a static overview of the project, its screens and architecture. The application itself runs locally or on a Node host; see <a href="#quick-start">Quick start</a>.</p>
+<blockquote>
+<p><strong>Project status — source-available until graded.</strong> This project has not yet been submitted or graded. Copyright © 2026 Birendra Nath Nandi and Team. <strong>All rights reserved.</strong> You may view, study and fork the code with credit to the authors, but any reuse requires prior written permission. After grading it will be released under the <strong>MIT License</strong>. See <a href="license.html">LICENSE</a> and <a href="licensing.html">docs/LICENSING.md</a>.</p>
+</blockquote>
+<hr>
+<h2 id="table-of-contents"><a class="anchor" href="#table-of-contents" aria-label="Link to this section">#</a>Table of contents</h2>
+<ul>
+<li><a href="#highlights">Highlights</a></li>
+<li><a href="#screens-and-roles">Screens and roles</a></li>
+<li><a href="#technology-stack">Technology stack</a></li>
+<li><a href="#quick-start">Quick start</a></li>
+<li><a href="#demo-accounts">Demo accounts</a></li>
+<li><a href="#commands">Commands</a></li>
+<li><a href="#architecture-at-a-glance">Architecture at a glance</a></li>
+<li><a href="#project-structure">Project structure</a></li>
+<li><a href="#documentation">Documentation</a></li>
+<li><a href="#data-model-and-demo-data">Data model and demo data</a></li>
+<li><a href="#environment-variables">Environment variables</a></li>
+<li><a href="#testing">Testing</a></li>
+<li><a href="#known-limits-and-production-checklist">Known limits and production checklist</a></li>
+<li><a href="#licence-and-attribution">Licence and attribution</a></li>
+</ul>
+<hr>
+<h2 id="highlights"><a class="anchor" href="#highlights" aria-label="Link to this section">#</a>Highlights</h2>
+<ul>
+<li><strong>Catalog built from the real syllabus.</strong> The catalogue is generated from MAKAUT learning-resource spreadsheets for CSE, ECE, EE, ME, CE and first year (<code>data/sheets/*.xlsx</code>), then linked to branches, semesters and paper codes.</li>
+<li><strong>Real Postgres, zero setup.</strong> With no configuration the app runs <a href="https://pglite.dev/" target="_blank" rel="noreferrer">PGlite</a> — a real PostgreSQL compiled to WebAssembly — stored in <code>./.data/pglite</code>. Set <code>DATABASE_URL</code> to use Neon, Supabase, Railway, Render, RDS or any Postgres.</li>
+<li><strong>Server-owned rules.</strong> Borrowing limits, due dates, renewals, holds, fines and permissions run on the server inside a database transaction. The browser never decides what is allowed.</li>
+<li><strong>Race-safe circulation.</strong> A database-wide advisory lock plus unique partial indexes make it impossible for two desks to issue the same last copy at the same time.</li>
+<li><strong>Role-scoped data.</strong> Librarians see everything. Members see the catalog and their own records; other members are anonymised on the wire.</li>
+<li><strong>Complete desk workflows.</strong> Issue and return, reserve-for-pickup, waitlists, fines, receipts, barcode labels, reading-room check-in, semester rollover, book requests, notices and an e-mail outbox.</li>
+<li><strong>Analytics from the full database.</strong> Eight report sections with date/branch/year/member filters and PDF or CSV export, computed from every historical row — not from the browser snapshot.</li>
+<li><strong>Accessible, responsive UI.</strong> Desktop sidebar, mobile bottom navigation, command palette, light/dark/system themes, keyboard support and prepared PWA manifest.</li>
+<li><strong>Tested business rules.</strong> Four verification suites cover the domain engine, a real Postgres backend with permissions and races, analytics cross-checks and demo top-up.</li>
+</ul>
+<hr>
+<h2 id="screens-and-roles"><a class="anchor" href="#screens-and-roles" aria-label="Link to this section">#</a>Screens and roles</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Members (students / faculty)</th>
+<th>Librarian</th>
+<th>Assistant librarian</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sign in</td>
+<td>Roll number + password (students), e-mail + password (faculty/staff)</td>
+<td>E-mail + password</td>
+<td>E-mail + password</td>
+</tr>
+<tr>
+<td>Dashboard</td>
+<td>Loans, due dates, fines, reading goal</td>
+<td>KPIs, circulation charts, items needing attention</td>
+<td>Same dashboard</td>
+</tr>
+<tr>
+<td>Catalog</td>
+<td>Browse, filter by branch/semester/course, search, reserve, waitlist, wishlist, review</td>
+<td>Browse and manage</td>
+<td>Browse and manage</td>
+</tr>
+<tr>
+<td>Book details</td>
+<td>Availability, reviews, reserve / join waitlist / read-only</td>
+<td>Same plus copy and shelf data</td>
+<td>Same</td>
+</tr>
+<tr>
+<td>My Shelf</td>
+<td>Active loans, renew, return request, history, waitlist</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Digital card</td>
+<td>QR + Code 128 card for desk scanning</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Profile</td>
+<td>Change password, e-mail preferences, theme, reading goal</td>
+<td>Profile and demo reset</td>
+<td>Profile</td>
+</tr>
+<tr>
+<td>Library info</td>
+<td>Hours, rules, contacts, holidays, notices</td>
+<td>Same</td>
+<td>Same</td>
+</tr>
+<tr>
+<td>Circulation desk</td>
+<td>—</td>
+<td>Issue, returns, fines, reading room</td>
+<td>Issue, returns, fines (no waive/adjust), reading room</td>
+</tr>
+<tr>
+<td>Books</td>
+<td>—</td>
+<td>Add/edit/delete, copies, CSV import, ISBN lookup, labels, export</td>
+<td>Add/edit, copies, import, labels</td>
+</tr>
+<tr>
+<td>Members</td>
+<td>—</td>
+<td>Enrol, import, edit, suspend/reactivate, reset password</td>
+<td>Enrol, import, edit</td>
+</tr>
+<tr>
+<td>Requests &amp; notices</td>
+<td>Submit book requests</td>
+<td>Answer requests, post notices, read outbox</td>
+<td>Answer requests, post notices, read outbox</td>
+</tr>
+<tr>
+<td>Analytics</td>
+<td>—</td>
+<td>Full reports and exports</td>
+<td>Full reports and exports</td>
+</tr>
+<tr>
+<td>Rules &amp; settings</td>
+<td>—</td>
+<td>Policies, fees, holidays, demo top-up, semester rollover</td>
+<td>View only (protected changes refused)</td>
+</tr>
+</tbody></table></div>
+<p><strong>Assistant restrictions</strong> (enforced by the server): cannot waive or adjust fines, change library rules, run the semester rollover, or delete books. Day-to-day desk work is allowed.</p>
+<p><strong>Faculty</strong> use the member portal with staff borrowing limits (for example, 5 text books for 180 days).</p>
+<hr>
+<h2 id="technology-stack"><a class="anchor" href="#technology-stack" aria-label="Link to this section">#</a>Technology stack</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Choice</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Framework</td>
+<td>Next.js <strong>14.2</strong> (App Router, Route Handlers, server instrumentation)</td>
+</tr>
+<tr>
+<td>Language</td>
+<td>TypeScript <strong>5.6</strong> (strict)</td>
+</tr>
+<tr>
+<td>UI</td>
+<td>React <strong>18.3</strong>, Tailwind CSS <strong>3.4</strong>, ShadCN-style Radix primitives, Lucide icons</td>
+</tr>
+<tr>
+<td>Client state</td>
+<td>Zustand <strong>5</strong></td>
+</tr>
+<tr>
+<td>Forms &amp; validation</td>
+<td>React Hook Form <strong>7</strong> + Zod <strong>3.25</strong></td>
+</tr>
+<tr>
+<td>Tables / charts</td>
+<td>TanStack Table <strong>8</strong>, Recharts <strong>2</strong></td>
+</tr>
+<tr>
+<td>Database</td>
+<td>PostgreSQL via <code>pg</code> <strong>8</strong> or embedded PGlite <strong>0.6</strong></td>
+</tr>
+<tr>
+<td>Auth</td>
+<td><code>bcryptjs</code> + <code>jose</code> (HS256 JWT in an httpOnly cookie)</td>
+</tr>
+<tr>
+<td>Documents</td>
+<td><code>jspdf</code> + <code>jspdf-autotable</code> (PDF), custom CSV exporters</td>
+</tr>
+<tr>
+<td>Scanning / codes</td>
+<td><code>html5-qrcode</code> (camera), <code>qrcode.react</code> (QR), <code>jsbarcode</code> (Code 128)</td>
+</tr>
+<tr>
+<td>Spreadsheet import</td>
+<td><code>read-excel-file</code> (syllabus rebuild), in-house CSV parser</td>
+</tr>
+<tr>
+<td>Tooling</td>
+<td>ESLint, PostCSS, Autoprefixer, <code>tsx</code></td>
+</tr>
+</tbody></table></div>
+<p>Full rationale and version policy: <a href="dependencies.html">docs/DEPENDENCIES.md</a>.</p>
+<hr>
+<h2 id="quick-start"><a class="anchor" href="#quick-start" aria-label="Link to this section">#</a>Quick start</h2>
+<p><strong>Prerequisites:</strong> Node.js <strong>20 LTS</strong> (minimum 18.17), npm 9+ and about 1 GB of free disk space. No database installation is required for local development.</p>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-bash">npm install
+npm run dev</code></pre></div>
+<p>Open <a href="http://localhost:3000" target="_blank" rel="noreferrer">http://localhost:3000</a>. On first start the server:</p>
+<ol>
+<li>creates <code>.data/pglite</code> (a real Postgres database in a folder),</li>
+<li>applies all schema migrations,</li>
+<li>generates the demo library and hashes the demo passwords,</li>
+<li>brings the demo data up to today.</li>
+</ol>
+<p>The first build downloads the Spectral and Public Sans fonts, so it needs internet access once.</p>
+<p>For a production-style run:</p>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-bash">npm run build
+npm run start</code></pre></div>
+<p>See <a href="setup.html">docs/SETUP.md</a> for the complete setup guide, configuration and troubleshooting.</p>
+<hr>
+<h2 id="demo-accounts"><a class="anchor" href="#demo-accounts" aria-label="Link to this section">#</a>Demo accounts</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Sign in with</th>
+<th>Password</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Librarian — Ms. Archana Dey</td>
+<td><code>librarian@mitbishnupur.ac.in</code></td>
+<td><code>admin123</code></td>
+</tr>
+<tr>
+<td>Assistant librarian — Ms. Puja Barik</td>
+<td><code>pbarik@mitbishnupur.ac.in</code></td>
+<td><code>admin123</code></td>
+</tr>
+<tr>
+<td>Student — 4th year CSE</td>
+<td>displayed on the login page; at the time of writing <code>15800123014</code></td>
+<td>birth date as <code>DDMMYYYY</code>; at the time of writing <code>14052003</code></td>
+</tr>
+<tr>
+<td>Faculty</td>
+<td>use the one-click <strong>Faculty</strong> button</td>
+<td>chosen automatically</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>Students sign in with their <strong>university roll number</strong>. Their first password is their <strong>date of birth as DDMMYYYY</strong> and they must change it at first sign-in.</li>
+<li>The demo student&#39;s roll number is computed from the current academic year, so the login page is the source of truth. The one-click <strong>Librarian / Student / Faculty</strong> buttons work whenever <code>DEMO_MODE</code> is not <code>false</code>.</li>
+<li>Demo mode is the default. Set <code>DEMO_MODE=false</code> for a real deployment: the database starts empty except for one librarian created from <code>ADMIN_EMAIL</code> / <code>ADMIN_PASSWORD</code>.</li>
+</ul>
+<p>What is real and what is generated is explained in <a href="demo-data.html">docs/DEMO_DATA.md</a>.</p>
+<hr>
+<h2 id="commands"><a class="anchor" href="#commands" aria-label="Link to this section">#</a>Commands</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>npm run dev</code></td>
+<td>Development server at <code>http://localhost:3000</code> (hot reload)</td>
+</tr>
+<tr>
+<td><code>npm run build</code></td>
+<td>Production build</td>
+</tr>
+<tr>
+<td><code>npm run start</code></td>
+<td>Start the production build</td>
+</tr>
+<tr>
+<td><code>npm run preview</code></td>
+<td><code>next build &amp;&amp; next start</code></td>
+</tr>
+<tr>
+<td><code>npm run lint</code></td>
+<td>ESLint via <code>next lint</code></td>
+</tr>
+<tr>
+<td><code>npm run typecheck</code></td>
+<td>TypeScript with no emit; prints nothing when clean</td>
+</tr>
+<tr>
+<td><code>npm run verify</code></td>
+<td>Domain/business-rule suite, in memory</td>
+</tr>
+<tr>
+<td><code>npm run verify:server</code></td>
+<td>Auth, permissions, persistence and race tests against an in-memory Postgres</td>
+</tr>
+<tr>
+<td><code>npm run db:reset</code></td>
+<td>Delete the local PGlite database; the next start re-seeds it</td>
+</tr>
+<tr>
+<td><code>npm run syllabus</code></td>
+<td>Rebuild <code>data/syllabus.json</code> from <code>data/sheets/*.xlsx</code></td>
+</tr>
+<tr>
+<td><code>npx tsx scripts/verify-analytics.ts</code></td>
+<td>Cross-check analytics against direct counts</td>
+</tr>
+<tr>
+<td><code>npx tsx scripts/verify-topup.ts</code></td>
+<td>Check the demo “bring up to today” replay</td>
+</tr>
+</tbody></table></div>
+<p>All five test commands pass on the current codebase. See <a href="testing.html">docs/TESTING.md</a>.</p>
+<hr>
+<h2 id="architecture-at-a-glance"><a class="anchor" href="#architecture-at-a-glance" aria-label="Link to this section">#</a>Architecture at a glance</h2>
+<p></p>
+<p><strong>The short version:</strong> the browser holds a read-only, role-scoped copy of the library. Every change is an action request. The server validates it, locks the database, loads only the relevant window of rows, runs pure business rules, writes back only the rows that changed, and returns a patch the browser applies.</p>
+<p>Detailed diagrams, request lifecycles and trade-offs: <a href="architecture.html">docs/ARCHITECTURE.md</a>.</p>
+<hr>
+<h2 id="project-structure"><a class="anchor" href="#project-structure" aria-label="Link to this section">#</a>Project structure</h2>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-text">app/
+├── (auth)/login/                  Sign-in page
+├── (app)/                         Authenticated shell + route guard
+│   ├── dashboard, catalog, shelf, card, profile, library
+│   └── admin/                     dashboard, circulation, books, members,
+│                                  requests, analytics, settings
+├── api/                           state, auth, actions, copies, analytics,
+│                                  extras, isbn, unsubscribe
+├── layout.tsx, page.tsx, globals.css
+components/
+├── ui/                            ShadCN-style primitives
+├── layout/                        sidebar, top bar, mobile nav, palette
+├── admin/, analytics/, auth/, catalog/, member/, profile/, library/, shared/
+hooks/                             useLibrary, useAdmin, media query, sidebar
+lib/
+├── engine/                        pure business actions + copies/audit helpers
+├── analytics/                     report computation and CSV export
+├── rules.ts, policy.ts, schemas.ts, academics.ts, makaut.ts, import.ts ...
+server/
+├── db/                            client, migrations, snapshot repository
+├── auth.ts, credentials.ts, http.ts, rate-limit.ts
+├── actions.ts, run-action.ts, service.ts, scope.ts
+├── analytics.ts, extras.ts, topup.ts, bootstrap.ts, isbn-lookup.ts
+store/                             Zustand client store
+data/                              demo generator, syllabus, sheets, sample CSV
+scripts/                           verification and maintenance scripts
+types/                             all domain types
+docs/                              setup, architecture, API, database, guides
+README.md                          project landing page</code></pre></div>
+<p>A file-by-file map with “where do I change X?” guidance is in <a href="development.html">docs/DEVELOPMENT.md</a>.</p>
+<hr>
+<h2 id="documentation"><a class="anchor" href="#documentation" aria-label="Link to this section">#</a>Documentation</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Document</th>
+<th>Read it for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="index.html">docs/README.md</a></td>
+<td>Index of every document and a reading order per audience</td>
+</tr>
+<tr>
+<td><a href="setup.html">docs/SETUP.md</a></td>
+<td>Step-by-step installation, first run, database choice, environment setup, troubleshooting</td>
+</tr>
+<tr>
+<td><a href="architecture.html">docs/ARCHITECTURE.md</a></td>
+<td>System design, layers, request lifecycle, auth/scoping, concurrency, diagrams, design decisions</td>
+</tr>
+<tr>
+<td><a href="workflows.html">docs/WORKFLOWS.md</a></td>
+<td>End-to-end business flows: enrolment, borrowing, returns, holds, fines, reading room, rollover, analytics</td>
+</tr>
+<tr>
+<td><a href="api.html">docs/API.md</a></td>
+<td>Every HTTP endpoint, action name, argument schema, response shape and permission</td>
+</tr>
+<tr>
+<td><a href="database.html">docs/DATABASE.md</a></td>
+<td>Schema, migrations, constraints, snapshot loading windows, backup and reset</td>
+</tr>
+<tr>
+<td><a href="configuration.html">docs/CONFIGURATION.md</a></td>
+<td>Every environment variable, demo vs production behaviour, secrets</td>
+</tr>
+<tr>
+<td><a href="dependencies.html">docs/DEPENDENCIES.md</a></td>
+<td>Runtime and development dependencies, why each exists, version policy</td>
+</tr>
+<tr>
+<td><a href="development.html">docs/DEVELOPMENT.md</a></td>
+<td>Project map, coding conventions, how to add an action/page/table, release checklist</td>
+</tr>
+<tr>
+<td><a href="testing.html">docs/TESTING.md</a></td>
+<td>Test suites, what they cover, how to run them, CI example, manual QA</td>
+</tr>
+<tr>
+<td><a href="security.html">docs/SECURITY.md</a></td>
+<td>Threat model, sessions, CSRF, authorisation, data scoping, hardening checklist</td>
+</tr>
+<tr>
+<td><a href="deployment.html">docs/DEPLOYMENT.md</a></td>
+<td>Production deployment on Vercel/Railway/Render/VPS, Postgres, HTTPS, email, backups</td>
+</tr>
+<tr>
+<td><a href="user-guide.html">docs/USER_GUIDE.md</a></td>
+<td>Day-to-day instructions for members, librarians and assistants</td>
+</tr>
+<tr>
+<td><a href="phase-history.html">docs/PHASE_HISTORY.md</a></td>
+<td>How the project evolved from Phase 1 to Phase 8.7</td>
+</tr>
+<tr>
+<td><a href="demo-data.html">docs/DEMO_DATA.md</a></td>
+<td>Which records are real and which are generated</td>
+</tr>
+<tr>
+<td><a href="contributing.html">docs/CONTRIBUTING.md</a></td>
+<td>Branch, commit, testing and review conventions</td>
+</tr>
+<tr>
+<td><a href="licensing.html">docs/LICENSING.md</a></td>
+<td>Current source-available terms and the planned MIT release after grading</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="data-model-and-demo-data"><a class="anchor" href="#data-model-and-demo-data" aria-label="Link to this section">#</a>Data model and demo data</h2>
+<p>The main entities are <strong>users</strong>, <strong>books</strong>, <strong>copies</strong> (physical barcoded items), <strong>loans</strong>, <strong>reservations/holds</strong>, <strong>fines</strong>, <strong>reviews</strong>, <strong>wishlist</strong>, <strong>notifications</strong>, <strong>activity</strong>, and <strong>settings</strong>. Supporting tables cover credentials, e-mail preferences, the outbox, book requests, notices and reading-room visits.</p>
+<p>The demo library is deterministic (fixed random seed) and dated relative to “now”:</p>
+<ul>
+<li>about <strong>1,050 current students</strong> (746 regular + 304 lateral) plus alumni and leavers,</li>
+<li><strong>3,636 titles</strong> built from the MAKAUT syllabus, with a barcode on every copy,</li>
+<li><strong>three years</strong> of borrowing history, roughly 20,000+ loans, plus reservations, fines, visits, reviews and notifications,</li>
+<li>the two real library staff accounts and college details,</li>
+<li>a top-up job that replays missing days through the real rules (up to 125 days) whenever the server starts.</li>
+</ul>
+<p>Full breakdown: <a href="demo-data.html">docs/DEMO_DATA.md</a>. Schema details: <a href="database.html">docs/DATABASE.md</a>.</p>
+<hr>
+<h2 id="environment-variables"><a class="anchor" href="#environment-variables" aria-label="Link to this section">#</a>Environment variables</h2>
+<p>Every value is optional on a local machine. Copy <code>.env.example</code> to <code>.env.local</code> when you need to change something.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Default</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>DATABASE_URL</code></td>
+<td>empty (PGlite)</td>
+<td>Hosted Postgres connection string</td>
+</tr>
+<tr>
+<td><code>DATABASE_POOL_MAX</code></td>
+<td><code>5</code></td>
+<td>Postgres pool size</td>
+</tr>
+<tr>
+<td><code>PGLITE_DIR</code></td>
+<td><code>.data/pglite</code></td>
+<td>PGlite storage folder; <code>memory</code> for tests</td>
+</tr>
+<tr>
+<td><code>AUTH_SECRET</code></td>
+<td>generated file</td>
+<td>JWT signing secret, at least 16 characters</td>
+</tr>
+<tr>
+<td><code>DEMO_MODE</code></td>
+<td><code>true</code></td>
+<td>Demo seed + one-click logins; set <code>false</code> in production</td>
+</tr>
+<tr>
+<td><code>ADMIN_EMAIL</code></td>
+<td>—</td>
+<td>First librarian when production DB is empty</td>
+</tr>
+<tr>
+<td><code>ADMIN_PASSWORD</code></td>
+<td>—</td>
+<td>First librarian password (8+ characters)</td>
+</tr>
+<tr>
+<td><code>ADMIN_NAME</code></td>
+<td><code>Head Librarian</code></td>
+<td>Display name for that account</td>
+</tr>
+<tr>
+<td><code>APP_URL</code></td>
+<td><code>http://localhost:3000</code></td>
+<td>Base URL used in e-mail unsubscribe links</td>
+</tr>
+<tr>
+<td><code>DEMO_SEED_DAYS_AGO</code></td>
+<td><code>0</code></td>
+<td>Test-only: build the demo ending N days ago</td>
+</tr>
+</tbody></table></div>
+<p>Details and production examples: <a href="configuration.html">docs/CONFIGURATION.md</a>.</p>
+<hr>
+<h2 id="testing"><a class="anchor" href="#testing" aria-label="Link to this section">#</a>Testing</h2>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-bash">npm run typecheck        <span class="hljs-comment"># TypeScript</span>
+npm run verify           <span class="hljs-comment"># domain rules (in memory)</span>
+npm run verify:server    <span class="hljs-comment"># real Postgres, auth, permissions, races</span>
+npx tsx scripts/verify-analytics.ts
+npx tsx scripts/verify-topup.ts
+npm run build            <span class="hljs-comment"># production build check</span></code></pre></div>
+<p>Coverage includes MAKAUT number parsing, eligibility limits, fines, renewals, waitlist promotion, inventory audits, CSV import, authentication, session tampering, role scoping, privilege escalation, persistence, simultaneous reservations, database constraints, analytics totals, and the demo replay.</p>
+<hr>
+<h2 id="known-limits-and-production-checklist"><a class="anchor" href="#known-limits-and-production-checklist" aria-label="Link to this section">#</a>Known limits and production checklist</h2>
+<ul>
+<li>The sign-in rate limiter is <strong>per server process</strong>. Use a shared store if you run multiple instances.</li>
+<li>Due-soon alerts and expired holds are updated <strong>lazily</strong> when someone uses the app; no background scheduler is included.</li>
+<li>Every action loads a window of the library into memory. This is comfortable for a college library; very large deployments should move to query-based actions.</li>
+<li>Demo e-mails are written to an <strong>outbox</strong>, not sent. Integrate your mail provider in <code>queueEmails</code> in <code>server/extras.ts</code>.</li>
+<li>PGlite is single-process and not suitable for serverless/multi-instance hosting. Use <code>DATABASE_URL</code> in production.</li>
+<li>Camera scanning requires <strong>HTTPS</strong> (or <code>localhost</code>) and user permission.</li>
+<li>Before real use: set <code>DEMO_MODE=false</code>, a strong <code>AUTH_SECRET</code>, real <code>ADMIN_*</code> credentials, a hosted Postgres, HTTPS, and change both staff passwords.</li>
+</ul>
+<p>Production steps: <a href="deployment.html">docs/DEPLOYMENT.md</a>. Security checklist: <a href="security.html">docs/SECURITY.md</a>.</p>
+<hr>
+<h2 id="licence-and-attribution"><a class="anchor" href="#licence-and-attribution" aria-label="Link to this section">#</a>Licence and attribution</h2>
+<p><strong>Copyright © 2026 Birendra Nath Nandi and Team. All rights reserved.</strong></p>
+<p>This project has <strong>not yet been submitted or graded</strong>. It is public so you can view, study and learn from it. You may clone or fork it for personal, non-commercial study, and quote short excerpts or screenshots in academic work, provided you credit <strong>Birendra Nath Nandi and Team</strong> and keep the copyright and licence notices intact.</p>
+<p>Any other use or reuse — copying the code, design, schema or documentation into another project, modifying and publishing it, distributing it, hosting or deploying it, commercial use, or presenting it as your own work — requires <strong>prior written permission</strong> from the copyright holder. A fork does not grant that permission. The full terms are in <a href="license.html">LICENSE</a>.</p>
+<p>After submission and grading, the project will be released as open source under the <strong>MIT License</strong>. The applicable licence text will replace <code>LICENSE</code> at that time; see <a href="licensing.html">docs/LICENSING.md</a> for the transition details.</p>
+<p>This repository is a student project for Mallabhum Institute of Technology. College names, staff names, roll/registration formats and library rules are used for the project context; all student and catalogue records in the demo are generated. Third-party libraries retain their own licences (predominantly MIT/ISC/Apache-2.0).</p>
+
+        <nav class="doc-pager" aria-label="Previous and next document">
+          <a class="doc-pager-link prev" href="./index.html"><span>Previous</span><strong>← Documentation index</strong></a>
+          <a class="doc-pager-link next" href="./architecture.html"><span>Next</span><strong>Architecture →</strong></a>
+        </nav>
+        <p class="doc-source">
+          Found a mistake? The authoritative source is
+          <a href="https://github.com/Birendra-Nath-Nandi/library-management-system/blob/main/README.md" target="_blank" rel="noreferrer">README.md</a>.
+        </p>
+      </article>
+
+      <aside class="doc-toc" aria-label="On this page">
+        <p class="doc-nav-label">On this page</p>
+        <ul><li><a href="#table-of-contents">Table of contents</a></li><li><a href="#highlights">Highlights</a></li><li><a href="#screens-and-roles">Screens and roles</a></li><li><a href="#technology-stack">Technology stack</a></li><li><a href="#quick-start">Quick start</a></li><li><a href="#demo-accounts">Demo accounts</a></li><li><a href="#commands">Commands</a></li><li><a href="#architecture-at-a-glance">Architecture at a glance</a></li><li><a href="#project-structure">Project structure</a></li><li><a href="#documentation">Documentation</a></li><li><a href="#data-model-and-demo-data">Data model and demo data</a></li><li><a href="#environment-variables">Environment variables</a></li><li><a href="#testing">Testing</a></li><li><a href="#known-limits-and-production-checklist">Known limits and production checklist</a></li><li><a href="#licence-and-attribution">Licence and attribution</a></li></ul>
+      </aside>
+    </main>
+
+    <footer class="doc-footer">
+      <div class="wrap">
+        <p>© 2026 Birendra Nath Nandi and Team. Source available for study — credit the authors and ask before reuse.</p>
+        <p><a href="../index.html">Showcase</a> · <a href="./index.html">Documentation</a> · <a href="https://github.com/Birendra-Nath-Nandi/library-management-system" target="_blank" rel="noreferrer">GitHub</a></p>
+      </div>
+    </footer>
+
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-github" viewBox="0 0 24 24">
+        <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+        <path d="M9 18c-4.51 2-5-2-7-2" />
+      </symbol>
+    </svg>
+    <script src="../doc.js" defer></script>
+  </body>
+</html>

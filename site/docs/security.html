@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Security — MIT Central Library docs</title>
+    <meta name="description" content="Threat model, sessions, CSRF, authorisation, data scoping and the production checklist." />
+    <meta name="theme-color" content="#f5f6f9" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../assets/fonts/public-sans-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../assets/fonts/spectral-500.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../assets/vendor/hljs.css" />
+    <link rel="stylesheet" href="../doc.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body class="doc-page">
+    <a class="skip" href="#doc-main">Skip to content</a>
+    <header class="nav scrolled doc-nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="../index.html">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <rect width="40" height="40" rx="10" fill="#7a1f36" />
+            <rect x="9" y="11" width="6" height="19" rx="1" fill="#f7f1e6" />
+            <rect x="17" y="7" width="6" height="23" rx="1" fill="#c9963f" />
+            <rect x="25.2" y="12" width="6" height="18" rx="1" transform="rotate(8 28 30)" fill="#f7f1e6" />
+            <rect x="7" y="31.5" width="26" height="2" rx="1" fill="#f7f1e6" opacity=".7" />
+          </svg>
+          <span class="brand-text">
+            <strong>MIT Library</strong>
+            <small>Documentation</small>
+          </span>
+        </a>
+        <nav class="nav-links doc-nav-links" aria-label="Documentation">
+          <a href="./index.html">All docs</a>
+          <a href="../index.html#architecture">Architecture</a>
+          <a href="../index.html#workflows">Workflows</a>
+          <a href="../index.html#docs">Docs hub</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="btn btn-outline btn-sm nav-github" href="https://github.com/Birendra-Nath-Nandi/library-management-system" target="_blank" rel="noreferrer" aria-label="GitHub repository">
+            <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
+            <span>GitHub</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="doc-shell wrap" id="doc-main">
+      <aside class="doc-side" aria-label="All documents">
+        <a class="doc-back" href="../index.html">← Back to the showcase</a>
+        <div class="doc-nav-group">
+        <p class="doc-nav-label">Start here</p>
+        <ul><li><a href="./index.html">Documentation index</a></li><li><a href="./project-overview.html">Project overview</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Understand</p>
+        <ul><li><a href="./architecture.html">Architecture</a></li><li><a href="./workflows.html">Workflows</a></li><li><a href="./user-guide.html">User guide</a></li><li><a href="./demo-data.html">What is real</a></li><li><a href="./phase-history.html">Phase history</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Run &amp; deploy</p>
+        <ul><li><a href="./setup.html">Setup</a></li><li><a href="./configuration.html">Configuration</a></li><li><a href="./deployment.html">Deployment</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Build &amp; operate</p>
+        <ul><li><a href="./development.html">Development</a></li><li><a href="./database.html">Database</a></li><li><a href="./api.html">HTTP API</a></li><li><a href="./testing.html">Testing</a></li><li><a href="./security.html" aria-current="page">Security</a></li><li><a href="./dependencies.html">Dependencies</a></li><li><a href="./contributing.html">Contributing</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Licence</p>
+        <ul><li><a href="./licensing.html">Licensing</a></li><li><a href="./license.html">Licence text</a></li></ul>
+      </div>
+        <p class="doc-licence">Source-available until grading. Please credit <strong>Birendra Nath Nandi and Team</strong>.</p>
+      </aside>
+
+      <article class="doc-article">
+        <nav class="doc-crumbs" aria-label="Breadcrumb">
+          <a href="../index.html">Showcase</a><span aria-hidden="true">/</span>
+          <a href="./index.html">Docs</a><span aria-hidden="true">/</span>
+          <span>Build &amp; operate</span>
+        </nav>
+        <details class="doc-mobile-docs">
+          <summary>All documents</summary>
+          <div class="doc-nav-group">
+        <p class="doc-nav-label">Start here</p>
+        <ul><li><a href="./index.html">Documentation index</a></li><li><a href="./project-overview.html">Project overview</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Understand</p>
+        <ul><li><a href="./architecture.html">Architecture</a></li><li><a href="./workflows.html">Workflows</a></li><li><a href="./user-guide.html">User guide</a></li><li><a href="./demo-data.html">What is real</a></li><li><a href="./phase-history.html">Phase history</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Run &amp; deploy</p>
+        <ul><li><a href="./setup.html">Setup</a></li><li><a href="./configuration.html">Configuration</a></li><li><a href="./deployment.html">Deployment</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Build &amp; operate</p>
+        <ul><li><a href="./development.html">Development</a></li><li><a href="./database.html">Database</a></li><li><a href="./api.html">HTTP API</a></li><li><a href="./testing.html">Testing</a></li><li><a href="./security.html" aria-current="page">Security</a></li><li><a href="./dependencies.html">Dependencies</a></li><li><a href="./contributing.html">Contributing</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Licence</p>
+        <ul><li><a href="./licensing.html">Licensing</a></li><li><a href="./license.html">Licence text</a></li></ul>
+      </div>
+        </details>
+        <h1 id="security">Security</h1>
+<p>This page describes the threat model, the controls that are implemented, and the steps needed before real use. It is written to be auditable: every claim points at a file or a behaviour that the server tests exercise.</p>
+<p>Related: <a href="architecture.html#5-authentication-and-authorisation">ARCHITECTURE.md</a>, <a href="api.html">API.md</a>, <a href="configuration.html">CONFIGURATION.md</a>, <a href="testing.html">TESTING.md</a>.</p>
+<hr>
+<h2 id="1-assets"><a class="anchor" href="#1-assets" aria-label="Link to this section">#</a>1. Assets</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Asset</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Member personal data</td>
+<td>Names, e-mail, phone, roll and registration numbers are personal information.</td>
+</tr>
+<tr>
+<td>Credentials</td>
+<td>Password hashes and session tokens grant account access.</td>
+</tr>
+<tr>
+<td>Circulation state</td>
+<td>Loans, holds, fines and stock must be accurate and fair.</td>
+</tr>
+<tr>
+<td>Financial records</td>
+<td>Fines must survive catalogue changes and cannot be silently altered by unauthorised staff.</td>
+</tr>
+<tr>
+<td>Audit trail</td>
+<td>Activity entries explain who did what.</td>
+</tr>
+<tr>
+<td>Session secret</td>
+<td>Compromise allows forging any session.</td>
+</tr>
+<tr>
+<td>Database credentials</td>
+<td>Full read/write access to everything.</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="2-threat-model"><a class="anchor" href="#2-threat-model" aria-label="Link to this section">#</a>2. Threat model</h2>
+<p>Realistic threats for a college library deployment:</p>
+<ol>
+<li>A member edits browser state or forges a request to issue books, waive fines or read other members&#39; data.</li>
+<li>Two desks act at the same time and corrupt stock or double-issue the last copy.</li>
+<li>An attacker submits a cross-site form to change settings while a librarian is signed in (CSRF).</li>
+<li>Someone guesses passwords or brute-forces sign-in.</li>
+<li>A stolen or leaked session cookie is reused.</li>
+<li>A library assistant performs librarian-only actions (waive fines, change rules, delete books, roll over semesters).</li>
+<li>Malicious input causes SQL injection or script injection.</li>
+<li>A demo deployment is accidentally exposed with public credentials.</li>
+<li>Secrets are committed to the repository.</li>
+<li>A compromised dependency or an outdated package introduces a vulnerability.</li>
+</ol>
+<p>Out of scope for this project: nation-state attackers, physical server compromise, multi-tenant isolation, and real-time collaborative editing.</p>
+<hr>
+<h2 id="3-authentication"><a class="anchor" href="#3-authentication" aria-label="Link to this section">#</a>3. Authentication</h2>
+<h3 id="passwords"><a class="anchor" href="#passwords" aria-label="Link to this section">#</a>Passwords</h3>
+<ul>
+<li>Hashed with <strong>bcrypt</strong> (<code>bcryptjs</code>), cost 10 for real accounts, cost 4 only for the generated demo accounts.</li>
+<li>Plain-text passwords are never stored. The server suite asserts that every hash begins with <code>$2</code>.</li>
+<li>Password minimum is 6 characters on change; the first password is the birth date in <code>DDMMYYYY</code>.</li>
+<li>Changing a password increments <code>token_version</code>, which invalidates every other session for that account.</li>
+<li>The new password must differ from the current one.</li>
+</ul>
+<h3 id="sign-in-identifiers"><a class="anchor" href="#sign-in-identifiers" aria-label="Link to this section">#</a>Sign-in identifiers</h3>
+<ul>
+<li>E-mail (case-insensitive, trimmed) or university roll number (exact).</li>
+<li>Unknown identifiers are compared against a <strong>dummy bcrypt hash</strong>, so “no such user” and “wrong password” take similar time and return the same message.</li>
+<li>The message is deliberately generic: “Incorrect e-mail/roll number or password.”</li>
+</ul>
+<h3 id="rate-limiting"><a class="anchor" href="#rate-limiting" aria-label="Link to this section">#</a>Rate limiting</h3>
+<ul>
+<li><code>server/rate-limit.ts</code> allows <strong>8 failed attempts per <code>IP | identifier</code> in 10 minutes</strong>.</li>
+<li>A successful sign-in clears the counter.</li>
+<li>It is <strong>in memory and per server process</strong>. With multiple instances, put a shared store (Redis) behind it.</li>
+</ul>
+<h3 id="first-sign-in"><a class="anchor" href="#first-sign-in" aria-label="Link to this section">#</a>First sign-in</h3>
+<ul>
+<li>Enrolled members are created with <code>must_change = true</code>.</li>
+<li>The shell forces <code>/profile</code> until the password is changed.</li>
+<li>The temporary password is returned once at enrolment and never again in bulk imports.</li>
+</ul>
+<hr>
+<h2 id="4-sessions"><a class="anchor" href="#4-sessions" aria-label="Link to this section">#</a>4. Sessions</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cookie name</td>
+<td><code>lms_session</code></td>
+</tr>
+<tr>
+<td>Format</td>
+<td>JWT, HS256, signed with <code>AUTH_SECRET</code></td>
+</tr>
+<tr>
+<td>Payload</td>
+<td>Subject = user id, <code>tv</code> = token version</td>
+</tr>
+<tr>
+<td>Lifetime</td>
+<td>7 days</td>
+</tr>
+<tr>
+<td><code>httpOnly</code></td>
+<td>Yes — page scripts cannot read it</td>
+</tr>
+<tr>
+<td><code>SameSite</code></td>
+<td><code>Lax</code></td>
+</tr>
+<tr>
+<td><code>Secure</code></td>
+<td>Yes when the request is HTTPS (directly or via <code>x-forwarded-proto</code>)</td>
+</tr>
+<tr>
+<td><code>Path</code></td>
+<td><code>/</code></td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>Every request re-reads the credential row and compares <code>token_version</code>.</li>
+<li>A password change, a reset or an administrative invalidation signs other sessions out.</li>
+<li>Tampered, truncated, garbage and stale-version tokens are rejected (covered by the server suite).</li>
+<li><code>AUTH_SECRET</code> must be at least 16 characters; a short value stops session creation.</li>
+<li>With no <code>AUTH_SECRET</code>, a random secret is stored in <code>.data/auth-secret</code>. That is fine for one machine but <strong>must not</strong> be used for serverless or multi-instance hosting.</li>
+</ul>
+<h3 id="logout"><a class="anchor" href="#logout" aria-label="Link to this section">#</a>Logout</h3>
+<p><code>POST /api/auth/logout</code> clears the cookie with <code>maxAge: 0</code>. Because the token is stateless, a copied token remains valid until it expires or the token version changes. For immediate global revocation, increment <code>token_version</code>.</p>
+<hr>
+<h2 id="5-csrf"><a class="anchor" href="#5-csrf" aria-label="Link to this section">#</a>5. CSRF</h2>
+<p>Three layers:</p>
+<ol>
+<li><strong><code>sameOrigin(req)</code></strong> on every mutating route:<ul>
+<li>if <code>Origin</code> is present, its host must equal <code>x-forwarded-host</code> or <code>host</code>;</li>
+<li>if <code>Origin</code> is absent, <code>Sec-Fetch-Site: cross-site</code> is refused.</li>
+</ul>
+</li>
+<li><strong><code>SameSite=Lax</code></strong> cookies, so cross-site POSTs do not carry the session.</li>
+<li><strong>JSON-only bodies</strong>, which cannot be sent by a simple HTML form.</li>
+</ol>
+<p>The server suite exercises cross-origin refusal through the route behaviour. If you add a mutating route, call <code>sameOrigin</code> first.</p>
+<hr>
+<h2 id="6-authorization"><a class="anchor" href="#6-authorization" aria-label="Link to this section">#</a>6. Authorization</h2>
+<p>Two independent dimensions:</p>
+<ul>
+<li><code>role</code>: <code>admin</code> (staff portal) or <code>member</code>.</li>
+<li><code>staffRole</code>: <code>librarian</code>, <code>assistant</code> or null.</li>
+</ul>
+<p>Checks exist at three levels:</p>
+<ol>
+<li><strong>UI</strong> — <code>canAccess()</code> hides routes; the shell redirects the wrong role.</li>
+<li><strong>Action registry</strong> — <code>librarianOnly</code> refuses assistants for sensitive actions; <code>isStaff</code> guards notices, requests, reading room, fines.</li>
+<li><strong>Domain engine</strong> — <code>requireAdmin()</code> and <code>mayActFor()</code> are the final authority. Members can only act on their own loans, reservations and notifications.</li>
+</ol>
+<p>Because Zod strips unknown fields, a member cannot set <code>role</code>, <code>status</code> or <code>memberCode</code> through <code>updateMember</code>. The server suite attempts this and confirms it is ignored.</p>
+<h3 id="assistant-librarian-restrictions"><a class="anchor" href="#assistant-librarian-restrictions" aria-label="Link to this section">#</a>Assistant librarian restrictions</h3>
+<p>The assistant can:</p>
+<ul>
+<li>issue and return books,</li>
+<li>collect fines,</li>
+<li>work the reading room,</li>
+<li>manage books and members,</li>
+<li>answer requests and post notices.</li>
+</ul>
+<p>The assistant cannot:</p>
+<ul>
+<li>waive or adjust fines,</li>
+<li>change library rules or settings,</li>
+<li>run semester rollover,</li>
+<li>delete books,</li>
+<li>run the demo top-up (librarian only).</li>
+</ul>
+<p>In demo mode only, any staff account can reset the demo data from Profile; this is a development convenience and should not exist in production (<code>DEMO_MODE=false</code>).</p>
+<hr>
+<h2 id="7-data-scoping"><a class="anchor" href="#7-data-scoping" aria-label="Link to this section">#</a>7. Data scoping</h2>
+<p>Members never receive other members&#39; personal data. <code>server/scope.ts</code>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Member receives</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Users</td>
+<td>Self, plus other members reduced to an anonymous id with empty e-mail, phone, roll and registration</td>
+</tr>
+<tr>
+<td>Loans</td>
+<td>Own loans; other open loans with <code>anon-*</code> user ids</td>
+</tr>
+<tr>
+<td>Reservations</td>
+<td>Own plus waiting/ready holds, anonymised</td>
+</tr>
+<tr>
+<td>Fines</td>
+<td>Own only</td>
+</tr>
+<tr>
+<td>Notifications</td>
+<td>Own only</td>
+</tr>
+<tr>
+<td>Wishlist</td>
+<td>Own only</td>
+</tr>
+<tr>
+<td>Activity</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Books, reviews, settings</td>
+<td>All (needed for the catalog and limits)</td>
+</tr>
+<tr>
+<td>Copies</td>
+<td>Not included; fetched per title by staff only</td>
+</tr>
+</tbody></table></div>
+<p>Anonymous ids are deterministic per viewer and target (<code>anon-&lt;hash&gt;</code>), so a row keeps the same pseudonym across updates without revealing identity. This lets members see “copies free” and queue positions accurately.</p>
+<p>Patches are computed from the actor&#39;s scoped view, so a mutation reply cannot leak another member&#39;s private row indirectly.</p>
+<hr>
+<h2 id="8-input-validation-and-injection"><a class="anchor" href="#8-input-validation-and-injection" aria-label="Link to this section">#</a>8. Input validation and injection</h2>
+<ul>
+<li>Every action has a <strong>Zod tuple schema</strong>. Arguments are validated before any rule runs; unknown fields are stripped.</li>
+<li>String lengths are bounded (names, notes, replies, comments).</li>
+<li>IDs are length-bounded; numeric amounts are range-checked.</li>
+<li>SQL uses <strong>parameterised queries</strong> throughout (<code>$1</code>, <code>$2</code>, …). No user input is concatenated into SQL.</li>
+<li>React escapes rendered text, so stored content cannot inject script.</li>
+<li>CSV import validates each row with the same schemas as the forms and caps files at 600 rows.</li>
+<li>ISBN lookup validates the checksum before calling external services.</li>
+</ul>
+<p>Not implemented: a rich-text editor (so no HTML sanitisation is needed) and file uploads (so no upload scanning is needed).</p>
+<hr>
+<h2 id="9-secrets-and-configuration"><a class="anchor" href="#9-secrets-and-configuration" aria-label="Link to this section">#</a>9. Secrets and configuration</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Secret</th>
+<th>Handling</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>AUTH_SECRET</code></td>
+<td>Environment variable in production; generated file for local use. Never commit it.</td>
+</tr>
+<tr>
+<td><code>DATABASE_URL</code></td>
+<td>Environment variable; contains the database password. Never commit it.</td>
+</tr>
+<tr>
+<td><code>ADMIN_PASSWORD</code></td>
+<td>Environment variable used once to create the first librarian. Change it after first sign-in.</td>
+</tr>
+<tr>
+<td>Demo passwords</td>
+<td>Public by design; demo mode must be off in production.</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><code>.env</code>, <code>.env.local</code>, <code>.data</code> and <code>.next</code> are git-ignored.</li>
+<li>Do not put secrets in <code>NEXT_PUBLIC_*</code> variables; they are shipped to the browser.</li>
+<li>Rotate <code>AUTH_SECRET</code> to invalidate all sessions (everyone signs in again).</li>
+<li>Store production secrets in the hosting provider&#39;s secret manager.</li>
+</ul>
+<hr>
+<h2 id="10-transport-and-browser"><a class="anchor" href="#10-transport-and-browser" aria-label="Link to this section">#</a>10. Transport and browser</h2>
+<ul>
+<li>Serve production over <strong>HTTPS</strong>. The session cookie is <code>Secure</code> when the request is HTTPS.</li>
+<li>Camera access (card scanning) requires HTTPS or <code>localhost</code>.</li>
+<li><code>Cache-Control: no-store</code> on API responses prevents shared caches from holding member data.</li>
+<li>The app does not use third-party analytics or trackers.</li>
+<li>Remote images are allowed from any HTTPS host (<code>next.config.mjs</code>) for book covers. If that is too broad, restrict <code>images.remotePatterns</code> to the cover hosts you use.</li>
+</ul>
+<h3 id="security-headers"><a class="anchor" href="#security-headers" aria-label="Link to this section">#</a>Security headers</h3>
+<p>The project does not ship a custom header policy. Add them at the platform or in <code>next.config.mjs</code>:</p>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-js"><span class="hljs-keyword">async</span> <span class="hljs-title function_">headers</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">return</span> [{
+    <span class="hljs-attr">source</span>: <span class="hljs-string">&quot;/(.*)&quot;</span>,
+    <span class="hljs-attr">headers</span>: [
+      { <span class="hljs-attr">key</span>: <span class="hljs-string">&quot;X-Content-Type-Options&quot;</span>, <span class="hljs-attr">value</span>: <span class="hljs-string">&quot;nosniff&quot;</span> },
+      { <span class="hljs-attr">key</span>: <span class="hljs-string">&quot;Referrer-Policy&quot;</span>, <span class="hljs-attr">value</span>: <span class="hljs-string">&quot;strict-origin-when-cross-origin&quot;</span> },
+      { <span class="hljs-attr">key</span>: <span class="hljs-string">&quot;X-Frame-Options&quot;</span>, <span class="hljs-attr">value</span>: <span class="hljs-string">&quot;DENY&quot;</span> },
+      { <span class="hljs-attr">key</span>: <span class="hljs-string">&quot;Permissions-Policy&quot;</span>, <span class="hljs-attr">value</span>: <span class="hljs-string">&quot;camera=(self), microphone=(), geolocation=()&quot;</span> },
+      { <span class="hljs-attr">key</span>: <span class="hljs-string">&quot;Strict-Transport-Security&quot;</span>, <span class="hljs-attr">value</span>: <span class="hljs-string">&quot;max-age=31536000; includeSubDomains&quot;</span> },
+    ],
+  }];
+}</code></pre></div>
+<p>Add a Content-Security-Policy once you have inventoried the inline scripts and image hosts; start in report-only mode.</p>
+<hr>
+<h2 id="11-demo-mode-risk"><a class="anchor" href="#11-demo-mode-risk" aria-label="Link to this section">#</a>11. Demo mode risk</h2>
+<p>Demo mode is convenient and dangerous if exposed:</p>
+<ul>
+<li>The librarian password is public (<code>admin123</code>).</li>
+<li>One-click sign-in buttons are visible.</li>
+<li>Demo reset can wipe data.</li>
+<li>Demo accounts use a cheap bcrypt cost.</li>
+</ul>
+<p>Before any real use:</p>
+<ol>
+<li>Set <code>DEMO_MODE=false</code>.</li>
+<li>Set a strong <code>ADMIN_PASSWORD</code> and <code>AUTH_SECRET</code>.</li>
+<li>Use a fresh production database (do not carry demo rows into real use).</li>
+<li>Change both staff passwords.</li>
+<li>Confirm the one-click buttons and demo reset are gone.</li>
+</ol>
+<hr>
+<h2 id="12-logging-and-privacy"><a class="anchor" href="#12-logging-and-privacy" aria-label="Link to this section">#</a>12. Logging and privacy</h2>
+<ul>
+<li>Server errors log the action name (<code>[action:&lt;name&gt;]</code>) and a message, not the request body or password.</li>
+<li>Do not log passwords, tokens, full cookies or database URLs.</li>
+<li>The activity log stores the staff actor and a human-readable message; it is visible to staff only.</li>
+<li>The outbox stores the exact e-mail that would be sent, including the unsubscribe token. Treat it as personal data.</li>
+<li>Backups contain credentials and personal data; encrypt and restrict them.</li>
+</ul>
+<hr>
+<h2 id="13-dependencies-and-supply-chain"><a class="anchor" href="#13-dependencies-and-supply-chain" aria-label="Link to this section">#</a>13. Dependencies and supply chain</h2>
+<ul>
+<li>Dependencies are pinned with a lock file. Install with <code>npm ci</code> in CI and production.</li>
+<li>Avoid adding packages with native build steps unless necessary.</li>
+<li>Review new packages for maintenance, licence and known vulnerabilities.</li>
+<li>Run <code>npm audit</code> periodically and update within the pinned major versions.</li>
+<li>Do not run <code>npm update</code> blindly; see <a href="dependencies.html">DEPENDENCIES.md</a>.</li>
+</ul>
+<hr>
+<h2 id="14-known-limitations"><a class="anchor" href="#14-known-limitations" aria-label="Link to this section">#</a>14. Known limitations</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Limitation</th>
+<th>Impact</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>In-memory rate limiter</td>
+<td>Per process; resets on restart</td>
+<td>Shared store for multi-instance</td>
+</tr>
+<tr>
+<td>Stateless JWT</td>
+<td>A copied token works until expiry</td>
+<td>Short lifetime or token-version revocation; HTTPS</td>
+</tr>
+<tr>
+<td>No 2FA</td>
+<td>Password compromise is enough</td>
+<td>Strong passwords; restrict staff accounts</td>
+</tr>
+<tr>
+<td>No CSP by default</td>
+<td>Weaker XSS defence in depth</td>
+<td>Add the headers above</td>
+</tr>
+<tr>
+<td>PGlite single process</td>
+<td>Not safe for serverless/multi-instance</td>
+<td>Use hosted Postgres</td>
+</tr>
+<tr>
+<td>Lazy housekeeping</td>
+<td>Expiry timing depends on usage</td>
+<td>Top-up at start; acceptable for a college desk</td>
+</tr>
+<tr>
+<td>No background job queue</td>
+<td>E-mails queued, not retried</td>
+<td>Integrate a provider with retries</td>
+</tr>
+<tr>
+<td>No per-field audit of member edits</td>
+<td>Activity logs the action, not a diff</td>
+<td>Add field-level audit if required</td>
+</tr>
+<tr>
+<td>Demo reset is powerful</td>
+<td>Wipes the library</td>
+<td>Demo mode only; absent when <code>DEMO_MODE=false</code></td>
+</tr>
+<tr>
+<td>Camera needs permission</td>
+<td>Desk fallback required</td>
+<td>Manual member ID is recorded</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="15-hardening-checklist"><a class="anchor" href="#15-hardening-checklist" aria-label="Link to this section">#</a>15. Hardening checklist</h2>
+<p>Before production:</p>
+<ul>
+<li><input disabled="" type="checkbox"> <code>DEMO_MODE=false</code>.</li>
+<li><input disabled="" type="checkbox"> <code>AUTH_SECRET</code> is long, random and set in the host.</li>
+<li><input disabled="" type="checkbox"> <code>DATABASE_URL</code> uses TLS and a least-privilege database user.</li>
+<li><input disabled="" type="checkbox"> <code>ADMIN_PASSWORD</code> is strong; both staff passwords changed after first sign-in.</li>
+<li><input disabled="" type="checkbox"> HTTPS enforced; HSTS enabled.</li>
+<li><input disabled="" type="checkbox"> Security headers added (see above).</li>
+<li><input disabled="" type="checkbox"> Backups enabled, encrypted and restore-tested.</li>
+<li><input disabled="" type="checkbox"> Database and hosting firewalls restrict access.</li>
+<li><input disabled="" type="checkbox"> E-mail provider configured with SPF/DKIM/DMARC.</li>
+<li><input disabled="" type="checkbox"> Rate limiting moved to a shared store if running multiple instances.</li>
+<li><input disabled="" type="checkbox"> Logs reviewed for secrets and personal data.</li>
+<li><input disabled="" type="checkbox"> <code>npm audit</code> reviewed; dependencies updated within pinned majors.</li>
+<li><input disabled="" type="checkbox"> Demo accounts and demo data absent from the production database.</li>
+<li><input disabled="" type="checkbox"> Staff accounts limited to people who need them.</li>
+<li><input disabled="" type="checkbox"> Unsubscribe links use the correct <code>APP_URL</code>.</li>
+</ul>
+<hr>
+<h2 id="16-reporting-a-vulnerability"><a class="anchor" href="#16-reporting-a-vulnerability" aria-label="Link to this section">#</a>16. Reporting a vulnerability</h2>
+<p>This is a student project, not a commercial product. If you find a security issue while evaluating it:</p>
+<ol>
+<li>Do not open a public issue with exploit details.</li>
+<li>Contact the project author or the college library directly.</li>
+<li>Include the affected route or file, steps to reproduce, and the impact.</li>
+<li>Allow reasonable time for a fix before disclosure.</li>
+</ol>
+
+        <nav class="doc-pager" aria-label="Previous and next document">
+          <a class="doc-pager-link prev" href="./testing.html"><span>Previous</span><strong>← Testing</strong></a>
+          <a class="doc-pager-link next" href="./dependencies.html"><span>Next</span><strong>Dependencies →</strong></a>
+        </nav>
+        <p class="doc-source">
+          Found a mistake? The authoritative source is
+          <a href="https://github.com/Birendra-Nath-Nandi/library-management-system/blob/main/docs/SECURITY.md" target="_blank" rel="noreferrer">docs/SECURITY.md</a>.
+        </p>
+      </article>
+
+      <aside class="doc-toc" aria-label="On this page">
+        <p class="doc-nav-label">On this page</p>
+        <ul><li><a href="#1-assets">1. Assets</a></li><li><a href="#2-threat-model">2. Threat model</a></li><li><a href="#3-authentication">3. Authentication</a></li><li><a href="#4-sessions">4. Sessions</a></li><li><a href="#5-csrf">5. CSRF</a></li><li><a href="#6-authorization">6. Authorization</a></li><li><a href="#7-data-scoping">7. Data scoping</a></li><li><a href="#8-input-validation-and-injection">8. Input validation and injection</a></li><li><a href="#9-secrets-and-configuration">9. Secrets and configuration</a></li><li><a href="#10-transport-and-browser">10. Transport and browser</a></li><li><a href="#11-demo-mode-risk">11. Demo mode risk</a></li><li><a href="#12-logging-and-privacy">12. Logging and privacy</a></li><li><a href="#13-dependencies-and-supply-chain">13. Dependencies and supply chain</a></li><li><a href="#14-known-limitations">14. Known limitations</a></li><li><a href="#15-hardening-checklist">15. Hardening checklist</a></li><li><a href="#16-reporting-a-vulnerability">16. Reporting a vulnerability</a></li></ul>
+      </aside>
+    </main>
+
+    <footer class="doc-footer">
+      <div class="wrap">
+        <p>© 2026 Birendra Nath Nandi and Team. Source available for study — credit the authors and ask before reuse.</p>
+        <p><a href="../index.html">Showcase</a> · <a href="./index.html">Documentation</a> · <a href="https://github.com/Birendra-Nath-Nandi/library-management-system" target="_blank" rel="noreferrer">GitHub</a></p>
+      </div>
+    </footer>
+
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-github" viewBox="0 0 24 24">
+        <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+        <path d="M9 18c-4.51 2-5-2-7-2" />
+      </symbol>
+    </svg>
+    <script src="../doc.js" defer></script>
+  </body>
+</html>

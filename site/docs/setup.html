@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Setup guide — MIT Central Library docs</title>
+    <meta name="description" content="Prerequisites, install, first run, database options, imports, scanning and troubleshooting." />
+    <meta name="theme-color" content="#f5f6f9" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../assets/fonts/public-sans-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../assets/fonts/spectral-500.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../assets/vendor/hljs.css" />
+    <link rel="stylesheet" href="../doc.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body class="doc-page">
+    <a class="skip" href="#doc-main">Skip to content</a>
+    <header class="nav scrolled doc-nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="../index.html">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <rect width="40" height="40" rx="10" fill="#7a1f36" />
+            <rect x="9" y="11" width="6" height="19" rx="1" fill="#f7f1e6" />
+            <rect x="17" y="7" width="6" height="23" rx="1" fill="#c9963f" />
+            <rect x="25.2" y="12" width="6" height="18" rx="1" transform="rotate(8 28 30)" fill="#f7f1e6" />
+            <rect x="7" y="31.5" width="26" height="2" rx="1" fill="#f7f1e6" opacity=".7" />
+          </svg>
+          <span class="brand-text">
+            <strong>MIT Library</strong>
+            <small>Documentation</small>
+          </span>
+        </a>
+        <nav class="nav-links doc-nav-links" aria-label="Documentation">
+          <a href="./index.html">All docs</a>
+          <a href="../index.html#architecture">Architecture</a>
+          <a href="../index.html#workflows">Workflows</a>
+          <a href="../index.html#docs">Docs hub</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="btn btn-outline btn-sm nav-github" href="https://github.com/Birendra-Nath-Nandi/library-management-system" target="_blank" rel="noreferrer" aria-label="GitHub repository">
+            <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
+            <span>GitHub</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="doc-shell wrap" id="doc-main">
+      <aside class="doc-side" aria-label="All documents">
+        <a class="doc-back" href="../index.html">← Back to the showcase</a>
+        <div class="doc-nav-group">
+        <p class="doc-nav-label">Start here</p>
+        <ul><li><a href="./index.html">Documentation index</a></li><li><a href="./project-overview.html">Project overview</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Understand</p>
+        <ul><li><a href="./architecture.html">Architecture</a></li><li><a href="./workflows.html">Workflows</a></li><li><a href="./user-guide.html">User guide</a></li><li><a href="./demo-data.html">What is real</a></li><li><a href="./phase-history.html">Phase history</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Run &amp; deploy</p>
+        <ul><li><a href="./setup.html" aria-current="page">Setup</a></li><li><a href="./configuration.html">Configuration</a></li><li><a href="./deployment.html">Deployment</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Build &amp; operate</p>
+        <ul><li><a href="./development.html">Development</a></li><li><a href="./database.html">Database</a></li><li><a href="./api.html">HTTP API</a></li><li><a href="./testing.html">Testing</a></li><li><a href="./security.html">Security</a></li><li><a href="./dependencies.html">Dependencies</a></li><li><a href="./contributing.html">Contributing</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Licence</p>
+        <ul><li><a href="./licensing.html">Licensing</a></li><li><a href="./license.html">Licence text</a></li></ul>
+      </div>
+        <p class="doc-licence">Source-available until grading. Please credit <strong>Birendra Nath Nandi and Team</strong>.</p>
+      </aside>
+
+      <article class="doc-article">
+        <nav class="doc-crumbs" aria-label="Breadcrumb">
+          <a href="../index.html">Showcase</a><span aria-hidden="true">/</span>
+          <a href="./index.html">Docs</a><span aria-hidden="true">/</span>
+          <span>Run &amp; deploy</span>
+        </nav>
+        <details class="doc-mobile-docs">
+          <summary>All documents</summary>
+          <div class="doc-nav-group">
+        <p class="doc-nav-label">Start here</p>
+        <ul><li><a href="./index.html">Documentation index</a></li><li><a href="./project-overview.html">Project overview</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Understand</p>
+        <ul><li><a href="./architecture.html">Architecture</a></li><li><a href="./workflows.html">Workflows</a></li><li><a href="./user-guide.html">User guide</a></li><li><a href="./demo-data.html">What is real</a></li><li><a href="./phase-history.html">Phase history</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Run &amp; deploy</p>
+        <ul><li><a href="./setup.html" aria-current="page">Setup</a></li><li><a href="./configuration.html">Configuration</a></li><li><a href="./deployment.html">Deployment</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Build &amp; operate</p>
+        <ul><li><a href="./development.html">Development</a></li><li><a href="./database.html">Database</a></li><li><a href="./api.html">HTTP API</a></li><li><a href="./testing.html">Testing</a></li><li><a href="./security.html">Security</a></li><li><a href="./dependencies.html">Dependencies</a></li><li><a href="./contributing.html">Contributing</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Licence</p>
+        <ul><li><a href="./licensing.html">Licensing</a></li><li><a href="./license.html">Licence text</a></li></ul>
+      </div>
+        </details>
+        <h1 id="setup-guide">Setup guide</h1>
+<p>This guide takes a clean machine to a running copy of the MIT Central Library system. It covers local development, the embedded database, optional hosted Postgres, first-run behaviour, demo accounts and common problems.</p>
+<p>For production deployment, continue with <a href="deployment.html">DEPLOYMENT.md</a>. For every environment variable, see <a href="configuration.html">CONFIGURATION.md</a>.</p>
+<hr>
+<h2 id="1-what-you-need"><a class="anchor" href="#1-what-you-need" aria-label="Link to this section">#</a>1. What you need</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Node.js 20 LTS</strong></td>
+<td>Minimum 18.17. Node 20 is recommended and matches <code>@types/node</code> 20. <code>node --version</code> should print <code>v20.x</code> or newer.</td>
+</tr>
+<tr>
+<td><strong>npm 9+</strong></td>
+<td>Ships with Node. <code>npm --version</code>.</td>
+</tr>
+<tr>
+<td><strong>Internet access</strong></td>
+<td>Needed for <code>npm install</code> and the first build, which downloads the Spectral and Public Sans fonts through <code>next/font/google</code>.</td>
+</tr>
+<tr>
+<td><strong>Free disk space</strong></td>
+<td><code>node_modules</code> plus the generated PGlite database; roughly 1 GB is comfortable.</td>
+</tr>
+<tr>
+<td><strong>A browser</strong></td>
+<td>Chrome, Edge, Firefox or Safari. Camera card scanning needs HTTPS or <code>localhost</code>.</td>
+</tr>
+<tr>
+<td><strong>Git (optional)</strong></td>
+<td>The folder can be zipped, but version control is strongly recommended.</td>
+</tr>
+</tbody></table></div>
+<p>No PostgreSQL installation, Docker container or external service is required for local development.</p>
+<hr>
+<h2 id="2-quick-start"><a class="anchor" href="#2-quick-start" aria-label="Link to this section">#</a>2. Quick start</h2>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-bash"><span class="hljs-comment"># from the project root (the folder containing package.json)</span>
+npm install
+npm run dev</code></pre></div>
+<p>Open <a href="http://localhost:3000" target="_blank" rel="noreferrer">http://localhost:3000</a>. Sign in with a demo account (section 6) or use the one-click demo buttons.</p>
+<p>The first start takes a little longer because it creates the database and generates the demo library.</p>
+<hr>
+<h2 id="3-install-dependencies"><a class="anchor" href="#3-install-dependencies" aria-label="Link to this section">#</a>3. Install dependencies</h2>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-bash">npm install</code></pre></div>
+<p>Use the supplied <code>package.json</code> and <code>package-lock.json</code> as they are.</p>
+<blockquote>
+<p><strong>Do not install packages by name without versions.</strong> The project pins a compatible set: Next 14, React 18, Tailwind 3, Radix, Zod 3.25 and TypeScript 5.6. Installing newer majors (for example Zod 4 or the newest ShadCN CLI) breaks the build.</p>
+</blockquote>
+<p>You do <strong>not</strong> need to run <code>create-next-app</code>, <code>npx shadcn init</code> or <code>npx shadcn add</code> for the included screens. The ShadCN-style components are already in <code>components/ui</code>, with <code>components.json</code> describing the style.</p>
+<p>If you add a ShadCN component later, pin the CLI to a version that matches this stack:</p>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-bash">npx shadcn@2.1.8 add &lt;component&gt;</code></pre></div>
+<p>The newest CLI defaults to a different component style and can overwrite existing files.</p>
+<hr>
+<h2 id="4-first-run-what-happens-automatically"><a class="anchor" href="#4-first-run-what-happens-automatically" aria-label="Link to this section">#</a>4. First run: what happens automatically</h2>
+<p>When the Next.js server starts, <code>instrumentation.ts</code> opens the database before serving requests:</p>
+<ol>
+<li><p><strong>Open the database.</strong> If <code>DATABASE_URL</code> is set, connect to that Postgres. Otherwise open PGlite at <code>.data/pglite</code> (creating the folder).</p>
+</li>
+<li><p><strong>Apply migrations.</strong> <code>server/db/ddl.ts</code> contains ordered migrations recorded in <code>schema_migrations</code>. They run once, inside a transaction, guarded by an advisory lock so two server instances cannot both migrate.</p>
+</li>
+<li><p><strong>Bootstrap an empty database.</strong></p>
+<ul>
+<li>In demo mode (default): generate the demo library, insert all rows and hash the demo passwords.</li>
+<li>In production (<code>DEMO_MODE=false</code>): create one librarian from <code>ADMIN_EMAIL</code>, <code>ADMIN_PASSWORD</code> and <code>ADMIN_NAME</code>.</li>
+</ul>
+</li>
+<li><p><strong>Top up the demo.</strong> In demo mode, replay the days since the last recorded activity so the library is current. Gaps longer than 125 days are refused with advice to run <code>npm run db:reset</code>.</p>
+</li>
+<li><p><strong>Serve.</strong> The server logs the database type and mode, for example:</p>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-text">[database] ready (PGlite, demo mode)
+[demo] Added 3 open days: 42 books issued, 51 returned.</code></pre></div>
+</li>
+</ol>
+<p>If a required environment value is missing (for example production with no <code>ADMIN_PASSWORD</code>), the server exits with a clear message instead of failing later.</p>
+<h3 id="where-the-local-data-lives"><a class="anchor" href="#where-the-local-data-lives" aria-label="Link to this section">#</a>Where the local data lives</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>.data/pglite/</code></td>
+<td>The embedded Postgres database</td>
+</tr>
+<tr>
+<td><code>.data/auth-secret</code></td>
+<td>Auto-generated JWT secret when <code>AUTH_SECRET</code> is unset</td>
+</tr>
+</tbody></table></div>
+<p>Both are ignored by Git. Deleting them resets local state.</p>
+<hr>
+<h2 id="5-database-options"><a class="anchor" href="#5-database-options" aria-label="Link to this section">#</a>5. Database options</h2>
+<h3 id="option-a-embedded-pglite-default-recommended-for-development-and-demos"><a class="anchor" href="#option-a-embedded-pglite-default-recommended-for-development-and-demos" aria-label="Link to this section">#</a>Option A — Embedded PGlite (default, recommended for development and demos)</h3>
+<p>Do nothing. <code>@electric-sql/pglite</code> runs a real PostgreSQL inside Node and stores its files in <code>.data/pglite</code>.</p>
+<ul>
+<li>No installation.</li>
+<li>Behaves like Postgres, including transactions, constraints and <code>jsonb</code>.</li>
+<li>Single process only: do not run two dev servers or a serverless deployment against the same folder.</li>
+<li>Back up by stopping the server and copying <code>.data/pglite</code>.</li>
+</ul>
+<p>To keep the database in memory (used by tests):</p>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-bash">PGLITE_DIR=memory npm run dev      <span class="hljs-comment"># macOS/Linux</span>
+<span class="hljs-variable">$env</span>:PGLITE_DIR=<span class="hljs-string">&quot;memory&quot;</span>; npm run dev   <span class="hljs-comment"># PowerShell</span></code></pre></div>
+<h3 id="option-b-hosted-or-local-postgresql-recommended-for-production"><a class="anchor" href="#option-b-hosted-or-local-postgresql-recommended-for-production" aria-label="Link to this section">#</a>Option B — Hosted or local PostgreSQL (recommended for production)</h3>
+<p>Create a database and put its connection string in <code>.env.local</code>:</p>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-dotenv">DATABASE_URL=postgresql://user:password@host:5432/database?sslmode=require</code></pre></div>
+<p>Tested with Neon, Supabase, Railway, Render and standard PostgreSQL. The app creates its schema automatically on first start.</p>
+<p>Optional pool size:</p>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-dotenv">DATABASE_POOL_MAX=5</code></pre></div>
+<p>To move demo data into a hosted database, leave <code>DEMO_MODE=true</code> for the first start; the schema and demo library are created there. Switch to <code>DEMO_MODE=false</code> only when you want a clean production database. See <a href="deployment.html">DEPLOYMENT.md</a>.</p>
+<hr>
+<h2 id="6-demo-accounts"><a class="anchor" href="#6-demo-accounts" aria-label="Link to this section">#</a>6. Demo accounts</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Sign in with</th>
+<th>Password</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Librarian — Ms. Archana Dey</td>
+<td><code>librarian@mitbishnupur.ac.in</code></td>
+<td><code>admin123</code></td>
+</tr>
+<tr>
+<td>Assistant librarian — Ms. Puja Barik</td>
+<td><code>pbarik@mitbishnupur.ac.in</code></td>
+<td><code>admin123</code></td>
+</tr>
+<tr>
+<td>Student — 4th year CSE</td>
+<td>shown on the login page; at the time of writing <code>15800123014</code></td>
+<td>birth date as <code>DDMMYYYY</code>; at the time of writing <code>14052003</code></td>
+</tr>
+<tr>
+<td>Faculty</td>
+<td>use the one-click <strong>Faculty</strong> button</td>
+<td>chosen automatically</td>
+</tr>
+</tbody></table></div>
+<p>Notes:</p>
+<ul>
+<li>The demo student roll number is computed from the current academic year (<code>lib/constants.ts</code>), so always trust the value printed on the login page.</li>
+<li>Students sign in with their roll number; everyone else signs in with e-mail.</li>
+<li>A student&#39;s first password is their birth date as <code>DDMMYYYY</code> (for example 14 May 2003 → <code>14052003</code>) and must be changed at first sign-in.</li>
+<li>The one-click <strong>Librarian / Student / Faculty</strong> buttons only appear when demo mode is on.</li>
+<li>Passwords are stored as bcrypt hashes. Demo accounts use a deliberately cheap bcrypt cost so start-up stays fast; production accounts use the normal cost.</li>
+</ul>
+<hr>
+<h2 id="7-environment-configuration"><a class="anchor" href="#7-environment-configuration" aria-label="Link to this section">#</a>7. Environment configuration</h2>
+<p>Copy the example file:</p>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-bash"><span class="hljs-built_in">cp</span> .env.example .env.local        <span class="hljs-comment"># macOS/Linux</span>
+Copy-Item .env.example .env.local <span class="hljs-comment"># PowerShell</span></code></pre></div>
+<p>Every value is optional locally. The most important ones:</p>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-dotenv"># Database: leave empty for PGlite, or paste a Postgres URL.
+DATABASE_URL=
+
+# Sessions: generate with `openssl rand -base64 32`.
+AUTH_SECRET=
+
+# true = demo data and one-click logins; false = production.
+DEMO_MODE=true
+
+# Only used when DEMO_MODE=false and the database is empty.
+ADMIN_EMAIL=
+ADMIN_PASSWORD=
+ADMIN_NAME=Head Librarian</code></pre></div>
+<p>Full reference, including <code>APP_URL</code>, <code>DATABASE_POOL_MAX</code>, <code>PGLITE_DIR</code> and the test-only <code>DEMO_SEED_DAYS_AGO</code>: <a href="configuration.html">CONFIGURATION.md</a>.</p>
+<p>Generate a strong secret:</p>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-bash">openssl rand -<span class="hljs-built_in">base64</span> 32</code></pre></div>
+<p>On PowerShell without OpenSSL:</p>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-powershell">[<span class="hljs-type">Convert</span>]::ToBase64String([<span class="hljs-type">Security.Cryptography.RandomNumberGenerator</span>]::GetBytes(<span class="hljs-number">32</span>))</code></pre></div>
+<hr>
+<h2 id="8-everyday-development-commands"><a class="anchor" href="#8-everyday-development-commands" aria-label="Link to this section">#</a>8. Everyday development commands</h2>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-bash">npm run dev          <span class="hljs-comment"># start with hot reload</span>
+npm run typecheck    <span class="hljs-comment"># TypeScript check, no output when clean</span>
+npm run lint         <span class="hljs-comment"># ESLint</span>
+npm run verify       <span class="hljs-comment"># domain rules in memory</span>
+npm run build        <span class="hljs-comment"># production build</span>
+npm run start        <span class="hljs-comment"># run the production build</span>
+npm run preview      <span class="hljs-comment"># build and start in one step</span></code></pre></div>
+<p>Recommended inner loop:</p>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-bash">npm run typecheck &amp;&amp; npm run verify
+npm run dev</code></pre></div>
+<p>Before handing in or deploying:</p>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-bash">npm run typecheck
+npm run lint
+npm run verify
+npm run verify:server
+npx tsx scripts/verify-analytics.ts
+npx tsx scripts/verify-topup.ts
+npm run build</code></pre></div>
+<p>See <a href="testing.html">TESTING.md</a> for what each suite covers.</p>
+<hr>
+<h2 id="9-resetting-and-rebuilding-data"><a class="anchor" href="#9-resetting-and-rebuilding-data" aria-label="Link to this section">#</a>9. Resetting and rebuilding data</h2>
+<h3 id="reset-the-local-demo-database"><a class="anchor" href="#reset-the-local-demo-database" aria-label="Link to this section">#</a>Reset the local demo database</h3>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-bash">npm run db:reset
+npm run dev</code></pre></div>
+<p><code>db:reset</code> deletes <code>.data/pglite</code>. The next start recreates the schema and seeds a fresh demo library.</p>
+<p>To reset from inside the running app, sign in as the librarian and use <strong>Profile → Reset demo data</strong> (demo mode only).</p>
+<h3 id="bring-the-demo-up-to-today"><a class="anchor" href="#bring-the-demo-up-to-today" aria-label="Link to this section">#</a>Bring the demo up to today</h3>
+<p>In demo mode the server does this on every start. You can also use <strong>Rules &amp; Settings → Demo data → Bring demo up to today</strong>. The replay is limited to about four months; beyond that, reset.</p>
+<h3 id="rebuild-the-syllabus-catalogue"><a class="anchor" href="#rebuild-the-syllabus-catalogue" aria-label="Link to this section">#</a>Rebuild the syllabus catalogue</h3>
+<p>The catalogue source is the set of workbooks in <code>data/sheets/</code>. To add a branch or update papers:</p>
+<ol>
+<li><p>Drop the <code>.xlsx</code> file into <code>data/sheets/</code>. Each workbook needs an <strong>All Learning Resources</strong> sheet (or the first sheet is used) with the expected columns.</p>
+</li>
+<li><p>Run:</p>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-bash">npm run syllabus</code></pre></div>
+</li>
+<li><p>This rewrites <code>data/syllabus.json</code> with courses and borrowable books.</p>
+</li>
+<li><p>Reset the database so the demo reflects the new catalogue:</p>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-bash">npm run db:reset</code></pre></div>
+</li>
+<li><p>Run <code>npm run verify</code> to confirm the catalogue and course links are valid.</p>
+</li>
+</ol>
+<p>Web links, NPTEL entries, e-books, vendor manuals and other non-physical resources are skipped automatically. Books used by several papers are merged by title and first author.</p>
+<hr>
+<h2 id="10-importing-students-and-books-from-a-spreadsheet"><a class="anchor" href="#10-importing-students-and-books-from-a-spreadsheet" aria-label="Link to this section">#</a>10. Importing students and books from a spreadsheet</h2>
+<p>Use <strong>Members → Import CSV</strong> or <strong>Books → Import CSV</strong> as a librarian:</p>
+<ol>
+<li>Download the template.</li>
+<li>Fill it in and save as <strong>CSV (Comma delimited)</strong>.</li>
+<li>Upload, review the preview, and import.</li>
+<li>Rows with problems are listed and skipped; valid rows are imported.</li>
+</ol>
+<p>Limits and formats:</p>
+<ul>
+<li>Up to <strong>600 rows per file</strong>. The UI sends them in batches (40 students or 100 books per request).</li>
+<li><strong>Students</strong> require <code>roll_number</code>, <code>registration_number</code>, <code>name</code> and <code>date_of_birth</code> (<code>14/05/2003</code> or <code>2003-05-14</code>). Branch, admission year, lateral-entry status and current semester are derived from the roll and registration numbers.</li>
+<li><strong>Books</strong> require only <code>title</code>. <code>courses</code> accepts paper codes separated by <code>;</code>, <code>,</code>, <code>|</code> or <code>/</code>. Missing copy counts and shelf locations get sensible defaults.</li>
+<li>A sample of 120 demo students is in <code>data/sample-students.csv</code>.</li>
+</ul>
+<p>See <a href="workflows.html#2-enrolling-a-member">WORKFLOWS.md</a> for the full process, and <code>lib/import.ts</code> for column aliases.</p>
+<hr>
+<h2 id="11-camera-and-card-scanning"><a class="anchor" href="#11-camera-and-card-scanning" aria-label="Link to this section">#</a>11. Camera and card scanning</h2>
+<ul>
+<li>Browsers only allow camera access on <strong>HTTPS</strong> or <code>localhost</code>.</li>
+<li>On first use the browser asks for permission.</li>
+<li>The desk can scan the QR code or Code 128 barcode on the printed/digital card.</li>
+<li>If the camera is unavailable or the card is damaged, a typed member ID / roll number can be used and is recorded as <code>manual_id</code> in the activity log.</li>
+<li>On a phone, open the site over HTTPS (or use <code>localhost</code> through port forwarding) and allow camera access.</li>
+</ul>
+<hr>
+<h2 id="12-troubleshooting"><a class="anchor" href="#12-troubleshooting" aria-label="Link to this section">#</a>12. Troubleshooting</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Cause and fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>EADDRINUSE</code> on port 3000</td>
+<td>Another process is using the port. Stop it or run <code>npm run dev -- -p 3001</code>.</td>
+</tr>
+<tr>
+<td><code>[database] AUTH_SECRET is not set and no writable .data folder...</code></td>
+<td>The app cannot create <code>.data/auth-secret</code>. Create a writable <code>.data</code> folder or set <code>AUTH_SECRET</code>.</td>
+</tr>
+<tr>
+<td><code>DEMO_MODE is off and the database is empty...</code></td>
+<td>Set <code>ADMIN_EMAIL</code> and <code>ADMIN_PASSWORD</code> (8+ characters) for the first production librarian, or set <code>DEMO_MODE=true</code> for the demo.</td>
+</tr>
+<tr>
+<td>PGlite errors about the database being locked</td>
+<td>Two servers are using the same <code>.data/pglite</code>. Stop the other process, or use <code>DATABASE_URL</code> for a shared database.</td>
+</tr>
+<tr>
+<td>Demo data looks stale</td>
+<td>It should top up on start. Check the log; if the gap exceeds 125 days, run <code>npm run db:reset</code>.</td>
+</tr>
+<tr>
+<td>Fonts fail to download during build</td>
+<td>The first build needs internet for <code>next/font/google</code>. Connect and rebuild; later builds use the cache.</td>
+</tr>
+<tr>
+<td><code>Module not found</code> after pulling changes</td>
+<td>Run <code>npm install</code> again — the change may add packages.</td>
+</tr>
+<tr>
+<td>Type errors after installing a package by name</td>
+<td>A newer major was pulled in. Restore the pinned versions with <code>npm install</code> from the supplied lock file.</td>
+</tr>
+<tr>
+<td>Login says “Too many attempts”</td>
+<td>Eight wrong attempts from one address and identifier lock sign-in for ten minutes. Wait, or restart the server to clear the in-memory limiter in development.</td>
+</tr>
+<tr>
+<td>Camera does not open</td>
+<td>Use HTTPS or localhost, allow camera permission, and close other apps using the camera.</td>
+</tr>
+<tr>
+<td>Changes do not appear for another user</td>
+<td>The browser polls every minute and on tab focus. Refresh the page to force a fresh snapshot.</td>
+</tr>
+<tr>
+<td><code>next build</code> runs out of memory on a small machine</td>
+<td>Close other Node processes; the build compiles all routes. Node 20 with at least 2 GB free is recommended.</td>
+</tr>
+</tbody></table></div>
+<p>For deeper issues, check the terminal running <code>npm run dev</code>; server errors are logged with an action name prefix such as <code>[action:issueLoan]</code>.</p>
+<hr>
+<h2 id="13-verify-the-installation"><a class="anchor" href="#13-verify-the-installation" aria-label="Link to this section">#</a>13. Verify the installation</h2>
+<p>A healthy checkout should produce:</p>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-text">npm run typecheck      -&gt; no output
+npm run verify         -&gt; ALL PASSED
+npm run verify:server  -&gt; ALL PASSED
+npm run build          -&gt; Compiled successfully</code></pre></div>
+<p>Then open <a href="http://localhost:3000" target="_blank" rel="noreferrer">http://localhost:3000</a>, sign in as the librarian, and check:</p>
+<ul>
+<li>Dashboard shows non-zero titles, loans and members.</li>
+<li>Catalog shows books and filters by branch/semester.</li>
+<li>Circulation → Issue shows reserved pickups.</li>
+<li>Analytics loads and exports CSV.</li>
+<li>Sign out, sign in as the demo student, and confirm the dashboard, shelf and digital card load.</li>
+</ul>
+<hr>
+<h2 id="14-next-steps"><a class="anchor" href="#14-next-steps" aria-label="Link to this section">#</a>14. Next steps</h2>
+<ul>
+<li><strong>Understand the design:</strong> <a href="architecture.html">ARCHITECTURE.md</a></li>
+<li><strong>Learn the business flows:</strong> <a href="workflows.html">WORKFLOWS.md</a></li>
+<li><strong>Change or extend the code:</strong> <a href="development.html">DEVELOPMENT.md</a></li>
+<li><strong>Go live:</strong> <a href="deployment.html">DEPLOYMENT.md</a></li>
+<li><strong>Review security:</strong> <a href="security.html">SECURITY.md</a></li>
+</ul>
+
+        <nav class="doc-pager" aria-label="Previous and next document">
+          <a class="doc-pager-link prev" href="./phase-history.html"><span>Previous</span><strong>← Phase history</strong></a>
+          <a class="doc-pager-link next" href="./configuration.html"><span>Next</span><strong>Configuration →</strong></a>
+        </nav>
+        <p class="doc-source">
+          Found a mistake? The authoritative source is
+          <a href="https://github.com/Birendra-Nath-Nandi/library-management-system/blob/main/docs/SETUP.md" target="_blank" rel="noreferrer">docs/SETUP.md</a>.
+        </p>
+      </article>
+
+      <aside class="doc-toc" aria-label="On this page">
+        <p class="doc-nav-label">On this page</p>
+        <ul><li><a href="#1-what-you-need">1. What you need</a></li><li><a href="#2-quick-start">2. Quick start</a></li><li><a href="#3-install-dependencies">3. Install dependencies</a></li><li><a href="#4-first-run-what-happens-automatically">4. First run: what happens automatically</a></li><li><a href="#5-database-options">5. Database options</a></li><li><a href="#6-demo-accounts">6. Demo accounts</a></li><li><a href="#7-environment-configuration">7. Environment configuration</a></li><li><a href="#8-everyday-development-commands">8. Everyday development commands</a></li><li><a href="#9-resetting-and-rebuilding-data">9. Resetting and rebuilding data</a></li><li><a href="#10-importing-students-and-books-from-a-spreadsheet">10. Importing students and books from a spreadsheet</a></li><li><a href="#11-camera-and-card-scanning">11. Camera and card scanning</a></li><li><a href="#12-troubleshooting">12. Troubleshooting</a></li><li><a href="#13-verify-the-installation">13. Verify the installation</a></li><li><a href="#14-next-steps">14. Next steps</a></li></ul>
+      </aside>
+    </main>
+
+    <footer class="doc-footer">
+      <div class="wrap">
+        <p>© 2026 Birendra Nath Nandi and Team. Source available for study — credit the authors and ask before reuse.</p>
+        <p><a href="../index.html">Showcase</a> · <a href="./index.html">Documentation</a> · <a href="https://github.com/Birendra-Nath-Nandi/library-management-system" target="_blank" rel="noreferrer">GitHub</a></p>
+      </div>
+    </footer>
+
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-github" viewBox="0 0 24 24">
+        <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+        <path d="M9 18c-4.51 2-5-2-7-2" />
+      </symbol>
+    </svg>
+    <script src="../doc.js" defer></script>
+  </body>
+</html>

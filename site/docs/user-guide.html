@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>User guide — MIT Central Library docs</title>
+    <meta name="description" content="Day-to-day instructions for members, the librarian and the library assistant." />
+    <meta name="theme-color" content="#f5f6f9" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../assets/fonts/public-sans-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../assets/fonts/spectral-500.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../assets/vendor/hljs.css" />
+    <link rel="stylesheet" href="../doc.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body class="doc-page">
+    <a class="skip" href="#doc-main">Skip to content</a>
+    <header class="nav scrolled doc-nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="../index.html">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <rect width="40" height="40" rx="10" fill="#7a1f36" />
+            <rect x="9" y="11" width="6" height="19" rx="1" fill="#f7f1e6" />
+            <rect x="17" y="7" width="6" height="23" rx="1" fill="#c9963f" />
+            <rect x="25.2" y="12" width="6" height="18" rx="1" transform="rotate(8 28 30)" fill="#f7f1e6" />
+            <rect x="7" y="31.5" width="26" height="2" rx="1" fill="#f7f1e6" opacity=".7" />
+          </svg>
+          <span class="brand-text">
+            <strong>MIT Library</strong>
+            <small>Documentation</small>
+          </span>
+        </a>
+        <nav class="nav-links doc-nav-links" aria-label="Documentation">
+          <a href="./index.html">All docs</a>
+          <a href="../index.html#architecture">Architecture</a>
+          <a href="../index.html#workflows">Workflows</a>
+          <a href="../index.html#docs">Docs hub</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="btn btn-outline btn-sm nav-github" href="https://github.com/Birendra-Nath-Nandi/library-management-system" target="_blank" rel="noreferrer" aria-label="GitHub repository">
+            <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
+            <span>GitHub</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="doc-shell wrap" id="doc-main">
+      <aside class="doc-side" aria-label="All documents">
+        <a class="doc-back" href="../index.html">← Back to the showcase</a>
+        <div class="doc-nav-group">
+        <p class="doc-nav-label">Start here</p>
+        <ul><li><a href="./index.html">Documentation index</a></li><li><a href="./project-overview.html">Project overview</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Understand</p>
+        <ul><li><a href="./architecture.html">Architecture</a></li><li><a href="./workflows.html">Workflows</a></li><li><a href="./user-guide.html" aria-current="page">User guide</a></li><li><a href="./demo-data.html">What is real</a></li><li><a href="./phase-history.html">Phase history</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Run &amp; deploy</p>
+        <ul><li><a href="./setup.html">Setup</a></li><li><a href="./configuration.html">Configuration</a></li><li><a href="./deployment.html">Deployment</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Build &amp; operate</p>
+        <ul><li><a href="./development.html">Development</a></li><li><a href="./database.html">Database</a></li><li><a href="./api.html">HTTP API</a></li><li><a href="./testing.html">Testing</a></li><li><a href="./security.html">Security</a></li><li><a href="./dependencies.html">Dependencies</a></li><li><a href="./contributing.html">Contributing</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Licence</p>
+        <ul><li><a href="./licensing.html">Licensing</a></li><li><a href="./license.html">Licence text</a></li></ul>
+      </div>
+        <p class="doc-licence">Source-available until grading. Please credit <strong>Birendra Nath Nandi and Team</strong>.</p>
+      </aside>
+
+      <article class="doc-article">
+        <nav class="doc-crumbs" aria-label="Breadcrumb">
+          <a href="../index.html">Showcase</a><span aria-hidden="true">/</span>
+          <a href="./index.html">Docs</a><span aria-hidden="true">/</span>
+          <span>Understand</span>
+        </nav>
+        <details class="doc-mobile-docs">
+          <summary>All documents</summary>
+          <div class="doc-nav-group">
+        <p class="doc-nav-label">Start here</p>
+        <ul><li><a href="./index.html">Documentation index</a></li><li><a href="./project-overview.html">Project overview</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Understand</p>
+        <ul><li><a href="./architecture.html">Architecture</a></li><li><a href="./workflows.html">Workflows</a></li><li><a href="./user-guide.html" aria-current="page">User guide</a></li><li><a href="./demo-data.html">What is real</a></li><li><a href="./phase-history.html">Phase history</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Run &amp; deploy</p>
+        <ul><li><a href="./setup.html">Setup</a></li><li><a href="./configuration.html">Configuration</a></li><li><a href="./deployment.html">Deployment</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Build &amp; operate</p>
+        <ul><li><a href="./development.html">Development</a></li><li><a href="./database.html">Database</a></li><li><a href="./api.html">HTTP API</a></li><li><a href="./testing.html">Testing</a></li><li><a href="./security.html">Security</a></li><li><a href="./dependencies.html">Dependencies</a></li><li><a href="./contributing.html">Contributing</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Licence</p>
+        <ul><li><a href="./licensing.html">Licensing</a></li><li><a href="./license.html">Licence text</a></li></ul>
+      </div>
+        </details>
+        <h1 id="user-guide">User guide</h1>
+<p>Everyday instructions for the three kinds of people who use the library system:</p>
+<ul>
+<li><strong>Members</strong> — students, faculty and staff who borrow books.</li>
+<li><strong>Librarian</strong> — runs the library and has full access.</li>
+<li><strong>Assistant librarian</strong> — works the desk with some restrictions.</li>
+</ul>
+<p>The demo accounts are listed at the end. Setup and deployment are separate documents: <a href="setup.html">SETUP.md</a>, <a href="deployment.html">DEPLOYMENT.md</a>.</p>
+<hr>
+<h2 id="1-getting-around"><a class="anchor" href="#1-getting-around" aria-label="Link to this section">#</a>1. Getting around</h2>
+<ul>
+<li><strong>Desktop:</strong> a sidebar on the left. Collapse it with the toggle; the choice is remembered.</li>
+<li><strong>Mobile:</strong> a bottom bar with the main destinations; the menu button opens the rest.</li>
+<li><strong>Command palette:</strong> press <strong>Ctrl + K</strong> (Windows/Linux) or <strong>Cmd + K</strong> (macOS) to jump to a page, an action, a book, or (for staff) a member.</li>
+<li><strong>Theme:</strong> the sun/moon button switches light, dark or system.</li>
+<li><strong>Notifications:</strong> the bell shows unread alerts (due soon, overdue, holds, fines).</li>
+<li><strong>Sign out:</strong> your avatar menu, or the palette.</li>
+</ul>
+<p>You only see the pages your role allows. A member who opens an admin URL is sent back to their own portal, and vice versa.</p>
+<hr>
+<h2 id="2-members"><a class="anchor" href="#2-members" aria-label="Link to this section">#</a>2. Members</h2>
+<h3 id="21-signing-in"><a class="anchor" href="#21-signing-in" aria-label="Link to this section">#</a>2.1 Signing in</h3>
+<ul>
+<li><strong>Students:</strong> roll number and password.</li>
+<li><strong>Faculty and staff:</strong> e-mail and password.</li>
+<li>The first password is your <strong>date of birth as DDMMYYYY</strong> (14 May 2003 → <code>14052003</code>).</li>
+<li>On first sign-in you must choose a new password before anything else opens.</li>
+<li>After eight wrong attempts you are locked out for ten minutes.</li>
+</ul>
+<blockquote>
+<p>The demo student&#39;s roll number and password are printed on the login page, because they change with the academic year.</p>
+</blockquote>
+<h3 id="22-dashboard"><a class="anchor" href="#22-dashboard" aria-label="Link to this section">#</a>2.2 Dashboard</h3>
+<p>Shows:</p>
+<ul>
+<li>books currently on loan and their due dates,</li>
+<li>items due soon or overdue,</li>
+<li>pending fines,</li>
+<li>your reading goal and progress,</li>
+<li>recommendations and recent activity.</li>
+</ul>
+<h3 id="23-catalog"><a class="anchor" href="#23-catalog" aria-label="Link to this section">#</a>2.3 Catalog</h3>
+<ul>
+<li>Search by title, author, ISBN or course name.</li>
+<li>Filter by branch, semester, course, genre, material type, subject, availability, year and rating.</li>
+<li>Open a title to see the description, shelf location, copies, reviews and actions.</li>
+<li><strong>Reserve for pickup</strong> when a copy is free: the library holds it for you for three days.</li>
+<li><strong>Join waitlist</strong> when everything is out: you are told your position and notified when a copy is ready.</li>
+<li><strong>Want to read</strong> saves the title to your wishlist.</li>
+<li><strong>Review</strong> is available after you have borrowed the title (one review per title).</li>
+</ul>
+<p>Your course books are grouped by branch and semester, so the recommended reading for your term is easy to find.</p>
+<h3 id="24-my-shelf"><a class="anchor" href="#24-my-shelf" aria-label="Link to this section">#</a>2.4 My Shelf</h3>
+<ul>
+<li><strong>Active loans:</strong> title, due date, days left.</li>
+<li><strong>Renew:</strong> extends the loan when allowed. Renewal is refused if the book is overdue, the item is non-renewable, you have reached the limit, or someone is waiting.</li>
+<li><strong>Return:</strong> tells the desk you are bringing the book back. The book stays on your account until staff process it.</li>
+<li><strong>History:</strong> past loans.</li>
+<li><strong>Waitlist:</strong> holds and their status.</li>
+</ul>
+<h3 id="25-digital-card"><a class="anchor" href="#25-digital-card" aria-label="Link to this section">#</a>2.5 Digital card</h3>
+<p>Your library card with a <strong>QR code</strong> and a <strong>Code 128 barcode</strong>. Show it at the desk so staff can scan it. The same card can be printed. If the camera or card fails, staff can type your roll number.</p>
+<h3 id="26-profile"><a class="anchor" href="#26-profile" aria-label="Link to this section">#</a>2.6 Profile</h3>
+<ul>
+<li>Change your password.</li>
+<li>Set an annual reading goal.</li>
+<li>Choose whether to receive e-mail copies of notifications (you need an e-mail address).</li>
+<li>Switch the theme.</li>
+</ul>
+<h3 id="27-library-info"><a class="anchor" href="#27-library-info" aria-label="Link to this section">#</a>2.7 Library info</h3>
+<p>Opening hours, borrowing rules, contact details, holidays and notices from the library.</p>
+<h3 id="28-requests-and-notices"><a class="anchor" href="#28-requests-and-notices" aria-label="Link to this section">#</a>2.8 Requests and notices</h3>
+<ul>
+<li>Submit a <strong>book request</strong> (up to five open at a time).</li>
+<li>Read the library&#39;s reply: ordered, added or declined.</li>
+<li>Read current notices.</li>
+</ul>
+<hr>
+<h2 id="3-librarian"><a class="anchor" href="#3-librarian" aria-label="Link to this section">#</a>3. Librarian</h2>
+<p>The librarian sees everything. The sidebar has: Dashboard, Circulation, Books, Members, Analytics, Requests &amp; Notices, Rules &amp; Settings, Catalog, Library info, Profile.</p>
+<h3 id="31-dashboard"><a class="anchor" href="#31-dashboard" aria-label="Link to this section">#</a>3.1 Dashboard</h3>
+<ul>
+<li>Titles, copies, books on loan, active members and fines to collect.</li>
+<li>Circulation over time and demand by department.</li>
+<li>Items needing attention: overdue loans, pickups waiting, new requests.</li>
+<li>Quick links into the desk.</li>
+</ul>
+<h3 id="32-circulation-desk"><a class="anchor" href="#32-circulation-desk" aria-label="Link to this section">#</a>3.2 Circulation desk</h3>
+<p>Four tabs.</p>
+<p><strong>Issue</strong></p>
+<ul>
+<li><strong>Issue a book at the desk:</strong> scan the member card (or type the roll number / member ID), then scan or choose the book.</li>
+<li><strong>Reserved pickups:</strong> members waiting to collect. Select one and scan the card to fulfil it.</li>
+<li>The system checks eligibility and refuses with a clear reason (suspended, limit reached, fines, already borrowed, no copy free).</li>
+<li>Use <strong>card scan</strong> when you scanned the card; <strong>manual ID</strong> is recorded when you typed it.</li>
+</ul>
+<p><strong>Return</strong></p>
+<ul>
+<li>Scan the book or find the loan.</li>
+<li>The system closes the loan, returns the copy, calculates any fine and offers the book to the next person waiting.</li>
+<li>Overdue fine: <strong>₹2 per day</strong> by default.</li>
+</ul>
+<p><strong>Fines</strong></p>
+<ul>
+<li><strong>Collect:</strong> marks a fine paid and prints a receipt.</li>
+<li><strong>Adjust:</strong> change the amount of a pending fine.</li>
+<li><strong>Waive:</strong> set it to zero.</li>
+<li><strong>Add manual fine:</strong> for damage or loss not tied to a return.</li>
+</ul>
+<p><strong>Reading room</strong></p>
+<ul>
+<li>150 seats.</li>
+<li>Check a member in by scanning or searching; check them out when they leave.</li>
+<li>The room refuses duplicate entries and a full room.</li>
+</ul>
+<h3 id="33-books"><a class="anchor" href="#33-books" aria-label="Link to this section">#</a>3.3 Books</h3>
+<ul>
+<li>Search, filter and sort the catalogue.</li>
+<li><strong>Add a book:</strong> enter details or look up an ISBN. The lookup merges Open Library and Google Books and fills only the fields it finds.</li>
+<li><strong>Edit</strong> a title; the number of copies can change but not below the copies on loan.</li>
+<li><strong>Copies:</strong> see every barcoded copy, its status, and who has it.</li>
+<li><strong>Change copy status:</strong> available, lost, damaged, withdrawn. Stock updates automatically. A copy on loan cannot be changed.</li>
+<li><strong>Bulk genre:</strong> select titles and set the genre.</li>
+<li><strong>Import CSV:</strong> add many titles at once (template provided, up to 600 rows).</li>
+<li><strong>Export CSV:</strong> download the catalogue.</li>
+<li><strong>Labels:</strong> print barcode labels for a title&#39;s copies.</li>
+<li><strong>Delete:</strong> librarian only, and refused if any copy is on loan.</li>
+</ul>
+<h3 id="34-members"><a class="anchor" href="#34-members" aria-label="Link to this section">#</a>3.4 Members</h3>
+<ul>
+<li>Search by name, roll number, e-mail or member code.</li>
+<li>Filter by department and status.</li>
+<li><strong>Enrol member:</strong> one student, faculty or staff member. For students, branch and semester come from the roll and registration numbers.</li>
+<li><strong>Import CSV:</strong> up to 600 students; the preview flags bad rows.</li>
+<li><strong>Edit:</strong> name, contact, department, semester, reading goal and identifiers.</li>
+<li><strong>Suspend / reactivate:</strong> stops or restores borrowing. Librarian accounts cannot be suspended.</li>
+<li><strong>Reset password:</strong> issue a new temporary password.</li>
+</ul>
+<p>The temporary password is the member&#39;s birth date as <code>DDMMYYYY</code>. It is shown once at enrolment.</p>
+<h3 id="35-analytics"><a class="anchor" href="#35-analytics" aria-label="Link to this section">#</a>3.5 Analytics</h3>
+<ul>
+<li>Pick a period (7, 30, 90 days or custom), branch, year of study and member group.</li>
+<li>Eight sections: overview, circulation, collection, demand, members, fines, reading room, departments.</li>
+<li>Compare with the previous period.</li>
+<li>Export any section to <strong>CSV</strong> or <strong>PDF</strong>.</li>
+</ul>
+<p>The numbers come from the whole database, not from what the browser has loaded.</p>
+<h3 id="36-requests-notices"><a class="anchor" href="#36-requests-notices" aria-label="Link to this section">#</a>3.6 Requests &amp; notices</h3>
+<ul>
+<li><strong>Book requests:</strong> answer with Ordered, Added or Declined and a short reply.</li>
+<li><strong>Notices:</strong> post a notice with an optional lifetime; delete old ones.</li>
+<li><strong>E-mails:</strong> the outbox. In demo mode nothing is sent; in production this is what would go to members who opted in.</li>
+</ul>
+<h3 id="37-rules-settings"><a class="anchor" href="#37-rules-settings" aria-label="Link to this section">#</a>3.7 Rules &amp; Settings</h3>
+<ul>
+<li><strong>Borrowing policies:</strong> limits and loan days per member type and material; renewable flag.</li>
+<li><strong>Renewals, late fee, fine block threshold, hold window.</strong></li>
+<li><strong>Opening hours and closed weekdays.</strong></li>
+<li><strong>Holidays:</strong> due dates skip them.</li>
+<li><strong>Semester rollover:</strong> preview, then apply (January and July).</li>
+<li><strong>Demo data:</strong> bring up to today or reset (demo mode only).</li>
+</ul>
+<p>Changing a rule affects new loans and returns. Existing due dates are not rewritten.</p>
+<h3 id="38-quick-scan"><a class="anchor" href="#38-quick-scan" aria-label="Link to this section">#</a>3.8 Quick scan</h3>
+<p>The <strong>Scan card</strong> button in the top bar (or Ctrl/Cmd + K → “Scan a library card”) works from any page. Scan a member&#39;s card to see:</p>
+<ul>
+<li>fines to pay,</li>
+<li>books out and the next due date,</li>
+<li>waiting-list status.</li>
+</ul>
+<p>From there you can receive a return, renew, collect a fine (with receipt) or issue a book.</p>
+<h3 id="39-assistant-restrictions"><a class="anchor" href="#39-assistant-restrictions" aria-label="Link to this section">#</a>3.9 Assistant restrictions</h3>
+<p>If you are the assistant librarian, the system hides or refuses:</p>
+<ul>
+<li>waiving or adjusting fines,</li>
+<li>changing rules and settings,</li>
+<li>semester rollover,</li>
+<li>deleting books,</li>
+<li>bringing the demo up to today.</li>
+</ul>
+<p>In demo mode the Profile page also offers <strong>Reset demo data</strong> to any staff account. It is a development tool and is absent from a production deployment.</p>
+<p>Everything else at the desk — issuing, returns, collecting fines, reading room, books, members, requests, notices, analytics — is available.</p>
+<hr>
+<h2 id="4-common-tasks-at-a-glance"><a class="anchor" href="#4-common-tasks-at-a-glance" aria-label="Link to this section">#</a>4. Common tasks at a glance</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Issue a reserved book</td>
+<td>Circulation → Issue → Reserved pickups</td>
+</tr>
+<tr>
+<td>Issue to a walk-in</td>
+<td>Circulation → Issue → Issue a book at the desk</td>
+</tr>
+<tr>
+<td>Take a return</td>
+<td>Circulation → Return</td>
+</tr>
+<tr>
+<td>Collect a fine</td>
+<td>Circulation → Fines → Collect</td>
+</tr>
+<tr>
+<td>Check someone into the reading room</td>
+<td>Circulation → Reading room</td>
+</tr>
+<tr>
+<td>Add a title</td>
+<td>Books → Add book (or ISBN)</td>
+</tr>
+<tr>
+<td>Add many titles</td>
+<td>Books → Import CSV</td>
+</tr>
+<tr>
+<td>Enrol a student</td>
+<td>Members → Enrol member</td>
+</tr>
+<tr>
+<td>Add many students</td>
+<td>Members → Import CSV</td>
+</tr>
+<tr>
+<td>Suspend a borrower</td>
+<td>Members → find → Suspend</td>
+</tr>
+<tr>
+<td>Answer a book request</td>
+<td>Requests &amp; notices → Book requests</td>
+</tr>
+<tr>
+<td>Post a notice</td>
+<td>Requests &amp; notices → Notices</td>
+</tr>
+<tr>
+<td>Change loan rules</td>
+<td>Rules &amp; Settings → Borrowing policies</td>
+</tr>
+<tr>
+<td>Move students up a semester</td>
+<td>Rules &amp; Settings → Semester rollover</td>
+</tr>
+<tr>
+<td>Export reports</td>
+<td>Analytics → section → CSV / PDF</td>
+</tr>
+<tr>
+<td>Refresh the demo</td>
+<td>Rules &amp; Settings → Demo data</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="5-demo-accounts"><a class="anchor" href="#5-demo-accounts" aria-label="Link to this section">#</a>5. Demo accounts</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Sign in with</th>
+<th>Password</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Librarian — Ms. Archana Dey</td>
+<td><code>librarian@mitbishnupur.ac.in</code></td>
+<td><code>admin123</code></td>
+</tr>
+<tr>
+<td>Assistant librarian — Ms. Puja Barik</td>
+<td><code>pbarik@mitbishnupur.ac.in</code></td>
+<td><code>admin123</code></td>
+</tr>
+<tr>
+<td>Student — 4th year CSE</td>
+<td>shown on the login page (changes yearly)</td>
+<td>birth date as <code>DDMMYYYY</code></td>
+</tr>
+<tr>
+<td>Faculty</td>
+<td>use the <strong>Faculty</strong> button</td>
+<td>chosen automatically</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>The one-click <strong>Librarian / Student / Faculty</strong> buttons appear only in demo mode.</li>
+<li>The demo student&#39;s credentials are computed from the current academic year, so trust the login page.</li>
+<li>Demo passwords are public by design. Never expose demo mode to the internet; see <a href="security.html">SECURITY.md</a>.</li>
+</ul>
+<hr>
+<h2 id="6-if-something-goes-wrong"><a class="anchor" href="#6-if-something-goes-wrong" aria-label="Link to this section">#</a>6. If something goes wrong</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>“Incorrect e-mail/roll number or password”</td>
+<td>Check the identifier; students use the roll number, not e-mail.</td>
+</tr>
+<tr>
+<td>“Too many attempts”</td>
+<td>Wait ten minutes, or ask the librarian to restart the server in development.</td>
+</tr>
+<tr>
+<td>Forced to the profile page</td>
+<td>First sign-in: change the temporary password.</td>
+</tr>
+<tr>
+<td>Cannot borrow: fines</td>
+<td>Pay pending fines at the desk; the block clears below the threshold.</td>
+</tr>
+<tr>
+<td>Cannot renew</td>
+<td>Overdue, non-renewable, limit reached, or someone is waiting.</td>
+</tr>
+<tr>
+<td>Book not available</td>
+<td>Join the waitlist; you will be notified when a copy is ready.</td>
+</tr>
+<tr>
+<td>Hold expired</td>
+<td>The pickup window passed; reserve again or join the waitlist.</td>
+</tr>
+<tr>
+<td>Camera does not open</td>
+<td>Use HTTPS or localhost, allow camera access, close other camera apps.</td>
+</tr>
+<tr>
+<td>Changes not visible to another user</td>
+<td>The page refreshes on focus and every minute; reload to force it.</td>
+</tr>
+<tr>
+<td>Demo looks out of date</td>
+<td>Rules &amp; Settings → Demo data → Bring demo up to today, or reset.</td>
+</tr>
+</tbody></table></div>
+<p>For server-side problems, contact the administrator and include the page, the action and the time.</p>
+
+        <nav class="doc-pager" aria-label="Previous and next document">
+          <a class="doc-pager-link prev" href="./workflows.html"><span>Previous</span><strong>← Workflows</strong></a>
+          <a class="doc-pager-link next" href="./demo-data.html"><span>Next</span><strong>What is real →</strong></a>
+        </nav>
+        <p class="doc-source">
+          Found a mistake? The authoritative source is
+          <a href="https://github.com/Birendra-Nath-Nandi/library-management-system/blob/main/docs/USER_GUIDE.md" target="_blank" rel="noreferrer">docs/USER_GUIDE.md</a>.
+        </p>
+      </article>
+
+      <aside class="doc-toc" aria-label="On this page">
+        <p class="doc-nav-label">On this page</p>
+        <ul><li><a href="#1-getting-around">1. Getting around</a></li><li><a href="#2-members">2. Members</a></li><li><a href="#3-librarian">3. Librarian</a></li><li><a href="#4-common-tasks-at-a-glance">4. Common tasks at a glance</a></li><li><a href="#5-demo-accounts">5. Demo accounts</a></li><li><a href="#6-if-something-goes-wrong">6. If something goes wrong</a></li></ul>
+      </aside>
+    </main>
+
+    <footer class="doc-footer">
+      <div class="wrap">
+        <p>© 2026 Birendra Nath Nandi and Team. Source available for study — credit the authors and ask before reuse.</p>
+        <p><a href="../index.html">Showcase</a> · <a href="./index.html">Documentation</a> · <a href="https://github.com/Birendra-Nath-Nandi/library-management-system" target="_blank" rel="noreferrer">GitHub</a></p>
+      </div>
+    </footer>
+
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-github" viewBox="0 0 24 24">
+        <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+        <path d="M9 18c-4.51 2-5-2-7-2" />
+      </symbol>
+    </svg>
+    <script src="../doc.js" defer></script>
+  </body>
+</html>

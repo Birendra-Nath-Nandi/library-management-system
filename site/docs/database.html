@@ -1,0 +1,1180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Database guide — MIT Central Library docs</title>
+    <meta name="description" content="All 18 tables, constraints, migrations, the working window, backup and reset." />
+    <meta name="theme-color" content="#f5f6f9" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../assets/fonts/public-sans-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../assets/fonts/spectral-500.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../assets/vendor/hljs.css" />
+    <link rel="stylesheet" href="../doc.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body class="doc-page">
+    <a class="skip" href="#doc-main">Skip to content</a>
+    <header class="nav scrolled doc-nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="../index.html">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <rect width="40" height="40" rx="10" fill="#7a1f36" />
+            <rect x="9" y="11" width="6" height="19" rx="1" fill="#f7f1e6" />
+            <rect x="17" y="7" width="6" height="23" rx="1" fill="#c9963f" />
+            <rect x="25.2" y="12" width="6" height="18" rx="1" transform="rotate(8 28 30)" fill="#f7f1e6" />
+            <rect x="7" y="31.5" width="26" height="2" rx="1" fill="#f7f1e6" opacity=".7" />
+          </svg>
+          <span class="brand-text">
+            <strong>MIT Library</strong>
+            <small>Documentation</small>
+          </span>
+        </a>
+        <nav class="nav-links doc-nav-links" aria-label="Documentation">
+          <a href="./index.html">All docs</a>
+          <a href="../index.html#architecture">Architecture</a>
+          <a href="../index.html#workflows">Workflows</a>
+          <a href="../index.html#docs">Docs hub</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="btn btn-outline btn-sm nav-github" href="https://github.com/Birendra-Nath-Nandi/library-management-system" target="_blank" rel="noreferrer" aria-label="GitHub repository">
+            <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
+            <span>GitHub</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="doc-shell wrap" id="doc-main">
+      <aside class="doc-side" aria-label="All documents">
+        <a class="doc-back" href="../index.html">← Back to the showcase</a>
+        <div class="doc-nav-group">
+        <p class="doc-nav-label">Start here</p>
+        <ul><li><a href="./index.html">Documentation index</a></li><li><a href="./project-overview.html">Project overview</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Understand</p>
+        <ul><li><a href="./architecture.html">Architecture</a></li><li><a href="./workflows.html">Workflows</a></li><li><a href="./user-guide.html">User guide</a></li><li><a href="./demo-data.html">What is real</a></li><li><a href="./phase-history.html">Phase history</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Run &amp; deploy</p>
+        <ul><li><a href="./setup.html">Setup</a></li><li><a href="./configuration.html">Configuration</a></li><li><a href="./deployment.html">Deployment</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Build &amp; operate</p>
+        <ul><li><a href="./development.html">Development</a></li><li><a href="./database.html" aria-current="page">Database</a></li><li><a href="./api.html">HTTP API</a></li><li><a href="./testing.html">Testing</a></li><li><a href="./security.html">Security</a></li><li><a href="./dependencies.html">Dependencies</a></li><li><a href="./contributing.html">Contributing</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Licence</p>
+        <ul><li><a href="./licensing.html">Licensing</a></li><li><a href="./license.html">Licence text</a></li></ul>
+      </div>
+        <p class="doc-licence">Source-available until grading. Please credit <strong>Birendra Nath Nandi and Team</strong>.</p>
+      </aside>
+
+      <article class="doc-article">
+        <nav class="doc-crumbs" aria-label="Breadcrumb">
+          <a href="../index.html">Showcase</a><span aria-hidden="true">/</span>
+          <a href="./index.html">Docs</a><span aria-hidden="true">/</span>
+          <span>Build &amp; operate</span>
+        </nav>
+        <details class="doc-mobile-docs">
+          <summary>All documents</summary>
+          <div class="doc-nav-group">
+        <p class="doc-nav-label">Start here</p>
+        <ul><li><a href="./index.html">Documentation index</a></li><li><a href="./project-overview.html">Project overview</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Understand</p>
+        <ul><li><a href="./architecture.html">Architecture</a></li><li><a href="./workflows.html">Workflows</a></li><li><a href="./user-guide.html">User guide</a></li><li><a href="./demo-data.html">What is real</a></li><li><a href="./phase-history.html">Phase history</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Run &amp; deploy</p>
+        <ul><li><a href="./setup.html">Setup</a></li><li><a href="./configuration.html">Configuration</a></li><li><a href="./deployment.html">Deployment</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Build &amp; operate</p>
+        <ul><li><a href="./development.html">Development</a></li><li><a href="./database.html" aria-current="page">Database</a></li><li><a href="./api.html">HTTP API</a></li><li><a href="./testing.html">Testing</a></li><li><a href="./security.html">Security</a></li><li><a href="./dependencies.html">Dependencies</a></li><li><a href="./contributing.html">Contributing</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Licence</p>
+        <ul><li><a href="./licensing.html">Licensing</a></li><li><a href="./license.html">Licence text</a></li></ul>
+      </div>
+        </details>
+        <h1 id="database-guide">Database guide</h1>
+<p>The system stores everything in <strong>PostgreSQL</strong>. Locally that is PGlite (Postgres compiled to WebAssembly, stored in <code>./.data/pglite</code>); in production it is any hosted Postgres. The same schema, SQL and constraints run in both.</p>
+<p>This page covers the effective schema, constraints, how the application reads and writes data, migrations, backup and reset.</p>
+<p>Related: <a href="architecture.html#7-persistence-strategy">ARCHITECTURE.md</a>, <a href="configuration.html">CONFIGURATION.md</a>, <a href="deployment.html">DEPLOYMENT.md</a>.</p>
+<hr>
+<h2 id="1-connection-and-lifecycle"><a class="anchor" href="#1-connection-and-lifecycle" aria-label="Link to this section">#</a>1. Connection and lifecycle</h2>
+<p><code>server/db/client.ts</code> exposes one shared connection per server process.</p>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-ts"><span class="hljs-keyword">interface</span> <span class="hljs-title class_">Queryable</span> {
+  query&lt;T&gt;(<span class="hljs-attr">sql</span>: <span class="hljs-built_in">string</span>, <span class="hljs-attr">params</span>?: <span class="hljs-built_in">unknown</span>[]): <span class="hljs-title class_">Promise</span>&lt;{ <span class="hljs-attr">rows</span>: T[] }&gt;;
+  <span class="hljs-title function_">exec</span>(<span class="hljs-attr">sql</span>: <span class="hljs-built_in">string</span>): <span class="hljs-title class_">Promise</span>&lt;<span class="hljs-built_in">void</span>&gt;;
+}
+
+<span class="hljs-keyword">interface</span> <span class="hljs-title class_">Db</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_">Queryable</span> {
+  transaction&lt;T&gt;(<span class="hljs-attr">fn</span>: <span class="hljs-function">(<span class="hljs-params"><span class="hljs-attr">tx</span>: <span class="hljs-title class_">Queryable</span></span>) =&gt;</span> <span class="hljs-title class_">Promise</span>&lt;T&gt;): <span class="hljs-title class_">Promise</span>&lt;T&gt;;
+  <span class="hljs-title function_">close</span>(): <span class="hljs-title class_">Promise</span>&lt;<span class="hljs-built_in">void</span>&gt;;
+}</code></pre></div>
+<ul>
+<li>If <code>DATABASE_URL</code> is set, a <code>pg.Pool</code> is used (<code>DATABASE_POOL_MAX</code>, default 5).</li>
+<li>Otherwise PGlite opens <code>PGLITE_DIR</code> (default <code>.data/pglite</code>). <code>PGLITE_DIR=memory</code> is used by tests.</li>
+<li>The promise is cached on <code>globalThis.__lmsDb</code> so dev hot reloads do not open duplicate pools.</li>
+<li>On open:<ol>
+<li>migrations run (<code>server/db/ddl.ts</code>),</li>
+<li><code>bootstrap()</code> seeds an empty database (demo or first librarian),</li>
+<li><code>instrumentation-node.ts</code> triggers the demo top-up in demo mode.</li>
+</ol>
+</li>
+</ul>
+<p>Production requires a real Postgres. PGlite is single-process, so it is unsuitable for serverless or multiple app instances.</p>
+<hr>
+<h2 id="2-migrations"><a class="anchor" href="#2-migrations" aria-label="Link to this section">#</a>2. Migrations</h2>
+<p>Migrations are an ordered array in <code>server/db/ddl.ts</code>:</p>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-ts"><span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> <span class="hljs-attr">MIGRATIONS</span>: { <span class="hljs-attr">version</span>: <span class="hljs-built_in">number</span>; <span class="hljs-attr">name</span>: <span class="hljs-built_in">string</span>; <span class="hljs-attr">sql</span>: <span class="hljs-built_in">string</span> }[] = [
+  { <span class="hljs-attr">version</span>: <span class="hljs-number">1</span>, <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;initial schema&quot;</span>, <span class="hljs-attr">sql</span>: <span class="hljs-string">`...`</span> },
+  <span class="hljs-comment">// append only</span>
+];</code></pre></div>
+<p>Rules:</p>
+<ol>
+<li><strong>Append new entries at the end.</strong> Never edit a migration that has already run in a real database.</li>
+<li>Give each migration a new integer <code>version</code> and a short descriptive <code>name</code>.</li>
+<li>Put multiple statements in one <code>sql</code> string; they run inside a transaction.</li>
+<li><code>migrate()</code> creates <code>schema_migrations</code> and runs pending entries under <code>pg_advisory_xact_lock(727000)</code>, so two starting instances cannot both apply a migration.</li>
+<li>After adding a table or column used by the domain, update <code>types/library.ts</code> and the <code>TABLES</code> specification in <code>server/db/repo.ts</code>.</li>
+</ol>
+<p>Current versions:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Name</th>
+<th>Adds</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>initial schema</td>
+<td>users, credentials, books, loans, reservations, fines, reviews, wishlist, notifications, activity, settings</td>
+</tr>
+<tr>
+<td>2</td>
+<td>roll-number sign-in, optional ISBN and email</td>
+<td><code>reg_no</code>, partial unique indexes, optional ISBN</td>
+</tr>
+<tr>
+<td>3</td>
+<td>copies, material types, gender, staff roles, visits</td>
+<td>copies, material/subject, member statuses, left_at, gender, staff_role, visits</td>
+</tr>
+<tr>
+<td>4</td>
+<td>email preferences, outbox, book requests, notices</td>
+<td>email_prefs, outbox, book_requests, notices</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="3-effective-schema"><a class="anchor" href="#3-effective-schema" aria-label="Link to this section">#</a>3. Effective schema</h2>
+<p>The list below shows the schema after all migrations, not the original version 1.</p>
+<h3 id="31-users"><a class="anchor" href="#31-users" aria-label="Link to this section">#</a>3.1 <code>users</code></h3>
+<p>Member and staff accounts.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>id</code></td>
+<td>text PK</td>
+<td>e.g. <code>u-s001</code></td>
+</tr>
+<tr>
+<td><code>member_code</code></td>
+<td>text, unique</td>
+<td>printed on the card, e.g. <code>MIT-2026-0001</code></td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>text</td>
+<td></td>
+</tr>
+<tr>
+<td><code>email</code></td>
+<td>text</td>
+<td>unique when non-empty, case-insensitive</td>
+</tr>
+<tr>
+<td><code>role</code></td>
+<td>text</td>
+<td><code>admin</code> or <code>member</code></td>
+</tr>
+<tr>
+<td><code>tier</code></td>
+<td>text</td>
+<td><code>Student</code>, <code>Faculty</code>, <code>Staff</code></td>
+</tr>
+<tr>
+<td><code>department</code></td>
+<td>text</td>
+<td><code>CSE</code>, <code>ECE</code>, <code>EE</code>, <code>ME</code>, <code>CE</code>, or null</td>
+</tr>
+<tr>
+<td><code>semester</code></td>
+<td>int</td>
+<td>1–8 for students, null otherwise</td>
+</tr>
+<tr>
+<td><code>roll_no</code></td>
+<td>text</td>
+<td>unique when non-empty</td>
+</tr>
+<tr>
+<td><code>reg_no</code></td>
+<td>text</td>
+<td>unique when non-empty</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>text</td>
+<td><code>active</code>, <code>suspended</code>, <code>alumni</code>, <code>left</code></td>
+</tr>
+<tr>
+<td><code>phone</code></td>
+<td>text</td>
+<td></td>
+</tr>
+<tr>
+<td><code>avatar_url</code></td>
+<td>text</td>
+<td>empty means “rebuild the default in the browser”</td>
+</tr>
+<tr>
+<td><code>joined_at</code></td>
+<td>timestamptz</td>
+<td></td>
+</tr>
+<tr>
+<td><code>annual_reading_goal</code></td>
+<td>int</td>
+<td>1–365</td>
+</tr>
+<tr>
+<td><code>left_at</code></td>
+<td>timestamptz</td>
+<td>for alumni/leavers</td>
+</tr>
+<tr>
+<td><code>gender</code></td>
+<td>text</td>
+<td><code>male</code> or <code>female</code></td>
+</tr>
+<tr>
+<td><code>staff_role</code></td>
+<td>text</td>
+<td><code>librarian</code>, <code>assistant</code>, or null</td>
+</tr>
+</tbody></table></div>
+<p>Indexes and checks:</p>
+<ul>
+<li><code>users_email_key</code> unique on <code>lower(email)</code> where <code>email &lt;&gt; &#39;&#39;</code></li>
+<li><code>users_roll_no_key</code> unique where <code>roll_no &lt;&gt; &#39;&#39;</code></li>
+<li><code>users_reg_no_key</code> unique where <code>reg_no &lt;&gt; &#39;&#39;</code></li>
+<li>checks on <code>role</code>, <code>tier</code>, <code>semester</code>, <code>status</code>, <code>gender</code>, <code>staff_role</code>, <code>annual_reading_goal</code></li>
+</ul>
+<h3 id="32-credentials"><a class="anchor" href="#32-credentials" aria-label="Link to this section">#</a>3.2 <code>credentials</code></h3>
+<p>Kept separate from the domain snapshot.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>user_id</code></td>
+<td>text PK → users</td>
+<td>cascade delete</td>
+</tr>
+<tr>
+<td><code>password_hash</code></td>
+<td>text</td>
+<td>bcrypt</td>
+</tr>
+<tr>
+<td><code>token_version</code></td>
+<td>int</td>
+<td>increment revokes sessions</td>
+</tr>
+<tr>
+<td><code>must_change</code></td>
+<td>boolean</td>
+<td>first sign-in with a temporary password</td>
+</tr>
+</tbody></table></div>
+<h3 id="33-books"><a class="anchor" href="#33-books" aria-label="Link to this section">#</a>3.3 <code>books</code></h3>
+<p>One row per title.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>id</code></td>
+<td>text PK</td>
+<td></td>
+</tr>
+<tr>
+<td><code>isbn</code></td>
+<td>text</td>
+<td>digits only, optional; unique when non-empty</td>
+</tr>
+<tr>
+<td><code>title</code>, <code>author</code></td>
+<td>text</td>
+<td></td>
+</tr>
+<tr>
+<td><code>genre</code></td>
+<td>text</td>
+<td>one of <code>GENRES</code></td>
+</tr>
+<tr>
+<td><code>course_codes</code></td>
+<td>jsonb</td>
+<td>array of paper codes</td>
+</tr>
+<tr>
+<td><code>publisher</code></td>
+<td>text</td>
+<td>may be empty</td>
+</tr>
+<tr>
+<td><code>publication_year</code></td>
+<td>int</td>
+<td>0 means unknown</td>
+</tr>
+<tr>
+<td><code>synopsis</code></td>
+<td>text</td>
+<td>may be empty</td>
+</tr>
+<tr>
+<td><code>pages</code></td>
+<td>int</td>
+<td>0 means unknown</td>
+</tr>
+<tr>
+<td><code>language</code></td>
+<td>text</td>
+<td></td>
+</tr>
+<tr>
+<td><code>material</code></td>
+<td>text</td>
+<td><code>text</code>, <code>book_bank</code>, <code>reference</code>, <code>question_paper</code>, <code>departmental</code></td>
+</tr>
+<tr>
+<td><code>subject</code></td>
+<td>text</td>
+<td>catalogue subject</td>
+</tr>
+<tr>
+<td><code>cover_url</code></td>
+<td>text</td>
+<td>remote URL or empty</td>
+</tr>
+<tr>
+<td><code>total_copies</code></td>
+<td>int</td>
+<td>derived count of usable copies</td>
+</tr>
+<tr>
+<td><code>available_copies</code></td>
+<td>int</td>
+<td>on-shelf count</td>
+</tr>
+<tr>
+<td><code>shelf_location</code></td>
+<td>jsonb</td>
+<td><code>{ aisle, shelf, section }</code></td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>timestamptz</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p>Checks: <code>available_copies &gt;= 0 AND available_copies &lt;= total_copies</code> (<code>books_copies_sane</code>). Indexes on <code>material</code> and <code>subject</code>.</p>
+<h3 id="34-copies"><a class="anchor" href="#34-copies" aria-label="Link to this section">#</a>3.4 <code>copies</code></h3>
+<p>One row per physical barcoded item.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>id</code></td>
+<td>text PK</td>
+<td></td>
+</tr>
+<tr>
+<td><code>book_id</code></td>
+<td>text → books</td>
+<td>cascade</td>
+</tr>
+<tr>
+<td><code>barcode</code></td>
+<td>text unique</td>
+<td>e.g. <code>MIT-0012345</code></td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>text</td>
+<td><code>available</code>, <code>on_loan</code>, <code>lost</code>, <code>damaged</code>, <code>withdrawn</code></td>
+</tr>
+<tr>
+<td><code>acquired_at</code></td>
+<td>timestamptz</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p>Index on <code>book_id</code>.</p>
+<h3 id="35-loans"><a class="anchor" href="#35-loans" aria-label="Link to this section">#</a>3.5 <code>loans</code></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>id</code></td>
+<td>text PK</td>
+<td></td>
+</tr>
+<tr>
+<td><code>book_id</code></td>
+<td>text → books</td>
+<td>cascade</td>
+</tr>
+<tr>
+<td><code>user_id</code></td>
+<td>text → users</td>
+<td>cascade</td>
+</tr>
+<tr>
+<td><code>issued_at</code></td>
+<td>timestamptz</td>
+<td></td>
+</tr>
+<tr>
+<td><code>due_at</code></td>
+<td>timestamptz</td>
+<td>closing time of the next open day</td>
+</tr>
+<tr>
+<td><code>returned_at</code></td>
+<td>timestamptz</td>
+<td>null while open</td>
+</tr>
+<tr>
+<td><code>renewal_count</code></td>
+<td>int</td>
+<td></td>
+</tr>
+<tr>
+<td><code>return_requested_at</code></td>
+<td>timestamptz</td>
+<td>member asked for a desk return</td>
+</tr>
+<tr>
+<td><code>copy_id</code></td>
+<td>text → copies</td>
+<td><code>ON DELETE SET NULL</code>; null on very old records</td>
+</tr>
+<tr>
+<td><code>issued_by</code></td>
+<td>text</td>
+<td>staff user id</td>
+</tr>
+</tbody></table></div>
+<p>Indexes:</p>
+<ul>
+<li><code>loans_user_idx</code>, <code>loans_book_idx</code></li>
+<li><code>loans_issued_idx</code>, <code>loans_returned_idx</code></li>
+<li><code>loans_open_idx</code> on <code>due_at</code> where <code>returned_at IS NULL</code></li>
+<li><strong><code>loans_one_active_copy</code></strong> unique on <code>(user_id, book_id)</code> where <code>returned_at IS NULL</code></li>
+</ul>
+<p>The last index is the database-level guarantee that a member cannot hold two open copies of one title, even if two desks race.</p>
+<h3 id="36-reservations"><a class="anchor" href="#36-reservations" aria-label="Link to this section">#</a>3.6 <code>reservations</code></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>id</code></td>
+<td>text PK</td>
+<td></td>
+</tr>
+<tr>
+<td><code>book_id</code>, <code>user_id</code></td>
+<td>text</td>
+<td>cascade</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>timestamptz</td>
+<td>queue order</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>text</td>
+<td><code>waiting</code>, <code>ready</code>, <code>fulfilled</code>, <code>cancelled</code>, <code>expired</code></td>
+</tr>
+<tr>
+<td><code>notified_at</code></td>
+<td>timestamptz</td>
+<td>when told a copy is held</td>
+</tr>
+<tr>
+<td><code>hold_expires_at</code></td>
+<td>timestamptz</td>
+<td>pickup deadline</td>
+</tr>
+<tr>
+<td><code>resolved_at</code></td>
+<td>timestamptz</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p>Indexes: <code>(book_id, status)</code>, <code>user_id</code>, and <strong><code>reservations_one_open</code></strong> unique on <code>(user_id, book_id)</code> where status is <code>waiting</code> or <code>ready</code>.</p>
+<h3 id="37-fines"><a class="anchor" href="#37-fines" aria-label="Link to this section">#</a>3.7 <code>fines</code></h3>
+<p>Financial records intentionally survive book deletion, so <code>loan_id</code> and <code>book_id</code> are plain columns without foreign keys.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>id</code></td>
+<td>text PK</td>
+<td></td>
+</tr>
+<tr>
+<td><code>user_id</code></td>
+<td>text → users</td>
+<td>cascade</td>
+</tr>
+<tr>
+<td><code>loan_id</code></td>
+<td>text</td>
+<td>nullable</td>
+</tr>
+<tr>
+<td><code>book_id</code></td>
+<td>text</td>
+<td>nullable</td>
+</tr>
+<tr>
+<td><code>amount</code></td>
+<td>numeric(10,2)</td>
+<td>current amount, ≥ 0</td>
+</tr>
+<tr>
+<td><code>original_amount</code></td>
+<td>numeric(10,2)</td>
+<td>audit value</td>
+</tr>
+<tr>
+<td><code>days_overdue</code></td>
+<td>int</td>
+<td></td>
+</tr>
+<tr>
+<td><code>reason</code></td>
+<td>text</td>
+<td></td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>text</td>
+<td><code>pending</code>, <code>paid</code>, <code>waived</code></td>
+</tr>
+<tr>
+<td><code>created_at</code>, <code>resolved_at</code></td>
+<td>timestamptz</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p>Indexes on <code>user_id</code> and <code>created_at</code>.</p>
+<h3 id="38-reviews"><a class="anchor" href="#38-reviews" aria-label="Link to this section">#</a>3.8 <code>reviews</code></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>id</code></td>
+<td>text PK</td>
+<td></td>
+</tr>
+<tr>
+<td><code>book_id</code>, <code>user_id</code></td>
+<td>text</td>
+<td>cascade</td>
+</tr>
+<tr>
+<td><code>rating</code></td>
+<td>int</td>
+<td>1–5</td>
+</tr>
+<tr>
+<td><code>comment</code></td>
+<td>text</td>
+<td></td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>timestamptz</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p>Unique on <code>(book_id, user_id)</code> — one review per member per title. A member can only review a book they have borrowed.</p>
+<h3 id="39-wishlist"><a class="anchor" href="#39-wishlist" aria-label="Link to this section">#</a>3.9 <code>wishlist</code></h3>
+<p><code>(user_id, book_id)</code> composite PK, both cascade, plus <code>added_at</code>. This is the “Want to Read” list.</p>
+<h3 id="310-notifications"><a class="anchor" href="#310-notifications" aria-label="Link to this section">#</a>3.10 <code>notifications</code></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>id</code></td>
+<td>text PK</td>
+<td></td>
+</tr>
+<tr>
+<td><code>user_id</code></td>
+<td>text → users</td>
+<td>cascade</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>text</td>
+<td><code>due_soon</code>, <code>overdue</code>, <code>hold_ready</code>, <code>fine</code>, <code>info</code></td>
+</tr>
+<tr>
+<td><code>title</code>, <code>message</code></td>
+<td>text</td>
+<td></td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>timestamptz</td>
+<td></td>
+</tr>
+<tr>
+<td><code>read</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>book_id</code></td>
+<td>text</td>
+<td>optional</td>
+</tr>
+<tr>
+<td><code>dedupe_key</code></td>
+<td>text</td>
+<td>prevents duplicate system alerts</td>
+</tr>
+</tbody></table></div>
+<p>Index on <code>user_id</code>. <code>book_id</code> and <code>dedupe_key</code> are omitted from the API object when null.</p>
+<h3 id="311-activity"><a class="anchor" href="#311-activity" aria-label="Link to this section">#</a>3.11 <code>activity</code></h3>
+<p>Append-only audit trail, trimmed to the latest 100 entries in the snapshot.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>id</code></td>
+<td>text PK</td>
+<td></td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>text</td>
+<td>e.g. <code>loan_issued</code>, <code>fine_collected</code></td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td>text</td>
+<td>human-readable</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>timestamptz</td>
+<td></td>
+</tr>
+<tr>
+<td><code>actor_id</code></td>
+<td>text</td>
+<td>staff member, nullable</td>
+</tr>
+</tbody></table></div>
+<p>Index on <code>created_at DESC</code>. <code>appendOnly: true</code> in the repository means rows are never deleted by <code>saveDiff</code>.</p>
+<h3 id="312-settings"><a class="anchor" href="#312-settings" aria-label="Link to this section">#</a>3.12 <code>settings</code></h3>
+<p>A single row (<code>id = 1</code>) containing the <code>LibrarySettings</code> JSON:</p>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;policies&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;group&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;student&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;material&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;text&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;max&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">3</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;days&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">10</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;renewable&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span> <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;maxRenewals&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;dailyLateFee&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;fineBlockThreshold&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">50</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;holdWindowDays&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">3</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;closedWeekdays&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-number">0</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;openHour&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">10</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;closeHour&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">17</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;holidays&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;date&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2026-10-02&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Gandhi Jayanti&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p><code>server/db/repo.ts</code> merges stored settings over <code>DEFAULT_SETTINGS</code>, so newly added settings keys get defaults.</p>
+<h3 id="313-visits-reading-room"><a class="anchor" href="#313-visits-reading-room" aria-label="Link to this section">#</a>3.13 <code>visits</code> (reading room)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>id</code></td>
+<td>text PK</td>
+<td></td>
+</tr>
+<tr>
+<td><code>user_id</code></td>
+<td>text → users</td>
+<td>cascade</td>
+</tr>
+<tr>
+<td><code>entered_at</code></td>
+<td>timestamptz</td>
+<td></td>
+</tr>
+<tr>
+<td><code>left_at</code></td>
+<td>timestamptz</td>
+<td>null while inside</td>
+</tr>
+</tbody></table></div>
+<p>Indexes on <code>entered_at</code> and <code>user_id</code>. Stale visits from previous days are closed automatically at 17:00 IST by <code>roomState()</code>.</p>
+<h3 id="314-email_prefs"><a class="anchor" href="#314-email_prefs" aria-label="Link to this section">#</a>3.14 <code>email_prefs</code></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>user_id</code></td>
+<td>text PK → users</td>
+<td>cascade</td>
+</tr>
+<tr>
+<td><code>opt_in</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>token</code></td>
+<td>text unique</td>
+<td>unsubscribe token</td>
+</tr>
+<tr>
+<td><code>decided_at</code></td>
+<td>timestamptz</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p>No row means the member has not been asked yet. The token is regenerated when the preference is set.</p>
+<h3 id="315-outbox"><a class="anchor" href="#315-outbox" aria-label="Link to this section">#</a>3.15 <code>outbox</code></h3>
+<p>Every e-mail the library would send.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>id</code></td>
+<td>text PK</td>
+<td></td>
+</tr>
+<tr>
+<td><code>user_id</code></td>
+<td>text → users</td>
+<td>cascade</td>
+</tr>
+<tr>
+<td><code>to_email</code></td>
+<td>text</td>
+<td></td>
+</tr>
+<tr>
+<td><code>subject</code>, <code>body</code></td>
+<td>text</td>
+<td>body includes unsubscribe link</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td>text</td>
+<td>notification type</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>timestamptz</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p>Indexes on <code>(user_id, created_at DESC)</code> and <code>created_at DESC</code>. Demo mode never sends; production can integrate a mail provider in <code>queueEmails</code>.</p>
+<h3 id="316-book_requests"><a class="anchor" href="#316-book_requests" aria-label="Link to this section">#</a>3.16 <code>book_requests</code></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>id</code></td>
+<td>text PK</td>
+<td></td>
+</tr>
+<tr>
+<td><code>user_id</code></td>
+<td>text → users</td>
+<td>cascade</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td>text</td>
+<td></td>
+</tr>
+<tr>
+<td><code>author</code>, <code>note</code></td>
+<td>text</td>
+<td></td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>text</td>
+<td><code>open</code>, <code>ordered</code>, <code>added</code>, <code>declined</code></td>
+</tr>
+<tr>
+<td><code>response</code></td>
+<td>text</td>
+<td>librarian reply</td>
+</tr>
+<tr>
+<td><code>created_at</code>, <code>resolved_at</code></td>
+<td>timestamptz</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p>Members may have at most five open requests (enforced in the action).</p>
+<h3 id="317-notices"><a class="anchor" href="#317-notices" aria-label="Link to this section">#</a>3.17 <code>notices</code></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>id</code></td>
+<td>text PK</td>
+<td></td>
+</tr>
+<tr>
+<td><code>title</code>, <code>body</code></td>
+<td>text</td>
+<td></td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>timestamptz</td>
+<td></td>
+</tr>
+<tr>
+<td><code>expires_at</code></td>
+<td>timestamptz</td>
+<td>nullable</td>
+</tr>
+<tr>
+<td><code>author_id</code></td>
+<td>text</td>
+<td>staff id</td>
+</tr>
+</tbody></table></div>
+<p>Index on <code>created_at DESC</code>.</p>
+<h3 id="318-schema_migrations"><a class="anchor" href="#318-schema_migrations" aria-label="Link to this section">#</a>3.18 <code>schema_migrations</code></h3>
+<p><code>version int PK</code>, <code>name text</code>, <code>applied_at timestamptz</code>. Written by the migration runner.</p>
+<hr>
+<h2 id="4-working-window"><a class="anchor" href="#4-working-window" aria-label="Link to this section">#</a>4. Working window</h2>
+<p>The engine does not load all history on every request. <code>TABLES</code> in <code>server/db/repo.ts</code> defines what is loaded:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Loaded rows</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>users</code></td>
+<td>status <code>active</code> or <code>suspended</code> (includes staff)</td>
+</tr>
+<tr>
+<td><code>books</code></td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>copies</code></td>
+<td>all (server-side only; not sent to the browser)</td>
+</tr>
+<tr>
+<td><code>loans</code></td>
+<td>open, or returned in the last 60 days, or owned by the acting user; only for active/suspended users</td>
+</tr>
+<tr>
+<td><code>reservations</code></td>
+<td>waiting/ready, or resolved in the last 60 days, or owned by the actor</td>
+</tr>
+<tr>
+<td><code>fines</code></td>
+<td>pending, or resolved in the last 90 days, or owned by the actor</td>
+</tr>
+<tr>
+<td><code>reviews</code></td>
+<td>reviews by active/suspended users</td>
+</tr>
+<tr>
+<td><code>wishlist</code></td>
+<td>entries for active/suspended users</td>
+</tr>
+<tr>
+<td><code>notifications</code></td>
+<td>last 45 days, or owned by the actor</td>
+</tr>
+<tr>
+<td><code>activity</code></td>
+<td>latest 100 entries</td>
+</tr>
+<tr>
+<td><code>settings</code></td>
+<td>row 1</td>
+</tr>
+</tbody></table></div>
+<p>Full history remains in the database for analytics. If an archive feature needed older rows, it would query the database directly rather than widen this window.</p>
+<hr>
+<h2 id="5-reading-and-writing"><a class="anchor" href="#5-reading-and-writing" aria-label="Link to this section">#</a>5. Reading and writing</h2>
+<h3 id="51-loadstateactorid"><a class="anchor" href="#51-loadstateactorid" aria-label="Link to this section">#</a>5.1 <code>loadState(actorId)</code></h3>
+<ol>
+<li>For each <code>TableSpec</code>, builds <code>SELECT &lt;columns&gt; FROM &lt;table&gt; [WHERE ...] ORDER BY ... [LIMIT ...]</code>.</li>
+<li>Passes <code>actorId</code> when the <code>WHERE</code> clause references <code>$1</code>.</li>
+<li>Maps database values to domain values:<ul>
+<li>timestamps → ISO strings,</li>
+<li>numerics/ints → numbers,</li>
+<li>jsonb → parsed objects,</li>
+<li>optional notification fields omitted when null.</li>
+</ul>
+</li>
+<li>Records each row as <code>primaryKey → JSON.stringify(values)</code> in a snapshot map.</li>
+<li>Loads settings and merges defaults.</li>
+</ol>
+<h3 id="52-savediffbefore-after"><a class="anchor" href="#52-savediffbefore-after" aria-label="Link to this section">#</a>5.2 <code>saveDiff(before, after)</code></h3>
+<ol>
+<li>Upserts in parent-first table order (<code>users</code>, <code>books</code>, <code>copies</code>, <code>loans</code>, …).</li>
+<li>Skips rows whose serialized values are identical.</li>
+<li>Deletes rows that disappeared, in child-first reverse order, except append-only <code>activity</code>.</li>
+<li>Writes settings if changed.</li>
+<li>Returns the number of rows touched.</li>
+</ol>
+<p><code>saveDiff</code> runs inside the same transaction as the action. A thrown error rolls back everything.</p>
+<h3 id="53-insertall"><a class="anchor" href="#53-insertall" aria-label="Link to this section">#</a>5.3 <code>insertAll</code></h3>
+<p>Used by seeding and demo reset. It batches rows (chunked to stay under parameter limits) and uses <code>ON CONFLICT DO NOTHING</code>, then upserts settings. Visits are inserted separately in chunks of 5,000.</p>
+<hr>
+<h2 id="6-constraints-as-a-second-line-of-defence"><a class="anchor" href="#6-constraints-as-a-second-line-of-defence" aria-label="Link to this section">#</a>6. Constraints as a second line of defence</h2>
+<p>Application rules are primary; the database independently refuses invalid states:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Constraint</th>
+<th>Prevents</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>loans_one_active_copy</code></td>
+<td>two open loans of the same title for one member</td>
+</tr>
+<tr>
+<td><code>reservations_one_open</code></td>
+<td>duplicate open reservations</td>
+</tr>
+<tr>
+<td><code>books_copies_sane</code></td>
+<td>negative or over-total stock</td>
+</tr>
+<tr>
+<td><code>users_email_key</code> / roll / reg unique indexes</td>
+<td>duplicate identifiers</td>
+</tr>
+<tr>
+<td><code>books_isbn_key</code></td>
+<td>duplicate ISBN</td>
+</tr>
+<tr>
+<td><code>reviews (book_id, user_id)</code> unique</td>
+<td>multiple reviews by one member</td>
+</tr>
+<tr>
+<td>check constraints on roles, statuses, ratings, amounts</td>
+<td>invalid enum-like values</td>
+</tr>
+<tr>
+<td>foreign keys with cascade / set null</td>
+<td>orphaned rows, except intentional financial history</td>
+</tr>
+</tbody></table></div>
+<p>The server suite deliberately attempts a duplicate active loan and a negative stock update directly through SQL to prove these constraints work.</p>
+<hr>
+<h2 id="7-bootstrap-and-reset"><a class="anchor" href="#7-bootstrap-and-reset" aria-label="Link to this section">#</a>7. Bootstrap and reset</h2>
+<h3 id="demo-mode-demo_mode-not-false"><a class="anchor" href="#demo-mode-demo_mode-not-false" aria-label="Link to this section">#</a>Demo mode (<code>DEMO_MODE</code> not <code>false</code>)</h3>
+<p><code>bootstrap()</code>:</p>
+<ol>
+<li>takes <code>pg_advisory_xact_lock(727001)</code>,</li>
+<li>returns if <code>users</code> is non-empty,</li>
+<li>generates the demo library,</li>
+<li>inserts all domain tables, visits, settings,</li>
+<li>hashes and inserts demo credentials (fast bcrypt cost).</li>
+</ol>
+<p><code>resetDemo(tx)</code> truncates all domain tables, <code>settings</code>, <code>credentials</code> and <code>visits</code>, then seeds again. It can be triggered from <strong>Profile → Reset demo data</strong> or <code>npm run db:reset</code> (which deletes the PGlite folder so the next start recreates everything).</p>
+<h3 id="production-mode-demo_modefalse"><a class="anchor" href="#production-mode-demo_modefalse" aria-label="Link to this section">#</a>Production mode (<code>DEMO_MODE=false</code>)</h3>
+<p><code>bootstrap()</code> creates one librarian:</p>
+<ul>
+<li><code>id = &quot;u-admin&quot;</code> (only for the first account),</li>
+<li>e-mail, password and optional name from <code>ADMIN_EMAIL</code>, <code>ADMIN_PASSWORD</code>, <code>ADMIN_NAME</code>,</li>
+<li>normal bcrypt cost,</li>
+<li>no demo books or members.</li>
+</ul>
+<p>The database is otherwise empty. Enrol real members and import the catalogue through the UI.</p>
+<hr>
+<h2 id="8-backup-and-restore"><a class="anchor" href="#8-backup-and-restore" aria-label="Link to this section">#</a>8. Backup and restore</h2>
+<h3 id="hosted-postgres"><a class="anchor" href="#hosted-postgres" aria-label="Link to this section">#</a>Hosted Postgres</h3>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-bash">pg_dump --format=custom --no-owner --file=lms.dump <span class="hljs-string">&quot;<span class="hljs-variable">$DATABASE_URL</span>&quot;</span>
+pg_restore --clean --if-exists --no-owner --dbname=<span class="hljs-string">&quot;<span class="hljs-variable">$DATABASE_URL</span>&quot;</span> lms.dump</code></pre></div>
+<p>Schedule backups at the provider or with cron. Include the <code>credentials</code>, <code>settings</code>, <code>activity</code> and <code>outbox</code> tables; a domain-only dump would lock everyone out.</p>
+<h3 id="pglite"><a class="anchor" href="#pglite" aria-label="Link to this section">#</a>PGlite</h3>
+<ol>
+<li>Stop the server (the folder must not be open).</li>
+<li>Copy <code>.data/pglite</code> somewhere safe.</li>
+<li>To restore, replace the folder while the server is stopped.</li>
+</ol>
+<p><code>npm run db:reset</code> deletes the local database and is irreversible.</p>
+<hr>
+<h2 id="9-inspecting-the-data"><a class="anchor" href="#9-inspecting-the-data" aria-label="Link to this section">#</a>9. Inspecting the data</h2>
+<p>With PGlite there is no external <code>psql</code> server. Use a short script:</p>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-bash">npx tsx -e <span class="hljs-string">&quot;import {getDb} from &#x27;./server/db/client&#x27;; const db=await getDb(); console.log((await db.query(&#x27;select count(*)::int as n from books&#x27;)).rows)&quot;</span></code></pre></div>
+<p>For hosted Postgres use <code>psql</code> normally.</p>
+<p>Useful queries:</p>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-sql"><span class="hljs-comment">-- open loans with borrower and title</span>
+<span class="hljs-keyword">SELECT</span> u.name, b.title, l.due_at
+<span class="hljs-keyword">FROM</span> loans l <span class="hljs-keyword">JOIN</span> users u <span class="hljs-keyword">ON</span> u.id <span class="hljs-operator">=</span> l.user_id <span class="hljs-keyword">JOIN</span> books b <span class="hljs-keyword">ON</span> b.id <span class="hljs-operator">=</span> l.book_id
+<span class="hljs-keyword">WHERE</span> l.returned_at <span class="hljs-keyword">IS</span> <span class="hljs-keyword">NULL</span> <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> l.due_at;
+
+<span class="hljs-comment">-- stock reconciliation</span>
+<span class="hljs-keyword">SELECT</span> b.id, b.total_copies, b.available_copies,
+       <span class="hljs-built_in">count</span>(c.id) <span class="hljs-keyword">FILTER</span> (<span class="hljs-keyword">WHERE</span> c.status <span class="hljs-keyword">IN</span> (<span class="hljs-string">&#x27;available&#x27;</span>,<span class="hljs-string">&#x27;on_loan&#x27;</span>)) <span class="hljs-keyword">AS</span> usable
+<span class="hljs-keyword">FROM</span> books b <span class="hljs-keyword">LEFT</span> <span class="hljs-keyword">JOIN</span> copies c <span class="hljs-keyword">ON</span> c.book_id <span class="hljs-operator">=</span> b.id
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> b.id <span class="hljs-keyword">HAVING</span> b.total_copies <span class="hljs-operator">&lt;&gt;</span> <span class="hljs-built_in">count</span>(c.id) <span class="hljs-keyword">FILTER</span> (<span class="hljs-keyword">WHERE</span> c.status <span class="hljs-keyword">IN</span> (<span class="hljs-string">&#x27;available&#x27;</span>,<span class="hljs-string">&#x27;on_loan&#x27;</span>));
+
+<span class="hljs-comment">-- pending fines by member</span>
+<span class="hljs-keyword">SELECT</span> u.name, <span class="hljs-built_in">sum</span>(f.amount) <span class="hljs-keyword">AS</span> owed
+<span class="hljs-keyword">FROM</span> fines f <span class="hljs-keyword">JOIN</span> users u <span class="hljs-keyword">ON</span> u.id <span class="hljs-operator">=</span> f.user_id
+<span class="hljs-keyword">WHERE</span> f.status <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;pending&#x27;</span> <span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> u.name <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> owed <span class="hljs-keyword">DESC</span>;</code></pre></div>
+<hr>
+<h2 id="10-adding-a-table-or-column"><a class="anchor" href="#10-adding-a-table-or-column" aria-label="Link to this section">#</a>10. Adding a table or column</h2>
+<ol>
+<li>Append a migration to <code>MIGRATIONS</code> with the next version.</li>
+<li>Add the property to the matching domain type in <code>types/library.ts</code>.</li>
+<li>Add the column mapping to the relevant <code>TableSpec</code> in <code>server/db/repo.ts</code> (<code>c(&quot;propName&quot;, &quot;kind&quot;)</code>).</li>
+<li>If it is a new table, add a <code>TableSpec</code> in parent-first order and include it in <code>LibraryData</code> (or handle it as an “extra” outside the snapshot).</li>
+<li>Update seed generation if demo mode should include data.</li>
+<li>Update <code>resetDemo</code> truncation if the table is seeded.</li>
+<li>Add a verification case.</li>
+<li>Run <code>npm run typecheck</code>, <code>npm run verify</code>, <code>npm run verify:server</code>.</li>
+</ol>
+<p>For an “extra” feature that does not need engine rules (like notices), skip the snapshot and query the table directly through <code>Queryable</code>, as <code>server/extras.ts</code> does.</p>
+
+        <nav class="doc-pager" aria-label="Previous and next document">
+          <a class="doc-pager-link prev" href="./development.html"><span>Previous</span><strong>← Development</strong></a>
+          <a class="doc-pager-link next" href="./api.html"><span>Next</span><strong>HTTP API →</strong></a>
+        </nav>
+        <p class="doc-source">
+          Found a mistake? The authoritative source is
+          <a href="https://github.com/Birendra-Nath-Nandi/library-management-system/blob/main/docs/DATABASE.md" target="_blank" rel="noreferrer">docs/DATABASE.md</a>.
+        </p>
+      </article>
+
+      <aside class="doc-toc" aria-label="On this page">
+        <p class="doc-nav-label">On this page</p>
+        <ul><li><a href="#1-connection-and-lifecycle">1. Connection and lifecycle</a></li><li><a href="#2-migrations">2. Migrations</a></li><li><a href="#3-effective-schema">3. Effective schema</a></li><li><a href="#4-working-window">4. Working window</a></li><li><a href="#5-reading-and-writing">5. Reading and writing</a></li><li><a href="#6-constraints-as-a-second-line-of-defence">6. Constraints as a second line of defence</a></li><li><a href="#7-bootstrap-and-reset">7. Bootstrap and reset</a></li><li><a href="#8-backup-and-restore">8. Backup and restore</a></li><li><a href="#9-inspecting-the-data">9. Inspecting the data</a></li><li><a href="#10-adding-a-table-or-column">10. Adding a table or column</a></li></ul>
+      </aside>
+    </main>
+
+    <footer class="doc-footer">
+      <div class="wrap">
+        <p>© 2026 Birendra Nath Nandi and Team. Source available for study — credit the authors and ask before reuse.</p>
+        <p><a href="../index.html">Showcase</a> · <a href="./index.html">Documentation</a> · <a href="https://github.com/Birendra-Nath-Nandi/library-management-system" target="_blank" rel="noreferrer">GitHub</a></p>
+      </div>
+    </footer>
+
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-github" viewBox="0 0 24 24">
+        <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+        <path d="M9 18c-4.51 2-5-2-7-2" />
+      </symbol>
+    </svg>
+    <script src="../doc.js" defer></script>
+  </body>
+</html>

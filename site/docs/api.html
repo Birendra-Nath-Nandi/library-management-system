@@ -1,0 +1,956 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HTTP API reference — MIT Central Library docs</title>
+    <meta name="description" content="Every route, action, argument schema, response shape and permission in one reference." />
+    <meta name="theme-color" content="#f5f6f9" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../assets/fonts/public-sans-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../assets/fonts/spectral-500.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../assets/vendor/hljs.css" />
+    <link rel="stylesheet" href="../doc.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body class="doc-page">
+    <a class="skip" href="#doc-main">Skip to content</a>
+    <header class="nav scrolled doc-nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="../index.html">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <rect width="40" height="40" rx="10" fill="#7a1f36" />
+            <rect x="9" y="11" width="6" height="19" rx="1" fill="#f7f1e6" />
+            <rect x="17" y="7" width="6" height="23" rx="1" fill="#c9963f" />
+            <rect x="25.2" y="12" width="6" height="18" rx="1" transform="rotate(8 28 30)" fill="#f7f1e6" />
+            <rect x="7" y="31.5" width="26" height="2" rx="1" fill="#f7f1e6" opacity=".7" />
+          </svg>
+          <span class="brand-text">
+            <strong>MIT Library</strong>
+            <small>Documentation</small>
+          </span>
+        </a>
+        <nav class="nav-links doc-nav-links" aria-label="Documentation">
+          <a href="./index.html">All docs</a>
+          <a href="../index.html#architecture">Architecture</a>
+          <a href="../index.html#workflows">Workflows</a>
+          <a href="../index.html#docs">Docs hub</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="btn btn-outline btn-sm nav-github" href="https://github.com/Birendra-Nath-Nandi/library-management-system" target="_blank" rel="noreferrer" aria-label="GitHub repository">
+            <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
+            <span>GitHub</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="doc-shell wrap" id="doc-main">
+      <aside class="doc-side" aria-label="All documents">
+        <a class="doc-back" href="../index.html">← Back to the showcase</a>
+        <div class="doc-nav-group">
+        <p class="doc-nav-label">Start here</p>
+        <ul><li><a href="./index.html">Documentation index</a></li><li><a href="./project-overview.html">Project overview</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Understand</p>
+        <ul><li><a href="./architecture.html">Architecture</a></li><li><a href="./workflows.html">Workflows</a></li><li><a href="./user-guide.html">User guide</a></li><li><a href="./demo-data.html">What is real</a></li><li><a href="./phase-history.html">Phase history</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Run &amp; deploy</p>
+        <ul><li><a href="./setup.html">Setup</a></li><li><a href="./configuration.html">Configuration</a></li><li><a href="./deployment.html">Deployment</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Build &amp; operate</p>
+        <ul><li><a href="./development.html">Development</a></li><li><a href="./database.html">Database</a></li><li><a href="./api.html" aria-current="page">HTTP API</a></li><li><a href="./testing.html">Testing</a></li><li><a href="./security.html">Security</a></li><li><a href="./dependencies.html">Dependencies</a></li><li><a href="./contributing.html">Contributing</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Licence</p>
+        <ul><li><a href="./licensing.html">Licensing</a></li><li><a href="./license.html">Licence text</a></li></ul>
+      </div>
+        <p class="doc-licence">Source-available until grading. Please credit <strong>Birendra Nath Nandi and Team</strong>.</p>
+      </aside>
+
+      <article class="doc-article">
+        <nav class="doc-crumbs" aria-label="Breadcrumb">
+          <a href="../index.html">Showcase</a><span aria-hidden="true">/</span>
+          <a href="./index.html">Docs</a><span aria-hidden="true">/</span>
+          <span>Build &amp; operate</span>
+        </nav>
+        <details class="doc-mobile-docs">
+          <summary>All documents</summary>
+          <div class="doc-nav-group">
+        <p class="doc-nav-label">Start here</p>
+        <ul><li><a href="./index.html">Documentation index</a></li><li><a href="./project-overview.html">Project overview</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Understand</p>
+        <ul><li><a href="./architecture.html">Architecture</a></li><li><a href="./workflows.html">Workflows</a></li><li><a href="./user-guide.html">User guide</a></li><li><a href="./demo-data.html">What is real</a></li><li><a href="./phase-history.html">Phase history</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Run &amp; deploy</p>
+        <ul><li><a href="./setup.html">Setup</a></li><li><a href="./configuration.html">Configuration</a></li><li><a href="./deployment.html">Deployment</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Build &amp; operate</p>
+        <ul><li><a href="./development.html">Development</a></li><li><a href="./database.html">Database</a></li><li><a href="./api.html" aria-current="page">HTTP API</a></li><li><a href="./testing.html">Testing</a></li><li><a href="./security.html">Security</a></li><li><a href="./dependencies.html">Dependencies</a></li><li><a href="./contributing.html">Contributing</a></li></ul>
+      </div><div class="doc-nav-group">
+        <p class="doc-nav-label">Licence</p>
+        <ul><li><a href="./licensing.html">Licensing</a></li><li><a href="./license.html">Licence text</a></li></ul>
+      </div>
+        </details>
+        <h1 id="http-api-reference">HTTP API reference</h1>
+<p>The browser talks to the server through a small JSON API. Mutating operations are named <strong>actions</strong> posted to <code>/api/actions/&lt;name&gt;</code>; reads use dedicated routes.</p>
+<p>All routes use the Node runtime, are dynamic and send <code>Cache-Control: no-store</code>.</p>
+<ul>
+<li>Base URL locally: <code>http://localhost:3000</code></li>
+<li>Session: <code>lms_session</code> httpOnly cookie set by sign-in</li>
+<li>Request body: JSON</li>
+<li>Response body: JSON</li>
+</ul>
+<p>Related: <a href="architecture.html#4-request-lifecycle">ARCHITECTURE.md</a>, <a href="security.html">SECURITY.md</a>, <a href="workflows.html">WORKFLOWS.md</a>.</p>
+<hr>
+<h2 id="1-endpoint-summary"><a class="anchor" href="#1-endpoint-summary" aria-label="Link to this section">#</a>1. Endpoint summary</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Access</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>GET</code></td>
+<td><code>/api/state</code></td>
+<td>any (returns unauthenticated snapshot)</td>
+<td>Full role-scoped snapshot, gzip when accepted</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/auth/login</code></td>
+<td>public</td>
+<td>Sign in with roll number or e-mail</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/auth/demo</code></td>
+<td>demo mode</td>
+<td>One-click librarian/student/faculty sign-in</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/auth/logout</code></td>
+<td>signed in</td>
+<td>Clear the session cookie</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/actions/[name]</code></td>
+<td>signed in</td>
+<td>Run a named mutation</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/copies?bookId=…</code></td>
+<td>staff</td>
+<td>List every copy of a title</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/copies?barcode=…</code></td>
+<td>staff</td>
+<td>Find one copy by barcode</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/extras/prefs</code></td>
+<td>signed in</td>
+<td>Own e-mail preference</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/extras/notices?all=1</code></td>
+<td>signed in</td>
+<td>Active notices (staff can include expired)</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/extras/requests</code></td>
+<td>signed in</td>
+<td>Book requests (own or all for staff)</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/extras/outbox</code></td>
+<td>signed in</td>
+<td>E-mails (own or all for staff)</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/extras/room</code></td>
+<td>staff</td>
+<td>Reading-room state</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/extras/rollover</code></td>
+<td>staff</td>
+<td>Semester rollover preview counts</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/analytics?…</code></td>
+<td>staff (<code>admin</code> role)</td>
+<td>Analytics report</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/isbn?isbn=…</code></td>
+<td>staff (<code>admin</code> role)</td>
+<td>Look up book metadata by ISBN</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/unsubscribe</code></td>
+<td>public (token)</td>
+<td>Turn off e-mail copies</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/unsubscribe/[token]</code></td>
+<td>public page</td>
+<td>Unsubscribe confirmation UI</td>
+</tr>
+</tbody></table></div>
+<p>Permissions in the table are the outer layer. The domain engine enforces additional rules (for example, members may only act on their own records).</p>
+<hr>
+<h2 id="2-authentication"><a class="anchor" href="#2-authentication" aria-label="Link to this section">#</a>2. Authentication</h2>
+<h3 id="post-apiauthlogin"><a class="anchor" href="#post-apiauthlogin" aria-label="Link to this section">#</a><code>POST /api/auth/login</code></h3>
+<p>Body:</p>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-json"><span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;email&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;15800123014&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;password&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;14052003&quot;</span> <span class="hljs-punctuation">}</span></code></pre></div>
+<p><code>email</code> accepts a university roll number or an e-mail address.</p>
+<p>Success <code>200</code>:</p>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;ok&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;snapshot&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;authenticated&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;demoMode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;mustChangePassword&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;data&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;...&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;scoped library&quot;</span> <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>The response sets <code>lms_session</code>.</p>
+<p>Errors:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Body</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>400</code></td>
+<td><code>{ &quot;ok&quot;: false, &quot;error&quot;: &quot;Enter your email and password.&quot; }</code></td>
+<td>missing/invalid body</td>
+</tr>
+<tr>
+<td><code>401</code></td>
+<td><code>{ &quot;ok&quot;: false, &quot;error&quot;: &quot;Incorrect email or password.&quot; }</code></td>
+<td>bad credentials</td>
+</tr>
+<tr>
+<td><code>403</code></td>
+<td><code>{ &quot;ok&quot;: false, &quot;error&quot;: &quot;Request blocked.&quot; }</code></td>
+<td>cross-origin request</td>
+</tr>
+<tr>
+<td><code>429</code></td>
+<td><code>{ &quot;ok&quot;: false, &quot;error&quot;: &quot;Too many attempts. Wait a few minutes and try again.&quot; }</code></td>
+<td>more than 8 failures per IP+identifier in 10 minutes</td>
+</tr>
+</tbody></table></div>
+<p>Rate limiting is in memory and per server process.</p>
+<h3 id="post-apiauthdemo"><a class="anchor" href="#post-apiauthdemo" aria-label="Link to this section">#</a><code>POST /api/auth/demo</code></h3>
+<p>Demo mode only. Body:</p>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-json"><span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;role&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;admin&quot;</span> <span class="hljs-punctuation">}</span></code></pre></div>
+<p>Allowed roles: <code>admin</code>, <code>member</code>, <code>faculty</code>.</p>
+<ul>
+<li><code>admin</code> → demo librarian (<code>u-admin</code>)</li>
+<li><code>member</code> → demo student (<code>u-s001</code>)</li>
+<li><code>faculty</code> → an active CSE faculty member with the most loans</li>
+</ul>
+<p>Returns <code>{ ok: true, snapshot }</code> and sets the session cookie. Returns <code>404</code> when demo mode is off or no suitable account exists.</p>
+<h3 id="post-apiauthlogout"><a class="anchor" href="#post-apiauthlogout" aria-label="Link to this section">#</a><code>POST /api/auth/logout</code></h3>
+<p>Clears the cookie. Returns <code>{ &quot;ok&quot;: true }</code>. Requires a same-origin request.</p>
+<h3 id="get-apistate"><a class="anchor" href="#get-apistate" aria-label="Link to this section">#</a><code>GET /api/state</code></h3>
+<p>Returns the <code>Snapshot</code> for the current cookie, or an unauthenticated snapshot:</p>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;authenticated&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;demoMode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;mustChangePassword&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;data&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">null</span></span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>When the client accepts gzip, the body is compressed (<code>Content-Encoding: gzip</code>). The store calls this on first load, every 60 seconds while visible, and when the tab regains focus.</p>
+<hr>
+<h2 id="3-running-actions"><a class="anchor" href="#3-running-actions" aria-label="Link to this section">#</a>3. Running actions</h2>
+<h3 id="post-apiactionsname"><a class="anchor" href="#post-apiactionsname" aria-label="Link to this section">#</a><code>POST /api/actions/[name]</code></h3>
+<p>Body:</p>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-json"><span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;args&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;argument 1&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;argument 2&quot;</span><span class="hljs-punctuation">]</span> <span class="hljs-punctuation">}</span></code></pre></div>
+<p>Action arguments are positional, matching the tuple schema in <code>server/actions.ts</code>. Missing trailing optional arguments are padded with <code>undefined</code> before validation.</p>
+<p>The signed-in user is always the actor. The server ignores any client-supplied identity for authorisation.</p>
+<p>Success <code>200</code>:</p>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;result&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;ok&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;data&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;...&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;action-specific&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;message&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Done.&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;patch&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;loans&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;upsert&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;...&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;changed loan&quot;</span> <span class="hljs-punctuation">}</span> <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;remove&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">]</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;books&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;upsert&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;...&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;changed book&quot;</span> <span class="hljs-punctuation">}</span> <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;remove&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">]</span> <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Demo reset and demo top-up return a full snapshot instead:</p>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-json"><span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;result&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;ok&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;data&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;message&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Demo data reset.&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;snapshot&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;...&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;...&quot;</span> <span class="hljs-punctuation">}</span> <span class="hljs-punctuation">}</span></code></pre></div>
+<p>Failure:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Body</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>400</code></td>
+<td><code>{ &quot;result&quot;: { &quot;ok&quot;: false, &quot;error&quot;: &quot;...&quot; } }</code></td>
+<td>Zod validation failed</td>
+</tr>
+<tr>
+<td><code>401</code></td>
+<td><code>{ &quot;result&quot;: { &quot;ok&quot;: false, &quot;error&quot;: &quot;Please sign in again.&quot; }, &quot;snapshot&quot;: { ... } }</code></td>
+<td>missing/expired session</td>
+</tr>
+<tr>
+<td><code>403</code></td>
+<td><code>{ &quot;result&quot;: { &quot;ok&quot;: false, &quot;error&quot;: &quot;Request blocked.&quot; } }</code></td>
+<td>cross-origin</td>
+</tr>
+<tr>
+<td><code>404</code></td>
+<td><code>{ &quot;result&quot;: { &quot;ok&quot;: false, &quot;error&quot;: &quot;Unknown action.&quot; } }</code></td>
+<td>unknown action name</td>
+</tr>
+<tr>
+<td><code>500</code></td>
+<td><code>{ &quot;result&quot;: { &quot;ok&quot;: false, &quot;error&quot;: &quot;Something went wrong on our side. Try again.&quot; } }</code></td>
+<td>unexpected error (logged)</td>
+</tr>
+</tbody></table></div>
+<p>Business-rule refusals return <code>200</code> with <code>result.ok = false</code> and a human-readable <code>error</code>. This lets the UI show a toast without treating every refusal as a transport error.</p>
+<h3 id="31-patch-format"><a class="anchor" href="#31-patch-format" aria-label="Link to this section">#</a>3.1 Patch format</h3>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-ts"><span class="hljs-keyword">interface</span> <span class="hljs-title class_">TablePatch</span> {
+  <span class="hljs-attr">upsert</span>: <span class="hljs-built_in">unknown</span>[];  <span class="hljs-comment">// new or changed rows (full row objects)</span>
+  <span class="hljs-attr">remove</span>: <span class="hljs-built_in">string</span>[];   <span class="hljs-comment">// primary keys to delete</span>
+}
+
+<span class="hljs-keyword">interface</span> <span class="hljs-title class_">Patch</span> {
+  <span class="hljs-attr">users</span>?: <span class="hljs-title class_">TablePatch</span>;
+  <span class="hljs-attr">books</span>?: <span class="hljs-title class_">TablePatch</span>;
+  <span class="hljs-attr">loans</span>?: <span class="hljs-title class_">TablePatch</span>;
+  <span class="hljs-attr">reservations</span>?: <span class="hljs-title class_">TablePatch</span>;
+  <span class="hljs-attr">fines</span>?: <span class="hljs-title class_">TablePatch</span>;
+  <span class="hljs-attr">reviews</span>?: <span class="hljs-title class_">TablePatch</span>;
+  <span class="hljs-attr">wishlist</span>?: <span class="hljs-title class_">TablePatch</span>;
+  <span class="hljs-attr">notifications</span>?: <span class="hljs-title class_">TablePatch</span>;
+  <span class="hljs-attr">activity</span>?: <span class="hljs-title class_">TablePatch</span>;
+  <span class="hljs-attr">settings</span>?: <span class="hljs-title class_">LibrarySettings</span>;
+}</code></pre></div>
+<ul>
+<li><code>wishlist</code> keys are <code>userId|bookId</code>; all other tables use <code>id</code>.</li>
+<li>New rows are appended for <code>users</code> and <code>reservations</code> and prepended for the rest, matching the server ordering.</li>
+<li>The patch is derived from the actor’s scoped view, so it never leaks another member’s private data.</li>
+</ul>
+<hr>
+<h2 id="4-action-catalog"><a class="anchor" href="#4-action-catalog" aria-label="Link to this section">#</a>4. Action catalog</h2>
+<p>Arguments are shown in order. Types refer to <code>types/library.ts</code> and <code>lib/schemas.ts</code>.</p>
+<h3 id="41-members-and-enrolment"><a class="anchor" href="#41-members-and-enrolment" aria-label="Link to this section">#</a>4.1 Members and enrolment</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Arguments</th>
+<th>Who</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>addMember</code></td>
+<td><code>[NewMemberInput]</code></td>
+<td>staff</td>
+<td>Enrol one member; returns the user and temporary password</td>
+</tr>
+<tr>
+<td><code>importMembers</code></td>
+<td><code>[[NewMemberInput]]</code></td>
+<td>staff</td>
+<td>1–100 rows per call (UI batches 40); returns created users and failed row indexes; passwords are not returned in bulk</td>
+</tr>
+<tr>
+<td><code>updateMember</code></td>
+<td><code>[userId, MemberPatch]</code></td>
+<td>staff</td>
+<td>Editable subset: name, email, tier, phone, goal, department, semester, roll, registration, gender. Extra fields stripped</td>
+</tr>
+<tr>
+<td><code>setMemberStatus</code></td>
+<td><code>[userId, &quot;active&quot; | &quot;suspended&quot;]</code></td>
+<td>staff</td>
+<td>Librarian accounts cannot be suspended</td>
+</tr>
+<tr>
+<td><code>changePassword</code></td>
+<td><code>[currentPassword, newPassword]</code></td>
+<td>signed in</td>
+<td>Minimum 6 characters; bumps token version and refreshes the caller’s cookie</td>
+</tr>
+</tbody></table></div>
+<p><code>NewMemberInput</code>:</p>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-ts">{
+  <span class="hljs-attr">name</span>: <span class="hljs-built_in">string</span>;
+  <span class="hljs-attr">email</span>: <span class="hljs-built_in">string</span>;          <span class="hljs-comment">// required for non-students</span>
+  <span class="hljs-attr">phone</span>: <span class="hljs-built_in">string</span>;
+  <span class="hljs-attr">tier</span>: <span class="hljs-string">&quot;Student&quot;</span> | <span class="hljs-string">&quot;Faculty&quot;</span> | <span class="hljs-string">&quot;Staff&quot;</span>;
+  <span class="hljs-attr">department</span>: <span class="hljs-title class_">DepartmentCode</span> | <span class="hljs-literal">null</span>;  <span class="hljs-comment">// derived for students</span>
+  <span class="hljs-attr">semester</span>: <span class="hljs-built_in">number</span> | <span class="hljs-literal">null</span>;            <span class="hljs-comment">// derived for students</span>
+  <span class="hljs-attr">rollNo</span>: <span class="hljs-built_in">string</span>;                     <span class="hljs-comment">// students</span>
+  <span class="hljs-attr">regNo</span>: <span class="hljs-built_in">string</span>;                      <span class="hljs-comment">// students</span>
+  <span class="hljs-attr">dob</span>: <span class="hljs-built_in">string</span>;                        <span class="hljs-comment">// used only for the first password</span>
+  <span class="hljs-attr">gender</span>: <span class="hljs-string">&quot;male&quot;</span> | <span class="hljs-string">&quot;female&quot;</span>;
+  <span class="hljs-attr">annualReadingGoal</span>: <span class="hljs-built_in">number</span>;          <span class="hljs-comment">// 1–365</span>
+}</code></pre></div>
+<p>For students, branch, admission year, lateral status and current semester are derived from the roll and registration numbers. The first password is <code>DDMMYYYY</code> from <code>dob</code>; <code>dob</code> itself is never stored.</p>
+<h3 id="42-books-copies-and-imports"><a class="anchor" href="#42-books-copies-and-imports" aria-label="Link to this section">#</a>4.2 Books, copies and imports</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Arguments</th>
+<th>Who</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>addBook</code></td>
+<td><code>[BookInput]</code></td>
+<td>staff</td>
+<td>Creates the title and its barcoded copies</td>
+</tr>
+<tr>
+<td><code>updateBook</code></td>
+<td><code>[bookId, Partial&lt;BookInput&gt;]</code></td>
+<td>staff</td>
+<td>Resizes copies; cannot drop below copies on loan</td>
+</tr>
+<tr>
+<td><code>deleteBooks</code></td>
+<td><code>[[bookId]]</code></td>
+<td>librarian</td>
+<td>Refused if any selected title is on loan; assistants refused</td>
+</tr>
+<tr>
+<td><code>bulkUpdateGenre</code></td>
+<td><code>[[bookId], genre]</code></td>
+<td>staff</td>
+<td>1–500 ids</td>
+</tr>
+<tr>
+<td><code>setCopyStatus</code></td>
+<td><code>[copyId, &quot;available&quot; | &quot;lost&quot; | &quot;damaged&quot; | &quot;withdrawn&quot;]</code></td>
+<td>staff</td>
+<td>Cannot change an on-loan copy; resyncs stock and promotes holds</td>
+</tr>
+<tr>
+<td><code>importBooks</code></td>
+<td><code>[[Record&lt;string, string&gt;]]</code></td>
+<td>staff</td>
+<td>1–300 rows per call (UI batches 100); only <code>title</code> is required</td>
+</tr>
+</tbody></table></div>
+<p><code>BookInput</code>:</p>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-ts">{
+  <span class="hljs-attr">isbn</span>: <span class="hljs-built_in">string</span>;
+  <span class="hljs-attr">title</span>: <span class="hljs-built_in">string</span>;
+  <span class="hljs-attr">author</span>: <span class="hljs-built_in">string</span>;
+  <span class="hljs-attr">genre</span>: <span class="hljs-title class_">Genre</span>;
+  <span class="hljs-attr">courseCodes</span>: <span class="hljs-built_in">string</span>[];
+  <span class="hljs-attr">publisher</span>: <span class="hljs-built_in">string</span>;
+  <span class="hljs-attr">publicationYear</span>: <span class="hljs-built_in">number</span>;   <span class="hljs-comment">// 0 = unknown</span>
+  <span class="hljs-attr">synopsis</span>: <span class="hljs-built_in">string</span>;
+  <span class="hljs-attr">pages</span>: <span class="hljs-built_in">number</span>;             <span class="hljs-comment">// 0 = unknown</span>
+  <span class="hljs-attr">language</span>: <span class="hljs-built_in">string</span>;
+  <span class="hljs-attr">material</span>: <span class="hljs-string">&quot;text&quot;</span> | <span class="hljs-string">&quot;book_bank&quot;</span> | <span class="hljs-string">&quot;reference&quot;</span> | <span class="hljs-string">&quot;question_paper&quot;</span> | <span class="hljs-string">&quot;departmental&quot;</span>;
+  <span class="hljs-attr">subject</span>: <span class="hljs-title class_">Subject</span>;
+  <span class="hljs-attr">coverUrl</span>: <span class="hljs-built_in">string</span>;
+  <span class="hljs-attr">totalCopies</span>: <span class="hljs-built_in">number</span>;       <span class="hljs-comment">// 1–500</span>
+  <span class="hljs-attr">availableCopies</span>: <span class="hljs-built_in">number</span>;
+  <span class="hljs-attr">shelfLocation</span>: { <span class="hljs-attr">aisle</span>: <span class="hljs-built_in">string</span>; <span class="hljs-attr">shelf</span>: <span class="hljs-built_in">number</span>; <span class="hljs-attr">section</span>: <span class="hljs-built_in">string</span> };
+}</code></pre></div>
+<h3 id="43-circulation"><a class="anchor" href="#43-circulation" aria-label="Link to this section">#</a>4.3 Circulation</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Arguments</th>
+<th>Who</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>issueLoan</code></td>
+<td><code>[userId, bookId, &quot;card_scan&quot; | &quot;manual_id&quot;, copyBarcode?]</code></td>
+<td>staff</td>
+<td>Checks eligibility, picks a shelf copy, creates the loan and fulfils any hold</td>
+</tr>
+<tr>
+<td><code>reserveForPickup</code></td>
+<td><code>[bookId, userId?]</code></td>
+<td>member (self) or staff (anyone)</td>
+<td>Creates a <code>ready</code> hold with a pickup deadline</td>
+</tr>
+<tr>
+<td><code>joinWaitlist</code></td>
+<td><code>[bookId, userId?]</code></td>
+<td>member (self) or staff (anyone)</td>
+<td>Only when no free copy exists; returns queue position</td>
+</tr>
+<tr>
+<td><code>cancelReservation</code></td>
+<td><code>[reservationId]</code></td>
+<td>owner or staff</td>
+<td>Promotes the next member in line</td>
+</tr>
+<tr>
+<td><code>renewLoan</code></td>
+<td><code>[loanId]</code></td>
+<td>owner or staff</td>
+<td>Enforces overdue, renewable flag, max renewals and waiting members</td>
+</tr>
+<tr>
+<td><code>requestReturn</code></td>
+<td><code>[loanId]</code></td>
+<td>owner or staff</td>
+<td>Marks intent to return at the desk</td>
+</tr>
+<tr>
+<td><code>processReturn</code></td>
+<td><code>[loanId]</code></td>
+<td>staff</td>
+<td>Completes the return, calculates a fine, restores the copy, promotes holds</td>
+</tr>
+</tbody></table></div>
+<p>Eligibility for issuing checks:</p>
+<ul>
+<li>member exists and is not suspended,</li>
+<li>member type is allowed to borrow that material,</li>
+<li>the per-material limit (including ready holds) is not reached,</li>
+<li>unpaid fines are below the block threshold,</li>
+<li>the member does not already have the title,</li>
+<li>a copy is physically available (or held for that member).</li>
+</ul>
+<h3 id="44-fines"><a class="anchor" href="#44-fines" aria-label="Link to this section">#</a>4.4 Fines</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Arguments</th>
+<th>Who</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>collectFine</code></td>
+<td><code>[fineId]</code></td>
+<td>staff</td>
+<td>Marks paid; notifies member</td>
+</tr>
+<tr>
+<td><code>waiveFine</code></td>
+<td><code>[fineId]</code></td>
+<td>librarian</td>
+<td>Sets amount to 0, status waived; assistants refused</td>
+</tr>
+<tr>
+<td><code>adjustFine</code></td>
+<td><code>[fineId, amount]</code></td>
+<td>librarian</td>
+<td>Pending fines only; assistants refused</td>
+</tr>
+<tr>
+<td><code>addManualFine</code></td>
+<td><code>[userId, amount, reason]</code></td>
+<td>staff</td>
+<td>For damage/loss not tied to a loan</td>
+</tr>
+</tbody></table></div>
+<h3 id="45-reviews-and-wishlist"><a class="anchor" href="#45-reviews-and-wishlist" aria-label="Link to this section">#</a>4.5 Reviews and wishlist</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Arguments</th>
+<th>Who</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>submitReview</code></td>
+<td><code>[{ bookId, rating, comment }]</code></td>
+<td>member</td>
+<td>1–5 stars; must have borrowed the title; one review per title</td>
+</tr>
+<tr>
+<td><code>toggleWishlist</code></td>
+<td><code>[bookId]</code></td>
+<td>member</td>
+<td>Adds/removes from “Want to Read”</td>
+</tr>
+</tbody></table></div>
+<h3 id="46-notifications"><a class="anchor" href="#46-notifications" aria-label="Link to this section">#</a>4.6 Notifications</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Arguments</th>
+<th>Who</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>markNotificationRead</code></td>
+<td><code>[notificationId]</code></td>
+<td>owner or staff</td>
+<td></td>
+</tr>
+<tr>
+<td><code>markAllNotificationsRead</code></td>
+<td><code>[userId]</code></td>
+<td>owner or staff</td>
+<td></td>
+</tr>
+<tr>
+<td><code>clearNotifications</code></td>
+<td><code>[userId]</code></td>
+<td>owner or staff</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p>The UI applies notification changes optimistically and confirms with the server.</p>
+<h3 id="47-settings-demo-and-rollover"><a class="anchor" href="#47-settings-demo-and-rollover" aria-label="Link to this section">#</a>4.7 Settings, demo and rollover</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Arguments</th>
+<th>Who</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>updateSettings</code></td>
+<td><code>[Partial&lt;LibrarySettings&gt;]</code></td>
+<td>librarian</td>
+<td>Validated by the settings schema; assistants refused</td>
+</tr>
+<tr>
+<td><code>topUpDemo</code></td>
+<td><code>[]</code></td>
+<td>librarian, demo mode</td>
+<td>Replays missing days; refuses gaps over 125 days</td>
+</tr>
+<tr>
+<td><code>resetDemoData</code></td>
+<td><code>[]</code></td>
+<td>admin role, demo mode</td>
+<td>Truncates and reseeds; returns a full snapshot</td>
+</tr>
+<tr>
+<td><code>rolloverSemester</code></td>
+<td><code>[apply: boolean]</code></td>
+<td>librarian</td>
+<td><code>false</code> previews, <code>true</code> applies; graduates final-year students</td>
+</tr>
+</tbody></table></div>
+<p><code>LibrarySettings</code> keys: <code>policies</code>, <code>maxRenewals</code>, <code>dailyLateFee</code>, <code>fineBlockThreshold</code>, <code>holdWindowDays</code>, <code>closedWeekdays</code>, <code>openHour</code>, <code>closeHour</code>, <code>holidays</code>.</p>
+<h3 id="48-requests-notices-e-mail-and-reading-room"><a class="anchor" href="#48-requests-notices-e-mail-and-reading-room" aria-label="Link to this section">#</a>4.8 Requests, notices, e-mail and reading room</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Arguments</th>
+<th>Who</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>submitBookRequest</code></td>
+<td><code>[{ title, author, note }]</code></td>
+<td>member</td>
+<td>Maximum five open requests</td>
+</tr>
+<tr>
+<td><code>resolveBookRequest</code></td>
+<td><code>[requestId, &quot;ordered&quot; | &quot;added&quot; | &quot;declined&quot;, response]</code></td>
+<td>staff</td>
+<td>Notifies the member and queues e-mail if opted in</td>
+</tr>
+<tr>
+<td><code>addNotice</code></td>
+<td><code>[{ title, body, days }]</code></td>
+<td>staff</td>
+<td><code>days</code> null = no expiry</td>
+</tr>
+<tr>
+<td><code>deleteNotice</code></td>
+<td><code>[noticeId]</code></td>
+<td>staff</td>
+<td></td>
+</tr>
+<tr>
+<td><code>setEmailPref</code></td>
+<td><code>[optIn, email?]</code></td>
+<td>signed in</td>
+<td>Optionally updates own e-mail; then stores the preference</td>
+</tr>
+<tr>
+<td><code>checkInVisitor</code></td>
+<td><code>[userId]</code></td>
+<td>staff</td>
+<td>Refuses duplicate entry and a full 150-seat room</td>
+</tr>
+<tr>
+<td><code>checkOutVisitor</code></td>
+<td><code>[visitId]</code></td>
+<td>staff</td>
+<td>Closes an open visit</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="5-read-endpoints"><a class="anchor" href="#5-read-endpoints" aria-label="Link to this section">#</a>5. Read endpoints</h2>
+<h3 id="get-apicopies"><a class="anchor" href="#get-apicopies" aria-label="Link to this section">#</a><code>GET /api/copies</code></h3>
+<p>Staff only.</p>
+<ul>
+<li><code>?bookId=&lt;id&gt;</code> returns up to 500 copies of a title.</li>
+<li><code>?barcode=&lt;barcode&gt;</code> returns one copy.</li>
+<li>Without either, <code>400</code>.</li>
+</ul>
+<p>Response:</p>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;copies&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;c-...&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;bookId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;b-...&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;barcode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;MIT-0012345&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;on_loan&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;acquiredAt&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2024-01-01T00:00:00.000Z&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;borrowerId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;u-s001&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;borrowerName&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Aarav ...&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;dueAt&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2026-12-14T11:30:00.000Z&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;loanId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;l-...&quot;</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Copies are not included in the browser snapshot even for staff; they are fetched per title.</p>
+<h3 id="get-apiextraswhat"><a class="anchor" href="#get-apiextraswhat" aria-label="Link to this section">#</a><code>GET /api/extras/[what]</code></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><code>what</code></th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>prefs</code></td>
+<td><code>{ optIn: boolean | null }</code></td>
+</tr>
+<tr>
+<td><code>notices</code></td>
+<td>notice rows; staff may add <code>?all=1</code> for expired notices</td>
+</tr>
+<tr>
+<td><code>requests</code></td>
+<td>book request rows; members see only their own</td>
+</tr>
+<tr>
+<td><code>outbox</code></td>
+<td>e-mail rows; members see only their own</td>
+</tr>
+<tr>
+<td><code>room</code></td>
+<td>staff only: <code>{ inside: [...], today: number, seats: 150 }</code></td>
+</tr>
+<tr>
+<td><code>rollover</code></td>
+<td>staff only: <code>{ advance, graduate, unchanged }</code></td>
+</tr>
+</tbody></table></div>
+<p>Unknown values return <code>404</code>; insufficient permissions return <code>403</code>; no session returns <code>401</code>.</p>
+<h3 id="get-apianalytics"><a class="anchor" href="#get-apianalytics" aria-label="Link to this section">#</a><code>GET /api/analytics</code></h3>
+<p>Requires the staff (<code>admin</code>) role, so both the librarian and the assistant can open it. Query parameters:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Values</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>from</code></td>
+<td><code>YYYY-MM-DD</code></td>
+<td>30 days ago</td>
+</tr>
+<tr>
+<td><code>to</code></td>
+<td><code>YYYY-MM-DD</code></td>
+<td>today</td>
+</tr>
+<tr>
+<td><code>dept</code></td>
+<td><code>all</code>, <code>CSE</code>, <code>ECE</code>, <code>EE</code>, <code>ME</code>, <code>CE</code></td>
+<td><code>all</code></td>
+</tr>
+<tr>
+<td><code>year</code></td>
+<td><code>all</code>, <code>1</code>…<code>4</code></td>
+<td><code>all</code></td>
+</tr>
+<tr>
+<td><code>who</code></td>
+<td><code>all</code>, <code>students</code>, <code>faculty</code></td>
+<td><code>all</code></td>
+</tr>
+</tbody></table></div>
+<p>Returns a <code>Report</code> with <code>generatedAt</code>, <code>filters</code>, <code>rangeLabel</code>, <code>previousLabel</code>, <code>population</code> and eight <code>sections</code>: <code>overview</code>, <code>circulation</code>, <code>collection</code>, <code>demand</code>, <code>members</code>, <code>fines</code>, <code>room</code>, <code>departments</code>. The raw rows are reused for 30 seconds.</p>
+<h3 id="get-apiisbn"><a class="anchor" href="#get-apiisbn" aria-label="Link to this section">#</a><code>GET /api/isbn</code></h3>
+<p>Requires the staff (<code>admin</code>) role. <code>?isbn=9780262046305</code>.</p>
+<p>Validates the ISBN checksum, then queries Open Library and Google Books, retries a flaky service and returns merged metadata. It never invents missing fields.</p>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;ok&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;source&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Open Library and Google Books&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;metadata&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;...&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;author&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;...&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;publisher&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;...&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;publicationYear&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2014</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;pages&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">120</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;language&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;English&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;synopsis&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;...&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;genre&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Technology&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;coverUrl&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;https://covers.openlibrary.org/...&quot;</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;coverUrl&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;https://covers.openlibrary.org/...&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Failure: <code>{ &quot;ok&quot;: false, &quot;error&quot;: &quot;...&quot; }</code> with a clear reason (invalid ISBN, not found, offline).</p>
+<h3 id="post-apiunsubscribe"><a class="anchor" href="#post-apiunsubscribe" aria-label="Link to this section">#</a><code>POST /api/unsubscribe</code></h3>
+<p>Public, because the token is the proof.</p>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-json"><span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;token&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;...&quot;</span> <span class="hljs-punctuation">}</span></code></pre></div>
+<p>Success: <code>{ &quot;ok&quot;: true, &quot;name&quot;: &quot;Member name&quot; }</code>. Unknown token: <code>404</code>.</p>
+<p>The page at <code>/unsubscribe/[token]</code> calls this endpoint and shows a confirmation card.</p>
+<hr>
+<h2 id="6-examples"><a class="anchor" href="#6-examples" aria-label="Link to this section">#</a>6. Examples</h2>
+<h3 id="sign-in-and-keep-the-cookie"><a class="anchor" href="#sign-in-and-keep-the-cookie" aria-label="Link to this section">#</a>Sign in and keep the cookie</h3>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-bash">curl -c cookies.txt \
+  -H <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+  -d <span class="hljs-string">&#x27;{&quot;email&quot;:&quot;librarian@mitbishnupur.ac.in&quot;,&quot;password&quot;:&quot;admin123&quot;}&#x27;</span> \
+  http://localhost:3000/api/auth/login</code></pre></div>
+<h3 id="fetch-the-snapshot"><a class="anchor" href="#fetch-the-snapshot" aria-label="Link to this section">#</a>Fetch the snapshot</h3>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-bash">curl -b cookies.txt --compressed http://localhost:3000/api/state</code></pre></div>
+<h3 id="issue-a-book"><a class="anchor" href="#issue-a-book" aria-label="Link to this section">#</a>Issue a book</h3>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-bash">curl -b cookies.txt \
+  -H <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+  -H <span class="hljs-string">&quot;Origin: http://localhost:3000&quot;</span> \
+  -d <span class="hljs-string">&#x27;{&quot;args&quot;:[&quot;u-s001&quot;,&quot;b-abc123&quot;,&quot;card_scan&quot;]}&#x27;</span> \
+  http://localhost:3000/api/actions/issueLoan</code></pre></div>
+<h3 id="reserve-for-pickup-as-the-signed-in-member"><a class="anchor" href="#reserve-for-pickup-as-the-signed-in-member" aria-label="Link to this section">#</a>Reserve for pickup as the signed-in member</h3>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-bash">curl -b cookies.txt \
+  -H <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+  -d <span class="hljs-string">&#x27;{&quot;args&quot;:[&quot;b-abc123&quot;]}&#x27;</span> \
+  http://localhost:3000/api/actions/reserveForPickup</code></pre></div>
+<h3 id="list-copies-of-a-title"><a class="anchor" href="#list-copies-of-a-title" aria-label="Link to this section">#</a>List copies of a title</h3>
+<div class="code-block"><button class="code-copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs language-bash">curl -b cookies.txt <span class="hljs-string">&quot;http://localhost:3000/api/copies?bookId=b-abc123&quot;</span></code></pre></div>
+<hr>
+<h2 id="7-status-codes-and-error-shape"><a class="anchor" href="#7-status-codes-and-error-shape" aria-label="Link to this section">#</a>7. Status codes and error shape</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>200</code></td>
+<td>Request completed; check <code>result.ok</code> for business success</td>
+</tr>
+<tr>
+<td><code>400</code></td>
+<td>Invalid body, arguments, query or ISBN</td>
+</tr>
+<tr>
+<td><code>401</code></td>
+<td>No valid session</td>
+</tr>
+<tr>
+<td><code>403</code></td>
+<td>Cross-origin request or insufficient role</td>
+</tr>
+<tr>
+<td><code>404</code></td>
+<td>Unknown action, extra resource or unsubscribe token</td>
+</tr>
+<tr>
+<td><code>429</code></td>
+<td>Sign-in rate limit</td>
+</tr>
+<tr>
+<td><code>500</code></td>
+<td>Unexpected server error (logged with <code>[action:&lt;name&gt;]</code>)</td>
+</tr>
+</tbody></table></div>
+<p>Business errors always have the shape <code>{ ok: false, error: string }</code> where a result is returned. Transport errors may be <code>{ ok: false, error }</code>, <code>{ result: { ok: false, error } }</code> or <code>{ error }</code> depending on the route, as documented above.</p>
+<hr>
+<h2 id="8-csrf-and-origin-checks"><a class="anchor" href="#8-csrf-and-origin-checks" aria-label="Link to this section">#</a>8. CSRF and origin checks</h2>
+<p>Every mutating route calls <code>sameOrigin(req)</code>:</p>
+<ul>
+<li>If <code>Origin</code> is present, its host must match the request host (<code>x-forwarded-host</code> or <code>host</code>).</li>
+<li>If <code>Origin</code> is absent, a <code>Sec-Fetch-Site: cross-site</code> header is refused.</li>
+<li>Cookies are <code>SameSite=Lax</code> and bodies are JSON, adding defence in depth.</li>
+</ul>
+<p>If you call the API from a script or another origin, include a matching <code>Origin</code> header or no cross-site marker.</p>
+
+        <nav class="doc-pager" aria-label="Previous and next document">
+          <a class="doc-pager-link prev" href="./database.html"><span>Previous</span><strong>← Database</strong></a>
+          <a class="doc-pager-link next" href="./testing.html"><span>Next</span><strong>Testing →</strong></a>
+        </nav>
+        <p class="doc-source">
+          Found a mistake? The authoritative source is
+          <a href="https://github.com/Birendra-Nath-Nandi/library-management-system/blob/main/docs/API.md" target="_blank" rel="noreferrer">docs/API.md</a>.
+        </p>
+      </article>
+
+      <aside class="doc-toc" aria-label="On this page">
+        <p class="doc-nav-label">On this page</p>
+        <ul><li><a href="#1-endpoint-summary">1. Endpoint summary</a></li><li><a href="#2-authentication">2. Authentication</a></li><li><a href="#3-running-actions">3. Running actions</a></li><li><a href="#4-action-catalog">4. Action catalog</a></li><li><a href="#5-read-endpoints">5. Read endpoints</a></li><li><a href="#6-examples">6. Examples</a></li><li><a href="#7-status-codes-and-error-shape">7. Status codes and error shape</a></li><li><a href="#8-csrf-and-origin-checks">8. CSRF and origin checks</a></li></ul>
+      </aside>
+    </main>
+
+    <footer class="doc-footer">
+      <div class="wrap">
+        <p>© 2026 Birendra Nath Nandi and Team. Source available for study — credit the authors and ask before reuse.</p>
+        <p><a href="../index.html">Showcase</a> · <a href="./index.html">Documentation</a> · <a href="https://github.com/Birendra-Nath-Nandi/library-management-system" target="_blank" rel="noreferrer">GitHub</a></p>
+      </div>
+    </footer>
+
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-github" viewBox="0 0 24 24">
+        <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+        <path d="M9 18c-4.51 2-5-2-7-2" />
+      </symbol>
+    </svg>
+    <script src="../doc.js" defer></script>
+  </body>
+</html>
