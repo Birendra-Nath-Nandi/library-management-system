@@ -130,7 +130,7 @@
   margin-bottom: 26px;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: #fff;
+  background: var(--surface);
   padding: 14px 16px;
 }
 .doc-mobile-docs summary {
@@ -215,7 +215,7 @@
   margin: 0 0 1.05em;
   font-size: 15.5px;
   line-height: 1.72;
-  color: #3c4152;
+  color: var(--ink-soft);
 }
 
 .doc-article strong {
@@ -243,7 +243,7 @@
   margin: 0.3em 0;
   font-size: 15.5px;
   line-height: 1.68;
-  color: #3c4152;
+  color: var(--ink-soft);
 }
 .doc-article li::marker {
   color: var(--brass);
@@ -270,11 +270,11 @@
   padding: 16px 20px;
   border-left: 3px solid var(--brass);
   border-radius: 0 12px 12px 0;
-  background: rgba(176, 122, 42, 0.07);
+  background: var(--quote-bg);
 }
 .doc-article blockquote p {
   margin: 0;
-  color: #4b4a44;
+  color: var(--ink-soft);
   font-family: var(--font-serif);
   font-size: 15.5px;
   font-style: italic;
@@ -291,8 +291,8 @@
   font-size: 0.86em;
   padding: 2px 5px;
   border-radius: 5px;
-  background: rgba(26, 29, 46, 0.07);
-  color: #5c2033;
+  background: var(--inline-code-bg);
+  color: var(--inline-code-ink);
 }
 
 .code-block {
@@ -357,7 +357,7 @@
   overflow-x: auto;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: #fff;
+  background: var(--surface);
 }
 .doc-article table {
   width: 100%;
@@ -381,7 +381,7 @@
   padding: 9px 12px;
   vertical-align: top;
   border-bottom: 1px solid var(--line);
-  color: #3c4152;
+  color: var(--ink-soft);
 }
 .doc-article tr:last-child td {
   border-bottom: 0;
@@ -397,18 +397,26 @@
   padding: 18px;
   border: 1px solid var(--line);
   border-radius: 16px;
-  background: #fff;
-  cursor: zoom-in;
+  background: var(--diagram-paper);
   scroll-margin-top: 92px;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 .doc-figure:hover {
-  border-color: rgba(122, 31, 54, 0.25);
+  border-color: rgba(122, 31, 54, 0.3);
   box-shadow: 0 26px 55px -38px rgba(26, 29, 46, 0.45);
 }
-.doc-figure:focus-visible {
-  outline: 2px solid var(--oxblood);
-  outline-offset: 3px;
+.js .doc-figure {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s ease, transform 0.6s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.js .doc-figure.in {
+  opacity: 1;
+  transform: none;
+}
+.doc-figure-stage {
+  overflow: hidden;
+  border-radius: 10px;
 }
 .doc-figure svg {
   display: block;
@@ -416,7 +424,26 @@
   height: auto;
   max-height: 70vh;
 }
+.doc-figure svg .node rect,
+.doc-figure svg .node polygon,
+.doc-figure svg .node circle,
+.doc-figure svg .node ellipse {
+  transition: stroke 0.2s ease, filter 0.2s ease;
+}
+.doc-figure svg .node:hover rect,
+.doc-figure svg .node:hover polygon,
+.doc-figure svg .node:hover circle,
+.doc-figure svg .node:hover ellipse {
+  stroke: #7a1f36;
+  stroke-width: 2px;
+  filter: drop-shadow(0 6px 10px rgba(122, 31, 54, 0.2));
+}
 .doc-figure figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
   margin-top: 12px;
   padding-top: 10px;
   border-top: 1px solid var(--line);
@@ -424,8 +451,40 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--ink-faint);
-  text-align: center;
+  color: #5f6475;
+}
+.doc-figure figcaption span {
+  padding-left: 2px;
+}
+.doc-figure-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border: 1px solid rgba(26, 29, 46, 0.2);
+  border-radius: 999px;
+  background: #fff;
+  color: #7a1f36;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.doc-figure-open::after {
+  content: "↗";
+  font-size: 12px;
+  line-height: 1;
+}
+.doc-figure-open:hover {
+  background: #7a1f36;
+  border-color: #7a1f36;
+  color: #fff;
+}
+.doc-figure-open:focus-visible {
+  outline: 2px solid #7a1f36;
+  outline-offset: 3px;
 }
 
 /* ---------- pager and footer ---------- */
@@ -445,7 +504,7 @@
   padding: 15px 18px;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: #fff;
+  background: var(--surface);
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
 .doc-pager-link:hover {
@@ -544,46 +603,98 @@
   position: fixed;
   inset: 0;
   z-index: 120;
-  display: grid;
-  place-items: center;
-  padding: 3.5rem 2rem;
-  background: rgba(18, 20, 28, 0.82);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  cursor: zoom-out;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  background: rgba(12, 14, 20, 0.9);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
 }
 .diagram-lightbox[hidden] {
   display: none;
 }
+.diagram-lightbox-tools {
+  display: flex;
+  align-self: center;
+  align-items: center;
+  gap: 5px;
+  padding: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(18, 20, 28, 0.86);
+  box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.7);
+}
+.diagram-lightbox-tools button {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 11px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: #f3efe6;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.diagram-lightbox-tools button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.diagram-lightbox-tools .diagram-zoom-level {
+  min-width: 56px;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 12px;
+  color: #c9c3b6;
+}
+.diagram-lightbox-tools .is-close {
+  color: #f0b3c2;
+  font-size: 16px;
+}
 .diagram-lightbox-inner {
-  width: min(96vw, 1500px);
-  max-height: 88vh;
-  overflow: auto;
-  padding: 22px;
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin-top: 0.8rem;
+  overflow: hidden;
   border-radius: 16px;
-  background: #fff;
+  background: var(--diagram-paper);
   box-shadow: 0 50px 120px -30px rgba(0, 0, 0, 0.7);
+  cursor: grab;
+  touch-action: none;
+}
+.diagram-lightbox-inner.is-dragging {
+  cursor: grabbing;
+}
+.diagram-zoom-stage {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 24px;
+  transform-origin: center center;
+  will-change: transform;
 }
 .diagram-lightbox svg {
   display: block;
   width: 100%;
   height: auto;
+  max-height: 82vh;
 }
-.diagram-lightbox-close {
-  position: fixed;
-  top: 18px;
-  right: 18px;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  background: rgba(18, 20, 28, 0.7);
-  color: #fff;
-  font-size: 20px;
-  cursor: pointer;
+.diagram-lightbox-caption {
+  margin: 0.7rem 0 0;
+  text-align: center;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #b9b4a8;
 }
-.diagram-lightbox-close:hover {
-  background: rgba(122, 31, 54, 0.9);
+.diagram-lightbox-hint {
+  margin: 0.35rem 0 0;
+  text-align: center;
+  font-size: 10.5px;
+  color: #8b8f9e;
 }
 
 /* ---------- reading progress ---------- */
@@ -663,6 +774,24 @@
   }
   .doc-footer .wrap {
     flex-direction: column;
+  }
+  .diagram-lightbox {
+    padding: 0.6rem;
+  }
+  .diagram-lightbox-inner {
+    margin-top: 0.5rem;
+  }
+  .diagram-zoom-stage {
+    padding: 10px;
+  }
+  .diagram-lightbox svg {
+    width: 1000px;
+    max-width: none;
+    height: auto;
+  }
+  .diagram-lightbox-caption,
+  .diagram-lightbox-hint {
+    font-size: 9.5px;
   }
 }
 

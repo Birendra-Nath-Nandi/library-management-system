@@ -7,14 +7,47 @@
   var nav = document.getElementById("nav");
   var toggle = document.querySelector(".menu-toggle");
   var menu = document.getElementById("mobile-menu");
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- sticky nav ---------- */
+  /* ---------- sticky nav and page progress ---------- */
+  var progress = document.createElement("div");
+  progress.className = "page-progress";
+  progress.setAttribute("aria-hidden", "true");
+  document.body.appendChild(progress);
+
   function onScroll() {
-    if (!nav) return;
-    nav.classList.toggle("scrolled", window.scrollY > 12);
+    if (nav) nav.classList.toggle("scrolled", window.scrollY > 12);
+    var height = document.documentElement.scrollHeight - window.innerHeight;
+    var ratio = height > 0 ? window.scrollY / height : 0;
+    progress.style.width = Math.min(100, Math.max(0, ratio * 100)) + "%";
   }
   window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
   onScroll();
+
+  /* ---------- hero depth ---------- */
+  var hero = document.querySelector(".hero");
+  var heroBrowser = document.querySelector(".hero-browser");
+  if (hero && heroBrowser && !reduceMotion) {
+    var heroFrame = 0;
+    hero.addEventListener("pointermove", function (event) {
+      if (window.innerWidth < 900) return;
+      if (heroFrame) return;
+      heroFrame = window.requestAnimationFrame(function () {
+        var box = hero.getBoundingClientRect();
+        var x = (event.clientX - box.left) / box.width - 0.5;
+        var y = (event.clientY - box.top) / box.height - 0.5;
+        heroBrowser.style.transform =
+          "perspective(1400px) rotateX(" + (-y * 3.2).toFixed(2) + "deg) rotateY(" + (x * 3.6).toFixed(2) + "deg)";
+        heroBrowser.classList.add("is-tilting");
+        heroFrame = 0;
+      });
+    });
+    hero.addEventListener("pointerleave", function () {
+      heroBrowser.style.transform = "";
+      heroBrowser.classList.remove("is-tilting");
+    });
+  }
 
   /* ---------- mobile menu ---------- */
   function closeMenu() {
@@ -54,7 +87,6 @@
 
   /* ---------- reveal on scroll ---------- */
   var reveals = document.querySelectorAll("[data-reveal]");
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   if (!reduceMotion && "IntersectionObserver" in window) {
     var revealObserver = new IntersectionObserver(

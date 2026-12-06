@@ -13,7 +13,17 @@
     <link rel="stylesheet" href="../assets/vendor/hljs.css" />
     <link rel="stylesheet" href="../doc.css" />
     <script>
-      document.documentElement.classList.add("js");
+      (function () {
+        document.documentElement.classList.add("js");
+        try {
+          var saved = localStorage.getItem("mit-library-theme");
+          var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+          document.documentElement.setAttribute("data-theme", theme);
+          document.documentElement.style.colorScheme = theme;
+        } catch (error) {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      })();
     </script>
   </head>
   <body class="doc-page">
@@ -40,6 +50,10 @@
           <a href="../index.html#docs">Docs hub</a>
         </nav>
         <div class="nav-actions">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">
+            <svg class="icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z" /></svg>
+            <svg class="icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.9 4.9 1.4 1.4" /><path d="m17.7 17.7 1.4 1.4" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m4.9 19.1 1.4-1.4" /><path d="m17.7 6.3 1.4-1.4" /></svg>
+          </button>
           <a class="btn btn-outline btn-sm nav-github" href="https://github.com/Birendra-Nath-Nandi/library-management-system" target="_blank" rel="noreferrer" aria-label="GitHub repository">
             <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
             <span>GitHub</span>
@@ -651,6 +665,7 @@ npm run build            <span class="hljs-comment"># production build check</sp
         <path d="M9 18c-4.51 2-5-2-7-2" />
       </symbol>
     </svg>
+    <script src="../theme.js" defer></script>
     <script src="../doc.js" defer></script>
   </body>
 </html>
