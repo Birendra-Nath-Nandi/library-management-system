@@ -158,6 +158,20 @@
     tx = 0;
     ty = 0;
     apply();
+    var svg = stage.querySelector("svg");
+    if (!svg) return;
+    var box = inner.getBoundingClientRect();
+    var rect = svg.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    var fit = Math.min(1, box.width / rect.width, box.height / rect.height);
+    if (fit < 0.98) {
+      var cx = rect.left + rect.width / 2 - (box.left + box.width / 2);
+      var cy = rect.top + rect.height / 2 - (box.top + box.height / 2);
+      scale = Math.max(0.35, fit * 0.96);
+      tx = -cx * scale;
+      ty = -cy * scale;
+      apply();
+    }
   }
 
   function zoom(factor, clientX, clientY) {
@@ -180,8 +194,8 @@
     stage.appendChild(svg.cloneNode(true));
     var text = figure.querySelector("figcaption span");
     caption.textContent = text ? text.textContent : "Diagram";
-    reset();
     overlay.hidden = false;
+    reset();
     document.body.classList.add("menu-open");
     var close = tools.querySelector("[data-zoom='close']");
     if (close) close.focus();
@@ -222,6 +236,7 @@
 
   inner.addEventListener("pointerdown", function (event) {
     if (event.button !== 0 && event.pointerType === "mouse") return;
+    event.preventDefault();
     drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
     inner.classList.add("is-dragging");
     if (inner.setPointerCapture) {

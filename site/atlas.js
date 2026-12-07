@@ -104,6 +104,7 @@
     viewport.addEventListener("pointerdown", function (event) {
       if (event.button !== 0 && event.pointerType === "mouse") return;
       if (event.target.closest(".atlas-node, .schema-node")) return;
+      event.preventDefault();
       pointer = { id: event.pointerId, last: point(event), x: event.clientX, y: event.clientY };
       viewport.classList.add("is-dragging");
       if (viewport.setPointerCapture) {
@@ -575,16 +576,28 @@
       var layer = layerOf(node);
       tip.innerHTML = "<strong>" + node.title + "</strong><span>" + node.sub + " · " + layer.name + "</span>";
       tip.hidden = false;
-      var box = viewport.getBoundingClientRect();
-      tip.style.left = clientX - box.left + "px";
-      tip.style.top = clientY - box.top + "px";
+      placeTip(clientX, clientY);
     }
 
     function moveTip(event) {
+      placeTip(event.clientX, event.clientY);
+    }
+
+    /* Keep the card inside the map: clamp it sideways and flip it below the
+       pointer when there is no room above, so it never clips at the top. */
+    function placeTip(clientX, clientY) {
       if (!tip || tip.hidden) return;
       var box = viewport.getBoundingClientRect();
-      tip.style.left = event.clientX - box.left + "px";
-      tip.style.top = event.clientY - box.top + "px";
+      var pad = 8;
+      var half = tip.offsetWidth / 2;
+      var min = pad + half;
+      var max = box.width - pad - half;
+      var left = max > min ? clamp(clientX - box.left, min, max) : box.width / 2;
+      var top = clientY - box.top;
+      var below = top - tip.offsetHeight - 12 < pad;
+      tip.classList.toggle("is-below", below);
+      tip.style.left = left + "px";
+      tip.style.top = top + "px";
     }
 
     function hideTip() {
@@ -735,7 +748,7 @@
       });
     });
     var reset = root.querySelector("[data-atlas-reset]");
-    if (reset) reset.addEventListener("click", nav.reset);
+    if (reset) reset.addEventListener("click", resetToStart);
 
     /* full screen */
     var expand = root.querySelector("[data-atlas-expand]");
@@ -762,27 +775,37 @@
       if (event.key === "Escape" && root.classList.contains("is-expanded")) toggleExpand(false);
     });
 
-    /* start state */
-    setTraceStep(0, { keepDetail: true });
-    trace.progress = 0;
-    trace.step = -1;
-    route.style.strokeDashoffset = String(routeLength);
-    route.style.opacity = "0";
-    if (progressBar) progressBar.style.width = "0%";
-    if (counter) counter.textContent = "0 / " + TRACE.length;
-    if (caption) {
-      caption.innerHTML = "Press <strong>Trace a borrow</strong> to follow one write from a screen to the database and back.";
+    /* start state — also used by Reset and double-click */
+    function resetToStart() {
+      pauseTrace();
+      trace.progress = 0;
+      trace.step = -1;
+      trace.done = false;
+      route.style.strokeDashoffset = String(routeLength);
+      route.style.opacity = "0";
+      if (progressBar) progressBar.style.width = "0%";
+      if (counter) counter.textContent = "0 / " + TRACE.length;
+      if (caption) {
+        caption.innerHTML = "Press <strong>Trace a borrow</strong> to follow one write from a screen to the database and back.";
+      }
+      if (playLabel) playLabel.textContent = "Trace a borrow";
+      Array.prototype.forEach.call(stepsList ? stepsList.children : [], function (button) {
+        button.setAttribute("aria-current", "false");
+      });
+      nodeEls.forEach(function (node) {
+        node.el.classList.remove("is-trace");
+      });
+      packet.setAttribute("visibility", "hidden");
+      halo.setAttribute("visibility", "hidden");
+      hovered = null;
+      hideTip();
+      selectNode("catalog", false);
+      setPlayState(false);
+      nav.reset();
     }
-    Array.prototype.forEach.call(stepsList ? stepsList.children : [], function (button) {
-      button.setAttribute("aria-current", "false");
-    });
-    nodeEls.forEach(function (node) {
-      node.el.classList.remove("is-trace");
-    });
-    packet.setAttribute("visibility", "hidden");
-    halo.setAttribute("visibility", "hidden");
-    selectNode("catalog", false);
-    setPlayState(false);
+
+    resetToStart();
+    viewport.addEventListener("dblclick", resetToStart);
   }
 
   /* ---------------------------------------------------------------
@@ -992,8 +1015,16 @@
     function moveTip(event) {
       if (!tip || tip.hidden) return;
       var box = viewport.getBoundingClientRect();
-      tip.style.left = event.clientX - box.left + "px";
-      tip.style.top = event.clientY - box.top + "px";
+      var pad = 8;
+      var half = tip.offsetWidth / 2;
+      var min = pad + half;
+      var max = box.width - pad - half;
+      var left = max > min ? clamp(event.clientX - box.left, min, max) : box.width / 2;
+      var top = event.clientY - box.top;
+      var below = top - tip.offsetHeight - 12 < pad;
+      tip.classList.toggle("is-below", below);
+      tip.style.left = left + "px";
+      tip.style.top = top + "px";
     }
 
     function hideTip() {
@@ -1020,8 +1051,19 @@
         nav.zoomBy(button.getAttribute("data-schema-zoom") === "in" ? 1.2 : 0.83);
       });
     });
+    function resetView() {
+      hovered = null;
+      hideTip();
+      selected = "users";
+      paint("users");
+      var chip = document.getElementById("tbl-tab-users");
+      if (chip) chip.click();
+      nav.reset();
+    }
+
     var reset = root.querySelector("[data-schema-reset]");
-    if (reset) reset.addEventListener("click", nav.reset);
+    if (reset) reset.addEventListener("click", resetView);
+    viewport.addEventListener("dblclick", resetView);
 
     var expand = root.querySelector("[data-schema-expand]");
     var close = root.querySelector("[data-schema-close]");

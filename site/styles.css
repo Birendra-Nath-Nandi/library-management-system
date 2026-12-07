@@ -4677,16 +4677,6 @@ body.atlas-open .section.data-section > .wrap {
   opacity: 0.4;
   cursor: default;
 }
-.seq-btn.is-primary {
-  background: var(--selected-bg);
-  border-color: var(--selected-bg);
-  color: var(--selected-ink);
-}
-.seq-btn.is-primary:hover:not(:disabled) {
-  background: var(--oxblood-solid);
-  border-color: var(--oxblood-solid);
-  color: #fff;
-}
 .seq-counter {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 11px;
@@ -4745,6 +4735,10 @@ body.atlas-open .section.data-section > .wrap {
     flex-direction: column;
     align-items: flex-start;
   }
+  /* In a column, flex-basis acts on height: keep the caption content-sized. */
+  .seq-caption {
+    flex: 1 1 auto;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -4769,4 +4763,56 @@ body.atlas-open .section.data-section > .wrap {
   .seq-btn {
     transition: none;
   }
+}
+
+/* ---------- scrollbars ---------- */
+
+/* Chromium and Safari draw the custom bars below; Firefox keeps the native
+   thin bar. Setting scrollbar-width/color in Chromium disables ::-webkit-scrollbar. */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+}
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--line-strong);
+  border: 4px solid transparent;
+  border-radius: 999px;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active {
+  background-color: var(--oxblood);
+}
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* ---------- pannable diagrams ---------- */
+
+.atlas-viewport,
+.atlas-viewport svg,
+.schema-viewport,
+.schema-viewport svg,
+.diagram-lightbox-inner,
+.diagram-zoom-stage {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.atlas-tip.is-below {
+  transform: translate(-50%, 12px);
 }

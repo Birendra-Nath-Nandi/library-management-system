@@ -35,7 +35,12 @@
   max-height: calc(100vh - 116px);
   overflow-y: auto;
   padding-right: 10px;
-  scrollbar-width: thin;
+}
+@supports not selector(::-webkit-scrollbar) {
+  .doc-side {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
 }
 
 .doc-back {
@@ -783,11 +788,6 @@
   }
   .diagram-zoom-stage {
     padding: 10px;
-  }
-  .diagram-lightbox svg {
-    width: 1000px;
-    max-width: none;
-    height: auto;
   }
   .diagram-lightbox-caption,
   .diagram-lightbox-hint {

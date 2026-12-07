@@ -141,11 +141,9 @@
     var kicker = root.querySelector("[data-seq-kicker]");
     var text = root.querySelector("[data-seq-text]");
     var counter = root.querySelector("[data-seq-counter]");
-    var playButton = root.querySelector("[data-seq-play]");
     var prevButton = root.querySelector("[data-seq-prev]");
     var nextButton = root.querySelector("[data-seq-next]");
     var index = 0;
-    var timer = null;
 
     function render(next) {
       index = Math.max(0, Math.min(SEQ.length - 1, next));
@@ -162,62 +160,25 @@
       if (nextButton) nextButton.disabled = index === SEQ.length - 1;
     }
 
-    function stop() {
-      if (timer) {
-        clearInterval(timer);
-        timer = null;
-      }
-      if (playButton) {
-        playButton.textContent = "Play";
-        playButton.setAttribute("aria-label", "Play the issue sequence");
-        playButton.classList.remove("is-playing");
-      }
-    }
-
-    function play() {
-      if (timer) {
-        stop();
-        return;
-      }
-      if (index >= SEQ.length - 1) render(0);
-      if (playButton) {
-        playButton.textContent = "Pause";
-        playButton.setAttribute("aria-label", "Pause the issue sequence");
-        playButton.classList.add("is-playing");
-      }
-      timer = setInterval(function () {
-        if (index >= SEQ.length - 1) {
-          stop();
-          return;
-        }
-        render(index + 1);
-      }, 1600);
-    }
-
     messages.forEach(function (message, i) {
       message.addEventListener("click", function () {
-        stop();
         render(i);
       });
       message.addEventListener("keydown", function (event) {
         if (event.key === "Enter" || event.key === " " || event.key === "Spacebar") {
           event.preventDefault();
-          stop();
           render(i);
         }
       });
     });
 
-    if (playButton) playButton.addEventListener("click", play);
     if (prevButton) {
       prevButton.addEventListener("click", function () {
-        stop();
         render(index - 1);
       });
     }
     if (nextButton) {
       nextButton.addEventListener("click", function () {
-        stop();
         render(index + 1);
       });
     }
