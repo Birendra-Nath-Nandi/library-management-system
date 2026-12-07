@@ -4377,6 +4377,376 @@ body.atlas-open .section.data-section > .wrap {
   }
 }
 
+/* ---------- interactive workflow diagrams ---------- */
+
+.flow-stack {
+  display: grid;
+  gap: clamp(1.1rem, 2.2vw, 1.8rem);
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+.flow-card {
+  margin: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 20px;
+  background: var(--surface-veil);
+  overflow: hidden;
+}
+.flow-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px 28px;
+  padding: clamp(1.2rem, 2.4vw, 1.8rem) clamp(1.2rem, 2.6vw, 2rem);
+  border-bottom: 1px solid var(--line);
+}
+.flow-kicker {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+.flow-head h3 {
+  margin: 7px 0 0;
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+.flow-sub {
+  margin: 0;
+  max-width: 48ch;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.flow-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+}
+.hold-canvas {
+  padding: clamp(0.8rem, 2vw, 1.6rem);
+  background:
+    radial-gradient(circle at 20% 10%, rgba(122, 31, 54, 0.06), transparent 45%),
+    radial-gradient(circle at 82% 90%, rgba(149, 101, 31, 0.07), transparent 42%),
+    var(--paper);
+  border-right: 1px solid var(--line);
+}
+.hold-canvas svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 420px;
+}
+.hold-edges path {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1.6;
+}
+.hold-edge-labels text {
+  fill: var(--ink-faint);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  paint-order: stroke fill;
+  stroke: var(--paper);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.hold-start {
+  fill: var(--oxblood);
+  stroke: var(--paper);
+  stroke-width: 2;
+}
+.hold-end {
+  fill: none;
+  stroke: var(--oxblood);
+  stroke-width: 1.6;
+}
+.hold-end-dot {
+  fill: var(--oxblood);
+}
+.hold-node {
+  cursor: pointer;
+  outline: none;
+}
+.hold-node rect {
+  fill: var(--surface);
+  stroke: var(--line-strong);
+  stroke-width: 1.2;
+  transition: stroke 0.2s ease, fill 0.2s ease, filter 0.2s ease;
+}
+.hold-node text {
+  fill: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  pointer-events: none;
+}
+.hold-node:hover rect,
+.hold-node:focus-visible rect,
+.hold-node.is-active rect {
+  stroke: var(--oxblood);
+  stroke-width: 2;
+  fill: var(--oxblood-soft);
+  filter: drop-shadow(0 8px 14px rgba(122, 31, 54, 0.16));
+}
+.hold-node:focus-visible {
+  outline: none;
+}
+.hold-detail {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1.2rem, 2.6vw, 2rem);
+  min-height: 220px;
+}
+.hold-detail h4 {
+  margin: 8px 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.hold-detail p {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+.hold-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 16px;
+}
+.hold-chips code {
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 10.5px;
+  color: var(--ink-soft);
+}
+.flow-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 12px clamp(1.2rem, 2.6vw, 2rem);
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+.flow-hint {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+.seq-frame {
+  position: relative;
+}
+.seq-scroll {
+  overflow-x: auto;
+  padding: clamp(0.6rem, 1.6vw, 1.1rem) clamp(0.6rem, 1.6vw, 1.2rem) 0;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(122, 31, 54, 0.05), transparent 45%),
+    var(--paper);
+}
+.seq-swipe {
+  display: none;
+}
+.seq-scroll svg {
+  display: block;
+  width: 100%;
+  min-width: 660px;
+  height: auto;
+}
+.seq-lifelines line {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+  stroke-dasharray: 3 5;
+}
+.seq-actors rect {
+  fill: var(--surface);
+  stroke: var(--line-strong);
+  stroke-width: 1.1;
+}
+.seq-actors text {
+  fill: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+.seq-msg {
+  cursor: pointer;
+  outline: none;
+}
+.seq-line {
+  stroke: var(--line-strong);
+  stroke-width: 1.3;
+  marker-end: url(#seq-arrow);
+  transition: stroke 0.2s ease, stroke-width 0.2s ease;
+}
+.seq-msg.is-back .seq-line {
+  stroke-dasharray: 4 4;
+  marker-end: url(#seq-arrow-back);
+}
+.seq-msg text {
+  fill: var(--ink-faint);
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  pointer-events: none;
+  transition: fill 0.2s ease;
+}
+.seq-hit {
+  fill: transparent;
+  pointer-events: all;
+}
+.seq-msg:hover .seq-line,
+.seq-msg:focus-visible .seq-line,
+.seq-msg.is-past .seq-line {
+  stroke: var(--brass);
+}
+.seq-msg:hover text,
+.seq-msg:focus-visible text {
+  fill: var(--ink-soft);
+}
+.seq-msg.is-active .seq-line {
+  stroke: var(--oxblood);
+  stroke-width: 2.2;
+  marker-end: url(#seq-arrow-hot);
+}
+.seq-msg.is-active.is-back .seq-line {
+  stroke: var(--brass);
+  marker-end: url(#seq-arrow-back-hot);
+}
+.seq-msg.is-active text {
+  fill: var(--oxblood);
+  font-weight: 700;
+}
+.seq-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 28px;
+  padding: clamp(1rem, 2vw, 1.4rem) clamp(1.2rem, 2.6vw, 2rem);
+  border-top: 1px solid var(--line);
+}
+.seq-caption {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+.seq-caption p:not(.flow-kicker) {
+  margin: 8px 0 0;
+  max-width: 70ch;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.seq-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.seq-btn {
+  appearance: none;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.seq-btn:hover:not(:disabled) {
+  border-color: var(--oxblood);
+  color: var(--oxblood);
+}
+.seq-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.seq-btn.is-primary {
+  background: var(--selected-bg);
+  border-color: var(--selected-bg);
+  color: var(--selected-ink);
+}
+.seq-btn.is-primary:hover:not(:disabled) {
+  background: var(--oxblood-solid);
+  border-color: var(--oxblood-solid);
+  color: #fff;
+}
+.seq-counter {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  color: var(--ink-faint);
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 820px) {
+  .flow-body {
+    grid-template-columns: 1fr;
+  }
+  .hold-canvas {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .hold-canvas svg {
+    max-height: none;
+  }
+  .hold-detail {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .seq-swipe {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface-glass);
+    color: var(--ink-faint);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    pointer-events: none;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+}
+
+@media (max-width: 560px) {
+  .flow-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .seq-scroll {
+    padding-left: 0.7rem;
+  }
+  .seq-foot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -4392,5 +4762,11 @@ body.atlas-open .section.data-section > .wrap {
   }
   .btn-primary::after {
     display: none;
+  }
+  .hold-node rect,
+  .seq-line,
+  .seq-msg text,
+  .seq-btn {
+    transition: none;
   }
 }
