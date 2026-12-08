@@ -4161,7 +4161,9 @@ body.atlas-open .section.data-section > .wrap {
 .journey-track {
   display: flex;
   gap: 4px;
-  padding: 0 14px 14px;
+  /* Top padding leaves room for the hover/active lift; without it the
+     scroll container clips the cards' top border and rounded corners. */
+  padding: 8px 14px 14px;
   overflow-x: auto;
   scrollbar-width: thin;
 }
@@ -4248,6 +4250,22 @@ body.atlas-open .section.data-section > .wrap {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 10px;
   color: var(--ink-soft);
+}
+/* Wrap the timeline instead of scrolling it once the six cards no longer
+   fit: no rounded card is ever half-clipped at a scroll edge. */
+@media (max-width: 840px) {
+  .journey-track {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    overflow: visible;
+  }
+  .journey-step {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    min-height: 74px;
+  }
 }
 
 .atlas-fallback {
@@ -4738,6 +4756,12 @@ body.atlas-open .section.data-section > .wrap {
   /* In a column, flex-basis acts on height: keep the caption content-sized. */
   .seq-caption {
     flex: 1 1 auto;
+  }
+}
+
+@media (max-width: 380px) {
+  .journey-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
